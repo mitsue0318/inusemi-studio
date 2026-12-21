@@ -34,10 +34,10 @@
           "--content": "#f1f5f9",
           "--card": "#ffffff",
           "--card-border": "#e2e8f0",
-          "--border": "#e2e8f0",
+          "--border": "#cbd5e1",
           "--foreground": "#0f172a",
-          "--muted-foreground": "#64748b",
-          "--primary": "#2563eb",
+          "--muted-foreground": "#475569",
+          "--primary": "#0052cc",
           "--primary-foreground": "#ffffff",
           "--secondary": "#e2e8f0",
           "--secondary-foreground": "#1e293b",
@@ -87,10 +87,10 @@
             <div id="timerStatus" class="text-xs text-[var(--muted-foreground)] truncate">待機中（冒頭10秒無音ルームトーンから）</div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button id="startPauseBtn" type="button" class="min-h-[38px] px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold active:scale-95 transition">
+            <button id="startPauseBtn" type="button" class="min-h-[44px] px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold active:scale-95 transition">
               ▶ 開始
             </button>
-            <button id="resetTimerBtn" type="button" class="min-h-[38px] px-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium text-[var(--muted-foreground)] active:scale-95 transition">
+            <button id="resetTimerBtn" type="button" class="min-h-[44px] px-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium text-[var(--muted-foreground)] active:scale-95 transition">
               ↺
             </button>
           </div>
@@ -98,13 +98,13 @@
 
         <!-- Episode Tabs -->
         <nav class="flex gap-1.5 overflow-x-auto no-scrollbar" aria-label="エピソード切替">
-          <button data-tab="ep001" class="tab-btn flex-1 min-w-[100px] min-h-[36px] px-3 py-1 rounded-lg text-xs font-bold border transition text-center whitespace-nowrap">
+          <button data-tab="ep001" class="tab-btn flex-1 min-w-[100px] min-h-[44px] px-3 py-1 rounded-lg text-xs font-bold border transition text-center whitespace-nowrap">
             #1 ep001 (55m)
           </button>
-          <button data-tab="ep002" class="tab-btn flex-1 min-w-[100px] min-h-[36px] px-3 py-1 rounded-lg text-xs font-bold border transition text-center whitespace-nowrap">
+          <button data-tab="ep002" class="tab-btn flex-1 min-w-[100px] min-h-[44px] px-3 py-1 rounded-lg text-xs font-bold border transition text-center whitespace-nowrap">
             #2 ep002 (30m)
           </button>
-          <button data-tab="rules" class="tab-btn shrink-0 min-h-[36px] px-3 py-1 rounded-lg text-xs font-bold border transition text-center whitespace-nowrap">
+          <button data-tab="rules" class="tab-btn shrink-0 min-h-[44px] px-3 py-1 rounded-lg text-xs font-bold border transition text-center whitespace-nowrap">
             📋 収録ルール
           </button>
         </nav>
@@ -564,7 +564,7 @@
                     </div>
                     <h3 class="text-sm font-bold leading-snug text-[var(--foreground)] ${isDone ? "line-through" : ""}">${b.title}</h3>
                   </div>
-                  <button type="button" onclick="toggleCheck('${b.id}')" class="shrink-0 min-h-[36px] min-w-[36px] px-2.5 rounded-lg border text-xs font-bold active:scale-95 transition ${isDone ? "bg-[var(--success)]/15 border-[var(--success)] text-[var(--success)]" : "bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]"}">
+                  <button type="button" onclick="toggleCheck('${b.id}')" class="shrink-0 min-h-[44px] min-w-[36px] px-2.5 rounded-lg border text-xs font-bold active:scale-95 transition ${isDone ? "bg-[var(--success)]/15 border-[var(--success)] text-[var(--success)]" : "bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]"}">
                     ${isDone ? "✓ 済" : "完了"}
                   </button>
                 </div>
