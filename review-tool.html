@@ -440,6 +440,7 @@
     }
 
     const SHEET_URL_KEY = "inusemi_ep001_sheet_url";
+    const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbxXWZRtO_Ut-poeXiqzKOIfl-3zBmyYEp2Go_bIe3q6KpxvhMUZSg4aoVKVD34qEzTb/exec";
     let statusFilter = 'all';
     const GAS_CODE = `const SHEET_NAME = "ep001_review";
 const HEADERS = ["id", "partId", "startFull", "endFull", "時刻", "category", "author", "ステータス", "done", "note", "updatedAt"];
@@ -528,7 +529,7 @@ function doPost(e) {
         try { localStorage.setItem(SHEET_URL_KEY, p); } catch (e) {}
         return p;
       }
-      try { return localStorage.getItem(SHEET_URL_KEY) || ''; } catch (e) { return ''; }
+      try { return localStorage.getItem(SHEET_URL_KEY) || DEFAULT_SHEET_URL; } catch (e) { return DEFAULT_SHEET_URL; }
     }
 
     function updateSyncBadge(text, ok = true) {
@@ -551,6 +552,10 @@ function doPost(e) {
         const res = await fetch(url);
         const json = await res.json();
         if (json && json.ok && Array.isArray(json.items)) {
+          if (json.items.length === 0 && stamps.length > 0) {
+            await postToSheet({ action: 'syncAll', items: stamps });
+            return;
+          }
           stamps = json.items;
           saveStamps();
           renderTabs();
