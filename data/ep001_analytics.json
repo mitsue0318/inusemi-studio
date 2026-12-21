@@ -1,0 +1,5838 @@
+{
+  "episode": "ep001",
+  "title": "ep001｜第1回本収録（生録音 やのしんMIC1 + ミツエMIC2）",
+  "analyzed_at": "2026-12-22 01:33 JST",
+  "duration_sec": 4794.4,
+  "duration_label": "1:19:54",
+  "scores": {
+    "total": 78,
+    "grade": "A",
+    "pillars": {
+      "dynamics": 13,
+      "clarity": 25,
+      "pacing": 15,
+      "speech": 25
+    }
+  },
+  "recommendations": [
+    {
+      "priority": "high",
+      "area": "音量ピーク（音割れ注意）",
+      "title": "-0.5 dBFS 超えのピークが 30 箇所発生（ミツエ (MIC2)）",
+      "detail": "最大 0.0 dBFS（00:04付近）。次回収録時はマイクゲインを 2〜3dB 下げるか、リミッターを推奨。"
+    },
+    {
+      "priority": "low",
+      "area": "長い沈黙",
+      "title": "1.5秒以上の無音が 415 回発生",
+      "detail": "意図的な間を除き、編集時に 0.36〜0.42秒へ詰めることでテンポ向上が見込めます。"
+    },
+    {
+      "priority": "low",
+      "area": "フィラー・口癖",
+      "title": "フィラー発生率 1.8 回/分（最多: 「なんか」(88回)・「というか / っていうか」(25回)）",
+      "detail": "一文の言い出しで詰まった箇所を中心に、編集時のレベル2カット対象を確認。"
+    }
+  ],
+  "multi_track": {
+    "tracks": [
+      "やのしん (MIC1)",
+      "ミツエ (MIC2)"
+    ],
+    "balance_diff_db": -1.5,
+    "quieter_track": "やのしん (MIC1)"
+  },
+  "tracks": [
+    {
+      "track": "やのしん (MIC1)",
+      "meta": {
+        "duration_sec": 4794.383333,
+        "sample_rate": 48000,
+        "channels": 1,
+        "bit_rate": 1152001,
+        "size_mb": 658.41
+      },
+      "loudness": {
+        "integrated_lufs": -31.15,
+        "true_peak_db": -4.33,
+        "lra_lu": 14.8
+      },
+      "noise_floor_db": -82.9,
+      "median_speech_rms_db": -33.1,
+      "low_rumble_pct": 7.4,
+      "total_silence_pct": 57.6,
+      "silence_buckets": {
+        "0.4_to_0.8s": 1109,
+        "0.8_to_1.5s": 767,
+        "over_1.5s": 415
+      },
+      "longest_silences": [
+        {
+          "start": 4268.2,
+          "end": 4333.9,
+          "duration": 65.7,
+          "time_label": "1:11:08"
+        },
+        {
+          "start": 7.1,
+          "end": 32.3,
+          "duration": 25.2,
+          "time_label": "00:07"
+        },
+        {
+          "start": 2830.0,
+          "end": 2836.8,
+          "duration": 6.8,
+          "time_label": "47:10"
+        },
+        {
+          "start": 3926.3,
+          "end": 3933.0,
+          "duration": 6.7,
+          "time_label": "1:05:26"
+        },
+        {
+          "start": 2271.5,
+          "end": 2278.1,
+          "duration": 6.6,
+          "time_label": "37:52"
+        },
+        {
+          "start": 4032.3,
+          "end": 4038.1,
+          "duration": 5.8,
+          "time_label": "1:07:12"
+        },
+        {
+          "start": 966.1,
+          "end": 971.7,
+          "duration": 5.6,
+          "time_label": "16:06"
+        },
+        {
+          "start": 2188.7,
+          "end": 2194.2,
+          "duration": 5.5,
+          "time_label": "36:29"
+        },
+        {
+          "start": 4370.8,
+          "end": 4376.0,
+          "duration": 5.2,
+          "time_label": "1:12:51"
+        },
+        {
+          "start": 2278.3,
+          "end": 2283.4,
+          "duration": 5.1,
+          "time_label": "37:58"
+        },
+        {
+          "start": 2386.7,
+          "end": 2391.8,
+          "duration": 5.1,
+          "time_label": "39:47"
+        },
+        {
+          "start": 4513.8,
+          "end": 4518.9,
+          "duration": 5.1,
+          "time_label": "1:15:14"
+        }
+      ],
+      "peak_events": [],
+      "peak_count_total": 0,
+      "timeline": [
+        {
+          "t": 0.0,
+          "label": "00:00",
+          "rms_db": -76.2,
+          "peak_db": -5.0,
+          "silence_pct": 96.7
+        },
+        {
+          "t": 15.0,
+          "label": "00:15",
+          "rms_db": -87.0,
+          "peak_db": -49.3,
+          "silence_pct": 100.0
+        },
+        {
+          "t": 30.0,
+          "label": "00:30",
+          "rms_db": -44.5,
+          "peak_db": -9.4,
+          "silence_pct": 36.0
+        },
+        {
+          "t": 45.0,
+          "label": "00:45",
+          "rms_db": -44.8,
+          "peak_db": -8.4,
+          "silence_pct": 50.0
+        },
+        {
+          "t": 60.0,
+          "label": "01:00",
+          "rms_db": -48.5,
+          "peak_db": -11.1,
+          "silence_pct": 52.0
+        },
+        {
+          "t": 75.0,
+          "label": "01:15",
+          "rms_db": -51.6,
+          "peak_db": -8.8,
+          "silence_pct": 69.3
+        },
+        {
+          "t": 90.0,
+          "label": "01:30",
+          "rms_db": -46.4,
+          "peak_db": -9.8,
+          "silence_pct": 56.0
+        },
+        {
+          "t": 105.0,
+          "label": "01:45",
+          "rms_db": -48.9,
+          "peak_db": -11.8,
+          "silence_pct": 50.7
+        },
+        {
+          "t": 120.0,
+          "label": "02:00",
+          "rms_db": -51.5,
+          "peak_db": -7.5,
+          "silence_pct": 64.0
+        },
+        {
+          "t": 135.0,
+          "label": "02:15",
+          "rms_db": -49.6,
+          "peak_db": -10.9,
+          "silence_pct": 64.7
+        },
+        {
+          "t": 150.0,
+          "label": "02:30",
+          "rms_db": -48.0,
+          "peak_db": -9.1,
+          "silence_pct": 54.0
+        },
+        {
+          "t": 165.0,
+          "label": "02:45",
+          "rms_db": -39.7,
+          "peak_db": -11.4,
+          "silence_pct": 31.3
+        },
+        {
+          "t": 180.0,
+          "label": "03:00",
+          "rms_db": -49.2,
+          "peak_db": -8.4,
+          "silence_pct": 50.0
+        },
+        {
+          "t": 195.0,
+          "label": "03:15",
+          "rms_db": -48.6,
+          "peak_db": -11.2,
+          "silence_pct": 68.7
+        },
+        {
+          "t": 210.0,
+          "label": "03:30",
+          "rms_db": -50.3,
+          "peak_db": -11.2,
+          "silence_pct": 74.7
+        },
+        {
+          "t": 225.0,
+          "label": "03:45",
+          "rms_db": -50.1,
+          "peak_db": -12.3,
+          "silence_pct": 68.7
+        },
+        {
+          "t": 240.0,
+          "label": "04:00",
+          "rms_db": -49.7,
+          "peak_db": -8.0,
+          "silence_pct": 53.3
+        },
+        {
+          "t": 255.0,
+          "label": "04:15",
+          "rms_db": -50.9,
+          "peak_db": -9.1,
+          "silence_pct": 59.3
+        },
+        {
+          "t": 270.0,
+          "label": "04:30",
+          "rms_db": -47.7,
+          "peak_db": -10.6,
+          "silence_pct": 64.0
+        },
+        {
+          "t": 285.0,
+          "label": "04:45",
+          "rms_db": -48.4,
+          "peak_db": -8.8,
+          "silence_pct": 60.7
+        },
+        {
+          "t": 300.0,
+          "label": "05:00",
+          "rms_db": -50.3,
+          "peak_db": -17.9,
+          "silence_pct": 71.3
+        },
+        {
+          "t": 315.0,
+          "label": "05:15",
+          "rms_db": -48.1,
+          "peak_db": -9.4,
+          "silence_pct": 60.0
+        },
+        {
+          "t": 330.0,
+          "label": "05:30",
+          "rms_db": -52.7,
+          "peak_db": -10.1,
+          "silence_pct": 55.3
+        },
+        {
+          "t": 345.0,
+          "label": "05:45",
+          "rms_db": -45.0,
+          "peak_db": -11.5,
+          "silence_pct": 44.7
+        },
+        {
+          "t": 360.0,
+          "label": "06:00",
+          "rms_db": -50.1,
+          "peak_db": -11.5,
+          "silence_pct": 57.3
+        },
+        {
+          "t": 375.0,
+          "label": "06:15",
+          "rms_db": -52.9,
+          "peak_db": -9.3,
+          "silence_pct": 75.3
+        },
+        {
+          "t": 390.0,
+          "label": "06:30",
+          "rms_db": -48.2,
+          "peak_db": -5.9,
+          "silence_pct": 58.0
+        },
+        {
+          "t": 405.0,
+          "label": "06:45",
+          "rms_db": -45.6,
+          "peak_db": -6.8,
+          "silence_pct": 52.7
+        },
+        {
+          "t": 420.0,
+          "label": "07:00",
+          "rms_db": -53.6,
+          "peak_db": -11.5,
+          "silence_pct": 76.0
+        },
+        {
+          "t": 435.0,
+          "label": "07:15",
+          "rms_db": -46.4,
+          "peak_db": -8.5,
+          "silence_pct": 46.7
+        },
+        {
+          "t": 450.0,
+          "label": "07:30",
+          "rms_db": -45.7,
+          "peak_db": -10.6,
+          "silence_pct": 44.7
+        },
+        {
+          "t": 465.0,
+          "label": "07:45",
+          "rms_db": -44.4,
+          "peak_db": -10.6,
+          "silence_pct": 43.3
+        },
+        {
+          "t": 480.0,
+          "label": "08:00",
+          "rms_db": -46.0,
+          "peak_db": -10.3,
+          "silence_pct": 48.7
+        },
+        {
+          "t": 495.0,
+          "label": "08:15",
+          "rms_db": -51.6,
+          "peak_db": -8.3,
+          "silence_pct": 57.3
+        },
+        {
+          "t": 510.0,
+          "label": "08:30",
+          "rms_db": -49.0,
+          "peak_db": -8.6,
+          "silence_pct": 64.0
+        },
+        {
+          "t": 525.0,
+          "label": "08:45",
+          "rms_db": -48.7,
+          "peak_db": -8.2,
+          "silence_pct": 68.0
+        },
+        {
+          "t": 540.0,
+          "label": "09:00",
+          "rms_db": -43.5,
+          "peak_db": -8.5,
+          "silence_pct": 44.0
+        },
+        {
+          "t": 555.0,
+          "label": "09:15",
+          "rms_db": -49.8,
+          "peak_db": -7.2,
+          "silence_pct": 70.0
+        },
+        {
+          "t": 570.0,
+          "label": "09:30",
+          "rms_db": -52.1,
+          "peak_db": -8.7,
+          "silence_pct": 63.3
+        },
+        {
+          "t": 585.0,
+          "label": "09:45",
+          "rms_db": -47.5,
+          "peak_db": -6.6,
+          "silence_pct": 49.3
+        },
+        {
+          "t": 600.0,
+          "label": "10:00",
+          "rms_db": -42.1,
+          "peak_db": -7.9,
+          "silence_pct": 40.7
+        },
+        {
+          "t": 615.0,
+          "label": "10:15",
+          "rms_db": -48.4,
+          "peak_db": -11.1,
+          "silence_pct": 53.3
+        },
+        {
+          "t": 630.0,
+          "label": "10:30",
+          "rms_db": -47.2,
+          "peak_db": -8.0,
+          "silence_pct": 47.3
+        },
+        {
+          "t": 645.0,
+          "label": "10:45",
+          "rms_db": -50.3,
+          "peak_db": -12.2,
+          "silence_pct": 59.3
+        },
+        {
+          "t": 660.0,
+          "label": "11:00",
+          "rms_db": -45.8,
+          "peak_db": -11.5,
+          "silence_pct": 59.3
+        },
+        {
+          "t": 675.0,
+          "label": "11:15",
+          "rms_db": -43.7,
+          "peak_db": -8.9,
+          "silence_pct": 44.7
+        },
+        {
+          "t": 690.0,
+          "label": "11:30",
+          "rms_db": -50.4,
+          "peak_db": -10.5,
+          "silence_pct": 68.7
+        },
+        {
+          "t": 705.0,
+          "label": "11:45",
+          "rms_db": -52.0,
+          "peak_db": -16.0,
+          "silence_pct": 68.0
+        },
+        {
+          "t": 720.0,
+          "label": "12:00",
+          "rms_db": -49.5,
+          "peak_db": -10.9,
+          "silence_pct": 56.0
+        },
+        {
+          "t": 735.0,
+          "label": "12:15",
+          "rms_db": -51.4,
+          "peak_db": -10.9,
+          "silence_pct": 64.7
+        },
+        {
+          "t": 750.0,
+          "label": "12:30",
+          "rms_db": -43.3,
+          "peak_db": -8.0,
+          "silence_pct": 42.7
+        },
+        {
+          "t": 765.0,
+          "label": "12:45",
+          "rms_db": -53.7,
+          "peak_db": -13.1,
+          "silence_pct": 68.0
+        },
+        {
+          "t": 780.0,
+          "label": "13:00",
+          "rms_db": -49.2,
+          "peak_db": -13.6,
+          "silence_pct": 67.3
+        },
+        {
+          "t": 795.0,
+          "label": "13:15",
+          "rms_db": -50.2,
+          "peak_db": -9.8,
+          "silence_pct": 60.7
+        },
+        {
+          "t": 810.0,
+          "label": "13:30",
+          "rms_db": -48.0,
+          "peak_db": -9.5,
+          "silence_pct": 58.7
+        },
+        {
+          "t": 825.0,
+          "label": "13:45",
+          "rms_db": -44.4,
+          "peak_db": -11.3,
+          "silence_pct": 47.3
+        },
+        {
+          "t": 840.0,
+          "label": "14:00",
+          "rms_db": -42.9,
+          "peak_db": -6.8,
+          "silence_pct": 36.7
+        },
+        {
+          "t": 855.0,
+          "label": "14:15",
+          "rms_db": -41.8,
+          "peak_db": -9.8,
+          "silence_pct": 35.3
+        },
+        {
+          "t": 870.0,
+          "label": "14:30",
+          "rms_db": -53.4,
+          "peak_db": -11.9,
+          "silence_pct": 58.7
+        },
+        {
+          "t": 885.0,
+          "label": "14:45",
+          "rms_db": -48.3,
+          "peak_db": -7.5,
+          "silence_pct": 46.0
+        },
+        {
+          "t": 900.0,
+          "label": "15:00",
+          "rms_db": -52.7,
+          "peak_db": -11.6,
+          "silence_pct": 58.7
+        },
+        {
+          "t": 915.0,
+          "label": "15:15",
+          "rms_db": -55.0,
+          "peak_db": -11.3,
+          "silence_pct": 74.0
+        },
+        {
+          "t": 930.0,
+          "label": "15:30",
+          "rms_db": -48.3,
+          "peak_db": -6.1,
+          "silence_pct": 46.7
+        },
+        {
+          "t": 945.0,
+          "label": "15:45",
+          "rms_db": -45.6,
+          "peak_db": -6.7,
+          "silence_pct": 50.0
+        },
+        {
+          "t": 960.0,
+          "label": "16:00",
+          "rms_db": -53.5,
+          "peak_db": -11.6,
+          "silence_pct": 78.7
+        },
+        {
+          "t": 975.0,
+          "label": "16:15",
+          "rms_db": -51.3,
+          "peak_db": -6.4,
+          "silence_pct": 59.3
+        },
+        {
+          "t": 990.0,
+          "label": "16:30",
+          "rms_db": -44.1,
+          "peak_db": -7.5,
+          "silence_pct": 42.0
+        },
+        {
+          "t": 1005.0,
+          "label": "16:45",
+          "rms_db": -54.9,
+          "peak_db": -8.2,
+          "silence_pct": 68.0
+        },
+        {
+          "t": 1020.0,
+          "label": "17:00",
+          "rms_db": -48.0,
+          "peak_db": -9.1,
+          "silence_pct": 58.7
+        },
+        {
+          "t": 1035.0,
+          "label": "17:15",
+          "rms_db": -44.1,
+          "peak_db": -7.7,
+          "silence_pct": 51.3
+        },
+        {
+          "t": 1050.0,
+          "label": "17:30",
+          "rms_db": -43.5,
+          "peak_db": -15.7,
+          "silence_pct": 44.0
+        },
+        {
+          "t": 1065.0,
+          "label": "17:45",
+          "rms_db": -47.9,
+          "peak_db": -13.0,
+          "silence_pct": 57.3
+        },
+        {
+          "t": 1080.0,
+          "label": "18:00",
+          "rms_db": -51.1,
+          "peak_db": -6.0,
+          "silence_pct": 66.7
+        },
+        {
+          "t": 1095.0,
+          "label": "18:15",
+          "rms_db": -56.2,
+          "peak_db": -8.7,
+          "silence_pct": 72.7
+        },
+        {
+          "t": 1110.0,
+          "label": "18:30",
+          "rms_db": -44.5,
+          "peak_db": -7.6,
+          "silence_pct": 38.0
+        },
+        {
+          "t": 1125.0,
+          "label": "18:45",
+          "rms_db": -50.9,
+          "peak_db": -7.9,
+          "silence_pct": 58.0
+        },
+        {
+          "t": 1140.0,
+          "label": "19:00",
+          "rms_db": -46.3,
+          "peak_db": -7.7,
+          "silence_pct": 51.3
+        },
+        {
+          "t": 1155.0,
+          "label": "19:15",
+          "rms_db": -46.1,
+          "peak_db": -7.6,
+          "silence_pct": 52.0
+        },
+        {
+          "t": 1170.0,
+          "label": "19:30",
+          "rms_db": -48.4,
+          "peak_db": -13.4,
+          "silence_pct": 51.3
+        },
+        {
+          "t": 1185.0,
+          "label": "19:45",
+          "rms_db": -46.3,
+          "peak_db": -12.2,
+          "silence_pct": 51.3
+        },
+        {
+          "t": 1200.0,
+          "label": "20:00",
+          "rms_db": -47.7,
+          "peak_db": -9.2,
+          "silence_pct": 44.7
+        },
+        {
+          "t": 1215.0,
+          "label": "20:15",
+          "rms_db": -52.3,
+          "peak_db": -10.3,
+          "silence_pct": 55.3
+        },
+        {
+          "t": 1230.0,
+          "label": "20:30",
+          "rms_db": -45.8,
+          "peak_db": -11.7,
+          "silence_pct": 39.3
+        },
+        {
+          "t": 1245.0,
+          "label": "20:45",
+          "rms_db": -43.0,
+          "peak_db": -10.6,
+          "silence_pct": 38.0
+        },
+        {
+          "t": 1260.0,
+          "label": "21:00",
+          "rms_db": -48.3,
+          "peak_db": -11.1,
+          "silence_pct": 50.0
+        },
+        {
+          "t": 1275.0,
+          "label": "21:15",
+          "rms_db": -43.4,
+          "peak_db": -11.8,
+          "silence_pct": 39.3
+        },
+        {
+          "t": 1290.0,
+          "label": "21:30",
+          "rms_db": -55.2,
+          "peak_db": -10.8,
+          "silence_pct": 71.3
+        },
+        {
+          "t": 1305.0,
+          "label": "21:45",
+          "rms_db": -45.1,
+          "peak_db": -11.6,
+          "silence_pct": 40.7
+        },
+        {
+          "t": 1320.0,
+          "label": "22:00",
+          "rms_db": -54.3,
+          "peak_db": -12.5,
+          "silence_pct": 68.7
+        },
+        {
+          "t": 1335.0,
+          "label": "22:15",
+          "rms_db": -49.7,
+          "peak_db": -12.2,
+          "silence_pct": 69.3
+        },
+        {
+          "t": 1350.0,
+          "label": "22:30",
+          "rms_db": -50.3,
+          "peak_db": -6.0,
+          "silence_pct": 54.0
+        },
+        {
+          "t": 1365.0,
+          "label": "22:45",
+          "rms_db": -42.1,
+          "peak_db": -8.6,
+          "silence_pct": 38.0
+        },
+        {
+          "t": 1380.0,
+          "label": "23:00",
+          "rms_db": -53.1,
+          "peak_db": -12.6,
+          "silence_pct": 68.7
+        },
+        {
+          "t": 1395.0,
+          "label": "23:15",
+          "rms_db": -47.1,
+          "peak_db": -12.6,
+          "silence_pct": 65.3
+        },
+        {
+          "t": 1410.0,
+          "label": "23:30",
+          "rms_db": -43.5,
+          "peak_db": -7.3,
+          "silence_pct": 48.0
+        },
+        {
+          "t": 1425.0,
+          "label": "23:45",
+          "rms_db": -47.7,
+          "peak_db": -13.0,
+          "silence_pct": 56.7
+        },
+        {
+          "t": 1440.0,
+          "label": "24:00",
+          "rms_db": -44.2,
+          "peak_db": -11.4,
+          "silence_pct": 42.7
+        },
+        {
+          "t": 1455.0,
+          "label": "24:15",
+          "rms_db": -50.2,
+          "peak_db": -9.0,
+          "silence_pct": 57.3
+        },
+        {
+          "t": 1470.0,
+          "label": "24:30",
+          "rms_db": -51.4,
+          "peak_db": -7.0,
+          "silence_pct": 53.3
+        },
+        {
+          "t": 1485.0,
+          "label": "24:45",
+          "rms_db": -48.6,
+          "peak_db": -7.9,
+          "silence_pct": 44.7
+        },
+        {
+          "t": 1500.0,
+          "label": "25:00",
+          "rms_db": -43.7,
+          "peak_db": -6.6,
+          "silence_pct": 48.0
+        },
+        {
+          "t": 1515.0,
+          "label": "25:15",
+          "rms_db": -48.5,
+          "peak_db": -11.3,
+          "silence_pct": 56.0
+        },
+        {
+          "t": 1530.0,
+          "label": "25:30",
+          "rms_db": -44.0,
+          "peak_db": -11.1,
+          "silence_pct": 42.0
+        },
+        {
+          "t": 1545.0,
+          "label": "25:45",
+          "rms_db": -47.8,
+          "peak_db": -11.4,
+          "silence_pct": 60.0
+        },
+        {
+          "t": 1560.0,
+          "label": "26:00",
+          "rms_db": -51.2,
+          "peak_db": -15.6,
+          "silence_pct": 73.3
+        },
+        {
+          "t": 1575.0,
+          "label": "26:15",
+          "rms_db": -50.7,
+          "peak_db": -13.0,
+          "silence_pct": 72.0
+        },
+        {
+          "t": 1590.0,
+          "label": "26:30",
+          "rms_db": -43.4,
+          "peak_db": -7.6,
+          "silence_pct": 49.3
+        },
+        {
+          "t": 1605.0,
+          "label": "26:45",
+          "rms_db": -44.7,
+          "peak_db": -11.6,
+          "silence_pct": 45.3
+        },
+        {
+          "t": 1620.0,
+          "label": "27:00",
+          "rms_db": -47.7,
+          "peak_db": -6.1,
+          "silence_pct": 54.0
+        },
+        {
+          "t": 1635.0,
+          "label": "27:15",
+          "rms_db": -41.9,
+          "peak_db": -9.5,
+          "silence_pct": 36.0
+        },
+        {
+          "t": 1650.0,
+          "label": "27:30",
+          "rms_db": -41.1,
+          "peak_db": -11.2,
+          "silence_pct": 46.7
+        },
+        {
+          "t": 1665.0,
+          "label": "27:45",
+          "rms_db": -41.0,
+          "peak_db": -8.4,
+          "silence_pct": 32.7
+        },
+        {
+          "t": 1680.0,
+          "label": "28:00",
+          "rms_db": -46.2,
+          "peak_db": -6.0,
+          "silence_pct": 54.7
+        },
+        {
+          "t": 1695.0,
+          "label": "28:15",
+          "rms_db": -50.5,
+          "peak_db": -9.5,
+          "silence_pct": 74.0
+        },
+        {
+          "t": 1710.0,
+          "label": "28:30",
+          "rms_db": -43.7,
+          "peak_db": -6.1,
+          "silence_pct": 46.7
+        },
+        {
+          "t": 1725.0,
+          "label": "28:45",
+          "rms_db": -49.5,
+          "peak_db": -6.0,
+          "silence_pct": 62.0
+        },
+        {
+          "t": 1740.0,
+          "label": "29:00",
+          "rms_db": -51.6,
+          "peak_db": -10.2,
+          "silence_pct": 61.3
+        },
+        {
+          "t": 1755.0,
+          "label": "29:15",
+          "rms_db": -53.6,
+          "peak_db": -8.9,
+          "silence_pct": 68.0
+        },
+        {
+          "t": 1770.0,
+          "label": "29:30",
+          "rms_db": -44.3,
+          "peak_db": -11.4,
+          "silence_pct": 49.3
+        },
+        {
+          "t": 1785.0,
+          "label": "29:45",
+          "rms_db": -43.7,
+          "peak_db": -12.8,
+          "silence_pct": 42.7
+        },
+        {
+          "t": 1800.0,
+          "label": "30:00",
+          "rms_db": -46.8,
+          "peak_db": -7.2,
+          "silence_pct": 54.7
+        },
+        {
+          "t": 1815.0,
+          "label": "30:15",
+          "rms_db": -46.6,
+          "peak_db": -8.4,
+          "silence_pct": 61.3
+        },
+        {
+          "t": 1830.0,
+          "label": "30:30",
+          "rms_db": -46.8,
+          "peak_db": -5.9,
+          "silence_pct": 45.3
+        },
+        {
+          "t": 1845.0,
+          "label": "30:45",
+          "rms_db": -39.6,
+          "peak_db": -8.3,
+          "silence_pct": 33.3
+        },
+        {
+          "t": 1860.0,
+          "label": "31:00",
+          "rms_db": -45.9,
+          "peak_db": -10.6,
+          "silence_pct": 52.0
+        },
+        {
+          "t": 1875.0,
+          "label": "31:15",
+          "rms_db": -45.8,
+          "peak_db": -7.8,
+          "silence_pct": 54.0
+        },
+        {
+          "t": 1890.0,
+          "label": "31:30",
+          "rms_db": -48.2,
+          "peak_db": -12.3,
+          "silence_pct": 53.3
+        },
+        {
+          "t": 1905.0,
+          "label": "31:45",
+          "rms_db": -45.5,
+          "peak_db": -7.9,
+          "silence_pct": 46.0
+        },
+        {
+          "t": 1920.0,
+          "label": "32:00",
+          "rms_db": -43.5,
+          "peak_db": -9.9,
+          "silence_pct": 39.3
+        },
+        {
+          "t": 1935.0,
+          "label": "32:15",
+          "rms_db": -43.6,
+          "peak_db": -8.9,
+          "silence_pct": 42.0
+        },
+        {
+          "t": 1950.0,
+          "label": "32:30",
+          "rms_db": -45.0,
+          "peak_db": -11.4,
+          "silence_pct": 38.7
+        },
+        {
+          "t": 1965.0,
+          "label": "32:45",
+          "rms_db": -42.1,
+          "peak_db": -10.4,
+          "silence_pct": 37.3
+        },
+        {
+          "t": 1980.0,
+          "label": "33:00",
+          "rms_db": -48.5,
+          "peak_db": -9.6,
+          "silence_pct": 44.0
+        },
+        {
+          "t": 1995.0,
+          "label": "33:15",
+          "rms_db": -47.1,
+          "peak_db": -12.8,
+          "silence_pct": 42.7
+        },
+        {
+          "t": 2010.0,
+          "label": "33:30",
+          "rms_db": -47.0,
+          "peak_db": -10.4,
+          "silence_pct": 48.0
+        },
+        {
+          "t": 2025.0,
+          "label": "33:45",
+          "rms_db": -48.3,
+          "peak_db": -9.6,
+          "silence_pct": 52.0
+        },
+        {
+          "t": 2040.0,
+          "label": "34:00",
+          "rms_db": -40.0,
+          "peak_db": -10.2,
+          "silence_pct": 32.0
+        },
+        {
+          "t": 2055.0,
+          "label": "34:15",
+          "rms_db": -49.0,
+          "peak_db": -10.7,
+          "silence_pct": 52.0
+        },
+        {
+          "t": 2070.0,
+          "label": "34:30",
+          "rms_db": -50.4,
+          "peak_db": -9.4,
+          "silence_pct": 70.0
+        },
+        {
+          "t": 2085.0,
+          "label": "34:45",
+          "rms_db": -48.1,
+          "peak_db": -7.7,
+          "silence_pct": 44.7
+        },
+        {
+          "t": 2100.0,
+          "label": "35:00",
+          "rms_db": -46.0,
+          "peak_db": -11.9,
+          "silence_pct": 44.7
+        },
+        {
+          "t": 2115.0,
+          "label": "35:15",
+          "rms_db": -55.6,
+          "peak_db": -13.2,
+          "silence_pct": 72.7
+        },
+        {
+          "t": 2130.0,
+          "label": "35:30",
+          "rms_db": -49.3,
+          "peak_db": -11.3,
+          "silence_pct": 48.7
+        },
+        {
+          "t": 2145.0,
+          "label": "35:45",
+          "rms_db": -45.8,
+          "peak_db": -7.2,
+          "silence_pct": 46.7
+        },
+        {
+          "t": 2160.0,
+          "label": "36:00",
+          "rms_db": -50.8,
+          "peak_db": -11.4,
+          "silence_pct": 55.3
+        },
+        {
+          "t": 2175.0,
+          "label": "36:15",
+          "rms_db": -52.1,
+          "peak_db": -11.4,
+          "silence_pct": 56.7
+        },
+        {
+          "t": 2190.0,
+          "label": "36:30",
+          "rms_db": -47.4,
+          "peak_db": -16.8,
+          "silence_pct": 73.3
+        },
+        {
+          "t": 2205.0,
+          "label": "36:45",
+          "rms_db": -48.6,
+          "peak_db": -11.1,
+          "silence_pct": 56.7
+        },
+        {
+          "t": 2220.0,
+          "label": "37:00",
+          "rms_db": -53.8,
+          "peak_db": -12.8,
+          "silence_pct": 71.3
+        },
+        {
+          "t": 2235.0,
+          "label": "37:15",
+          "rms_db": -57.0,
+          "peak_db": -8.2,
+          "silence_pct": 77.3
+        },
+        {
+          "t": 2250.0,
+          "label": "37:30",
+          "rms_db": -52.7,
+          "peak_db": -6.4,
+          "silence_pct": 68.0
+        },
+        {
+          "t": 2265.0,
+          "label": "37:45",
+          "rms_db": -64.6,
+          "peak_db": -6.4,
+          "silence_pct": 86.0
+        },
+        {
+          "t": 2280.0,
+          "label": "38:00",
+          "rms_db": -56.4,
+          "peak_db": -11.2,
+          "silence_pct": 66.0
+        },
+        {
+          "t": 2295.0,
+          "label": "38:15",
+          "rms_db": -43.1,
+          "peak_db": -9.4,
+          "silence_pct": 40.7
+        },
+        {
+          "t": 2310.0,
+          "label": "38:30",
+          "rms_db": -45.0,
+          "peak_db": -11.9,
+          "silence_pct": 48.0
+        },
+        {
+          "t": 2325.0,
+          "label": "38:45",
+          "rms_db": -44.6,
+          "peak_db": -8.7,
+          "silence_pct": 46.7
+        },
+        {
+          "t": 2340.0,
+          "label": "39:00",
+          "rms_db": -52.0,
+          "peak_db": -11.2,
+          "silence_pct": 65.3
+        },
+        {
+          "t": 2355.0,
+          "label": "39:15",
+          "rms_db": -49.3,
+          "peak_db": -9.7,
+          "silence_pct": 60.7
+        },
+        {
+          "t": 2370.0,
+          "label": "39:30",
+          "rms_db": -47.8,
+          "peak_db": -8.8,
+          "silence_pct": 56.0
+        },
+        {
+          "t": 2385.0,
+          "label": "39:45",
+          "rms_db": -54.2,
+          "peak_db": -9.0,
+          "silence_pct": 63.3
+        },
+        {
+          "t": 2400.0,
+          "label": "40:00",
+          "rms_db": -52.8,
+          "peak_db": -9.4,
+          "silence_pct": 60.0
+        },
+        {
+          "t": 2415.0,
+          "label": "40:15",
+          "rms_db": -44.9,
+          "peak_db": -6.0,
+          "silence_pct": 54.0
+        },
+        {
+          "t": 2430.0,
+          "label": "40:30",
+          "rms_db": -50.9,
+          "peak_db": -6.2,
+          "silence_pct": 76.0
+        },
+        {
+          "t": 2445.0,
+          "label": "40:45",
+          "rms_db": -54.1,
+          "peak_db": -9.7,
+          "silence_pct": 67.3
+        },
+        {
+          "t": 2460.0,
+          "label": "41:00",
+          "rms_db": -56.3,
+          "peak_db": -9.9,
+          "silence_pct": 74.0
+        },
+        {
+          "t": 2475.0,
+          "label": "41:15",
+          "rms_db": -46.7,
+          "peak_db": -6.1,
+          "silence_pct": 48.0
+        },
+        {
+          "t": 2490.0,
+          "label": "41:30",
+          "rms_db": -52.0,
+          "peak_db": -6.3,
+          "silence_pct": 58.7
+        },
+        {
+          "t": 2505.0,
+          "label": "41:45",
+          "rms_db": -45.7,
+          "peak_db": -10.3,
+          "silence_pct": 49.3
+        },
+        {
+          "t": 2520.0,
+          "label": "42:00",
+          "rms_db": -44.5,
+          "peak_db": -11.6,
+          "silence_pct": 39.3
+        },
+        {
+          "t": 2535.0,
+          "label": "42:15",
+          "rms_db": -49.0,
+          "peak_db": -6.2,
+          "silence_pct": 71.3
+        },
+        {
+          "t": 2550.0,
+          "label": "42:30",
+          "rms_db": -47.9,
+          "peak_db": -11.4,
+          "silence_pct": 54.0
+        },
+        {
+          "t": 2565.0,
+          "label": "42:45",
+          "rms_db": -52.6,
+          "peak_db": -8.7,
+          "silence_pct": 68.0
+        },
+        {
+          "t": 2580.0,
+          "label": "43:00",
+          "rms_db": -48.1,
+          "peak_db": -8.5,
+          "silence_pct": 56.7
+        },
+        {
+          "t": 2595.0,
+          "label": "43:15",
+          "rms_db": -49.2,
+          "peak_db": -9.6,
+          "silence_pct": 50.0
+        },
+        {
+          "t": 2610.0,
+          "label": "43:30",
+          "rms_db": -53.1,
+          "peak_db": -11.6,
+          "silence_pct": 58.0
+        },
+        {
+          "t": 2625.0,
+          "label": "43:45",
+          "rms_db": -43.6,
+          "peak_db": -8.3,
+          "silence_pct": 46.0
+        },
+        {
+          "t": 2640.0,
+          "label": "44:00",
+          "rms_db": -60.3,
+          "peak_db": -12.0,
+          "silence_pct": 78.0
+        },
+        {
+          "t": 2655.0,
+          "label": "44:15",
+          "rms_db": -51.0,
+          "peak_db": -6.1,
+          "silence_pct": 62.0
+        },
+        {
+          "t": 2670.0,
+          "label": "44:30",
+          "rms_db": -58.2,
+          "peak_db": -9.6,
+          "silence_pct": 87.3
+        },
+        {
+          "t": 2685.0,
+          "label": "44:45",
+          "rms_db": -49.5,
+          "peak_db": -10.6,
+          "silence_pct": 69.3
+        },
+        {
+          "t": 2700.0,
+          "label": "45:00",
+          "rms_db": -51.4,
+          "peak_db": -6.0,
+          "silence_pct": 49.3
+        },
+        {
+          "t": 2715.0,
+          "label": "45:15",
+          "rms_db": -42.9,
+          "peak_db": -12.7,
+          "silence_pct": 42.7
+        },
+        {
+          "t": 2730.0,
+          "label": "45:30",
+          "rms_db": -44.7,
+          "peak_db": -10.1,
+          "silence_pct": 53.3
+        },
+        {
+          "t": 2745.0,
+          "label": "45:45",
+          "rms_db": -43.5,
+          "peak_db": -6.7,
+          "silence_pct": 46.0
+        },
+        {
+          "t": 2760.0,
+          "label": "46:00",
+          "rms_db": -52.8,
+          "peak_db": -12.1,
+          "silence_pct": 76.0
+        },
+        {
+          "t": 2775.0,
+          "label": "46:15",
+          "rms_db": -62.9,
+          "peak_db": -5.7,
+          "silence_pct": 90.0
+        },
+        {
+          "t": 2790.0,
+          "label": "46:30",
+          "rms_db": -47.4,
+          "peak_db": -6.1,
+          "silence_pct": 39.3
+        },
+        {
+          "t": 2805.0,
+          "label": "46:45",
+          "rms_db": -51.1,
+          "peak_db": -12.8,
+          "silence_pct": 70.0
+        },
+        {
+          "t": 2820.0,
+          "label": "47:00",
+          "rms_db": -50.4,
+          "peak_db": -6.1,
+          "silence_pct": 66.7
+        },
+        {
+          "t": 2835.0,
+          "label": "47:15",
+          "rms_db": -52.2,
+          "peak_db": -13.4,
+          "silence_pct": 79.3
+        },
+        {
+          "t": 2850.0,
+          "label": "47:30",
+          "rms_db": -47.3,
+          "peak_db": -6.9,
+          "silence_pct": 66.7
+        },
+        {
+          "t": 2865.0,
+          "label": "47:45",
+          "rms_db": -49.3,
+          "peak_db": -7.1,
+          "silence_pct": 62.0
+        },
+        {
+          "t": 2880.0,
+          "label": "48:00",
+          "rms_db": -54.3,
+          "peak_db": -10.4,
+          "silence_pct": 57.3
+        },
+        {
+          "t": 2895.0,
+          "label": "48:15",
+          "rms_db": -56.9,
+          "peak_db": -11.2,
+          "silence_pct": 59.3
+        },
+        {
+          "t": 2910.0,
+          "label": "48:30",
+          "rms_db": -53.7,
+          "peak_db": -9.3,
+          "silence_pct": 70.0
+        },
+        {
+          "t": 2925.0,
+          "label": "48:45",
+          "rms_db": -48.9,
+          "peak_db": -11.9,
+          "silence_pct": 49.3
+        },
+        {
+          "t": 2940.0,
+          "label": "49:00",
+          "rms_db": -43.5,
+          "peak_db": -9.9,
+          "silence_pct": 47.3
+        },
+        {
+          "t": 2955.0,
+          "label": "49:15",
+          "rms_db": -45.3,
+          "peak_db": -7.8,
+          "silence_pct": 49.3
+        },
+        {
+          "t": 2970.0,
+          "label": "49:30",
+          "rms_db": -42.5,
+          "peak_db": -8.9,
+          "silence_pct": 38.7
+        },
+        {
+          "t": 2985.0,
+          "label": "49:45",
+          "rms_db": -45.2,
+          "peak_db": -11.8,
+          "silence_pct": 42.7
+        },
+        {
+          "t": 3000.0,
+          "label": "50:00",
+          "rms_db": -50.3,
+          "peak_db": -12.5,
+          "silence_pct": 58.0
+        },
+        {
+          "t": 3015.0,
+          "label": "50:15",
+          "rms_db": -54.0,
+          "peak_db": -9.4,
+          "silence_pct": 59.3
+        },
+        {
+          "t": 3030.0,
+          "label": "50:30",
+          "rms_db": -52.5,
+          "peak_db": -9.5,
+          "silence_pct": 66.7
+        },
+        {
+          "t": 3045.0,
+          "label": "50:45",
+          "rms_db": -49.7,
+          "peak_db": -9.6,
+          "silence_pct": 52.7
+        },
+        {
+          "t": 3060.0,
+          "label": "51:00",
+          "rms_db": -54.4,
+          "peak_db": -5.9,
+          "silence_pct": 62.7
+        },
+        {
+          "t": 3075.0,
+          "label": "51:15",
+          "rms_db": -56.6,
+          "peak_db": -11.3,
+          "silence_pct": 74.7
+        },
+        {
+          "t": 3090.0,
+          "label": "51:30",
+          "rms_db": -51.7,
+          "peak_db": -11.5,
+          "silence_pct": 56.7
+        },
+        {
+          "t": 3105.0,
+          "label": "51:45",
+          "rms_db": -54.2,
+          "peak_db": -12.3,
+          "silence_pct": 62.7
+        },
+        {
+          "t": 3120.0,
+          "label": "52:00",
+          "rms_db": -52.0,
+          "peak_db": -10.1,
+          "silence_pct": 74.7
+        },
+        {
+          "t": 3135.0,
+          "label": "52:15",
+          "rms_db": -49.8,
+          "peak_db": -9.0,
+          "silence_pct": 59.3
+        },
+        {
+          "t": 3150.0,
+          "label": "52:30",
+          "rms_db": -48.8,
+          "peak_db": -8.0,
+          "silence_pct": 48.0
+        },
+        {
+          "t": 3165.0,
+          "label": "52:45",
+          "rms_db": -51.5,
+          "peak_db": -8.8,
+          "silence_pct": 65.3
+        },
+        {
+          "t": 3180.0,
+          "label": "53:00",
+          "rms_db": -43.4,
+          "peak_db": -6.4,
+          "silence_pct": 41.3
+        },
+        {
+          "t": 3195.0,
+          "label": "53:15",
+          "rms_db": -51.2,
+          "peak_db": -13.3,
+          "silence_pct": 62.0
+        },
+        {
+          "t": 3210.0,
+          "label": "53:30",
+          "rms_db": -43.4,
+          "peak_db": -11.1,
+          "silence_pct": 42.7
+        },
+        {
+          "t": 3225.0,
+          "label": "53:45",
+          "rms_db": -48.2,
+          "peak_db": -10.1,
+          "silence_pct": 53.3
+        },
+        {
+          "t": 3240.0,
+          "label": "54:00",
+          "rms_db": -47.8,
+          "peak_db": -7.4,
+          "silence_pct": 55.3
+        },
+        {
+          "t": 3255.0,
+          "label": "54:15",
+          "rms_db": -43.2,
+          "peak_db": -9.2,
+          "silence_pct": 40.0
+        },
+        {
+          "t": 3270.0,
+          "label": "54:30",
+          "rms_db": -54.1,
+          "peak_db": -11.2,
+          "silence_pct": 60.7
+        },
+        {
+          "t": 3285.0,
+          "label": "54:45",
+          "rms_db": -45.1,
+          "peak_db": -10.3,
+          "silence_pct": 41.3
+        },
+        {
+          "t": 3300.0,
+          "label": "55:00",
+          "rms_db": -42.6,
+          "peak_db": -6.2,
+          "silence_pct": 34.0
+        },
+        {
+          "t": 3315.0,
+          "label": "55:15",
+          "rms_db": -44.6,
+          "peak_db": -6.9,
+          "silence_pct": 39.3
+        },
+        {
+          "t": 3330.0,
+          "label": "55:30",
+          "rms_db": -51.4,
+          "peak_db": -7.4,
+          "silence_pct": 64.7
+        },
+        {
+          "t": 3345.0,
+          "label": "55:45",
+          "rms_db": -40.9,
+          "peak_db": -9.3,
+          "silence_pct": 37.3
+        },
+        {
+          "t": 3360.0,
+          "label": "56:00",
+          "rms_db": -56.1,
+          "peak_db": -11.6,
+          "silence_pct": 78.7
+        },
+        {
+          "t": 3375.0,
+          "label": "56:15",
+          "rms_db": -52.5,
+          "peak_db": -6.0,
+          "silence_pct": 60.7
+        },
+        {
+          "t": 3390.0,
+          "label": "56:30",
+          "rms_db": -42.0,
+          "peak_db": -11.1,
+          "silence_pct": 41.3
+        },
+        {
+          "t": 3405.0,
+          "label": "56:45",
+          "rms_db": -50.4,
+          "peak_db": -9.5,
+          "silence_pct": 63.3
+        },
+        {
+          "t": 3420.0,
+          "label": "57:00",
+          "rms_db": -53.9,
+          "peak_db": -14.1,
+          "silence_pct": 64.0
+        },
+        {
+          "t": 3435.0,
+          "label": "57:15",
+          "rms_db": -46.1,
+          "peak_db": -12.3,
+          "silence_pct": 42.0
+        },
+        {
+          "t": 3450.0,
+          "label": "57:30",
+          "rms_db": -46.2,
+          "peak_db": -11.3,
+          "silence_pct": 48.7
+        },
+        {
+          "t": 3465.0,
+          "label": "57:45",
+          "rms_db": -50.9,
+          "peak_db": -10.2,
+          "silence_pct": 56.7
+        },
+        {
+          "t": 3480.0,
+          "label": "58:00",
+          "rms_db": -54.6,
+          "peak_db": -10.8,
+          "silence_pct": 74.0
+        },
+        {
+          "t": 3495.0,
+          "label": "58:15",
+          "rms_db": -44.0,
+          "peak_db": -7.8,
+          "silence_pct": 46.0
+        },
+        {
+          "t": 3510.0,
+          "label": "58:30",
+          "rms_db": -46.1,
+          "peak_db": -6.0,
+          "silence_pct": 56.7
+        },
+        {
+          "t": 3525.0,
+          "label": "58:45",
+          "rms_db": -42.4,
+          "peak_db": -7.2,
+          "silence_pct": 48.0
+        },
+        {
+          "t": 3540.0,
+          "label": "59:00",
+          "rms_db": -47.7,
+          "peak_db": -10.3,
+          "silence_pct": 60.7
+        },
+        {
+          "t": 3555.0,
+          "label": "59:15",
+          "rms_db": -60.2,
+          "peak_db": -10.6,
+          "silence_pct": 75.3
+        },
+        {
+          "t": 3570.0,
+          "label": "59:30",
+          "rms_db": -60.1,
+          "peak_db": -9.1,
+          "silence_pct": 74.0
+        },
+        {
+          "t": 3585.0,
+          "label": "59:45",
+          "rms_db": -48.7,
+          "peak_db": -10.7,
+          "silence_pct": 51.3
+        },
+        {
+          "t": 3600.0,
+          "label": "1:00:00",
+          "rms_db": -50.2,
+          "peak_db": -13.0,
+          "silence_pct": 65.3
+        },
+        {
+          "t": 3615.0,
+          "label": "1:00:15",
+          "rms_db": -48.8,
+          "peak_db": -11.7,
+          "silence_pct": 50.0
+        },
+        {
+          "t": 3630.0,
+          "label": "1:00:30",
+          "rms_db": -44.1,
+          "peak_db": -9.5,
+          "silence_pct": 50.7
+        },
+        {
+          "t": 3645.0,
+          "label": "1:00:45",
+          "rms_db": -49.2,
+          "peak_db": -12.5,
+          "silence_pct": 47.3
+        },
+        {
+          "t": 3660.0,
+          "label": "1:01:00",
+          "rms_db": -54.2,
+          "peak_db": -9.6,
+          "silence_pct": 70.0
+        },
+        {
+          "t": 3675.0,
+          "label": "1:01:15",
+          "rms_db": -50.4,
+          "peak_db": -11.5,
+          "silence_pct": 63.3
+        },
+        {
+          "t": 3690.0,
+          "label": "1:01:30",
+          "rms_db": -43.4,
+          "peak_db": -12.7,
+          "silence_pct": 50.0
+        },
+        {
+          "t": 3705.0,
+          "label": "1:01:45",
+          "rms_db": -52.6,
+          "peak_db": -5.9,
+          "silence_pct": 66.0
+        },
+        {
+          "t": 3720.0,
+          "label": "1:02:00",
+          "rms_db": -51.5,
+          "peak_db": -11.1,
+          "silence_pct": 66.0
+        },
+        {
+          "t": 3735.0,
+          "label": "1:02:15",
+          "rms_db": -46.3,
+          "peak_db": -10.9,
+          "silence_pct": 55.3
+        },
+        {
+          "t": 3750.0,
+          "label": "1:02:30",
+          "rms_db": -49.5,
+          "peak_db": -11.0,
+          "silence_pct": 56.7
+        },
+        {
+          "t": 3765.0,
+          "label": "1:02:45",
+          "rms_db": -55.2,
+          "peak_db": -11.9,
+          "silence_pct": 68.0
+        },
+        {
+          "t": 3780.0,
+          "label": "1:03:00",
+          "rms_db": -54.0,
+          "peak_db": -6.1,
+          "silence_pct": 77.3
+        },
+        {
+          "t": 3795.0,
+          "label": "1:03:15",
+          "rms_db": -59.2,
+          "peak_db": -10.5,
+          "silence_pct": 75.3
+        },
+        {
+          "t": 3810.0,
+          "label": "1:03:30",
+          "rms_db": -51.0,
+          "peak_db": -11.2,
+          "silence_pct": 52.0
+        },
+        {
+          "t": 3825.0,
+          "label": "1:03:45",
+          "rms_db": -55.1,
+          "peak_db": -7.9,
+          "silence_pct": 71.3
+        },
+        {
+          "t": 3840.0,
+          "label": "1:04:00",
+          "rms_db": -45.2,
+          "peak_db": -9.7,
+          "silence_pct": 55.3
+        },
+        {
+          "t": 3855.0,
+          "label": "1:04:15",
+          "rms_db": -46.7,
+          "peak_db": -8.7,
+          "silence_pct": 63.3
+        },
+        {
+          "t": 3870.0,
+          "label": "1:04:30",
+          "rms_db": -56.2,
+          "peak_db": -10.4,
+          "silence_pct": 76.7
+        },
+        {
+          "t": 3885.0,
+          "label": "1:04:45",
+          "rms_db": -48.7,
+          "peak_db": -9.9,
+          "silence_pct": 56.0
+        },
+        {
+          "t": 3900.0,
+          "label": "1:05:00",
+          "rms_db": -42.8,
+          "peak_db": -8.3,
+          "silence_pct": 42.0
+        },
+        {
+          "t": 3915.0,
+          "label": "1:05:15",
+          "rms_db": -44.3,
+          "peak_db": -8.4,
+          "silence_pct": 54.0
+        },
+        {
+          "t": 3930.0,
+          "label": "1:05:30",
+          "rms_db": -46.5,
+          "peak_db": -10.0,
+          "silence_pct": 50.7
+        },
+        {
+          "t": 3945.0,
+          "label": "1:05:45",
+          "rms_db": -51.4,
+          "peak_db": -6.3,
+          "silence_pct": 62.0
+        },
+        {
+          "t": 3960.0,
+          "label": "1:06:00",
+          "rms_db": -50.9,
+          "peak_db": -9.9,
+          "silence_pct": 57.3
+        },
+        {
+          "t": 3975.0,
+          "label": "1:06:15",
+          "rms_db": -50.0,
+          "peak_db": -11.1,
+          "silence_pct": 66.7
+        },
+        {
+          "t": 3990.0,
+          "label": "1:06:30",
+          "rms_db": -58.9,
+          "peak_db": -8.8,
+          "silence_pct": 85.3
+        },
+        {
+          "t": 4005.0,
+          "label": "1:06:45",
+          "rms_db": -53.2,
+          "peak_db": -5.3,
+          "silence_pct": 64.7
+        },
+        {
+          "t": 4020.0,
+          "label": "1:07:00",
+          "rms_db": -53.9,
+          "peak_db": -5.9,
+          "silence_pct": 66.7
+        },
+        {
+          "t": 4035.0,
+          "label": "1:07:15",
+          "rms_db": -56.7,
+          "peak_db": -16.0,
+          "silence_pct": 86.7
+        },
+        {
+          "t": 4050.0,
+          "label": "1:07:30",
+          "rms_db": -49.8,
+          "peak_db": -9.0,
+          "silence_pct": 60.7
+        },
+        {
+          "t": 4065.0,
+          "label": "1:07:45",
+          "rms_db": -53.2,
+          "peak_db": -8.6,
+          "silence_pct": 56.7
+        },
+        {
+          "t": 4080.0,
+          "label": "1:08:00",
+          "rms_db": -59.1,
+          "peak_db": -10.9,
+          "silence_pct": 69.3
+        },
+        {
+          "t": 4095.0,
+          "label": "1:08:15",
+          "rms_db": -51.9,
+          "peak_db": -6.0,
+          "silence_pct": 56.7
+        },
+        {
+          "t": 4110.0,
+          "label": "1:08:30",
+          "rms_db": -46.0,
+          "peak_db": -8.7,
+          "silence_pct": 44.0
+        },
+        {
+          "t": 4125.0,
+          "label": "1:08:45",
+          "rms_db": -39.8,
+          "peak_db": -8.5,
+          "silence_pct": 32.7
+        },
+        {
+          "t": 4140.0,
+          "label": "1:09:00",
+          "rms_db": -51.2,
+          "peak_db": -11.6,
+          "silence_pct": 46.0
+        },
+        {
+          "t": 4155.0,
+          "label": "1:09:15",
+          "rms_db": -52.3,
+          "peak_db": -12.7,
+          "silence_pct": 56.0
+        },
+        {
+          "t": 4170.0,
+          "label": "1:09:30",
+          "rms_db": -52.7,
+          "peak_db": -10.4,
+          "silence_pct": 54.0
+        },
+        {
+          "t": 4185.0,
+          "label": "1:09:45",
+          "rms_db": -57.9,
+          "peak_db": -12.1,
+          "silence_pct": 66.0
+        },
+        {
+          "t": 4200.0,
+          "label": "1:10:00",
+          "rms_db": -49.0,
+          "peak_db": -11.4,
+          "silence_pct": 48.7
+        },
+        {
+          "t": 4215.0,
+          "label": "1:10:15",
+          "rms_db": -48.6,
+          "peak_db": -9.9,
+          "silence_pct": 47.3
+        },
+        {
+          "t": 4230.0,
+          "label": "1:10:30",
+          "rms_db": -44.7,
+          "peak_db": -7.9,
+          "silence_pct": 44.7
+        },
+        {
+          "t": 4245.0,
+          "label": "1:10:45",
+          "rms_db": -47.9,
+          "peak_db": -9.3,
+          "silence_pct": 52.0
+        },
+        {
+          "t": 4260.0,
+          "label": "1:11:00",
+          "rms_db": -67.7,
+          "peak_db": -11.7,
+          "silence_pct": 88.7
+        },
+        {
+          "t": 4275.0,
+          "label": "1:11:15",
+          "rms_db": -84.8,
+          "peak_db": -34.3,
+          "silence_pct": 100.0
+        },
+        {
+          "t": 4290.0,
+          "label": "1:11:30",
+          "rms_db": -83.1,
+          "peak_db": -44.6,
+          "silence_pct": 100.0
+        },
+        {
+          "t": 4305.0,
+          "label": "1:11:45",
+          "rms_db": -82.8,
+          "peak_db": -44.5,
+          "silence_pct": 100.0
+        },
+        {
+          "t": 4320.0,
+          "label": "1:12:00",
+          "rms_db": -81.7,
+          "peak_db": -11.4,
+          "silence_pct": 96.7
+        },
+        {
+          "t": 4335.0,
+          "label": "1:12:15",
+          "rms_db": -51.5,
+          "peak_db": -6.0,
+          "silence_pct": 62.7
+        },
+        {
+          "t": 4350.0,
+          "label": "1:12:30",
+          "rms_db": -45.3,
+          "peak_db": -10.1,
+          "silence_pct": 54.0
+        },
+        {
+          "t": 4365.0,
+          "label": "1:12:45",
+          "rms_db": -50.2,
+          "peak_db": -9.6,
+          "silence_pct": 62.0
+        },
+        {
+          "t": 4380.0,
+          "label": "1:13:00",
+          "rms_db": -53.1,
+          "peak_db": -5.9,
+          "silence_pct": 68.0
+        },
+        {
+          "t": 4395.0,
+          "label": "1:13:15",
+          "rms_db": -45.5,
+          "peak_db": -6.8,
+          "silence_pct": 52.0
+        },
+        {
+          "t": 4410.0,
+          "label": "1:13:30",
+          "rms_db": -46.4,
+          "peak_db": -6.8,
+          "silence_pct": 54.7
+        },
+        {
+          "t": 4425.0,
+          "label": "1:13:45",
+          "rms_db": -48.5,
+          "peak_db": -5.7,
+          "silence_pct": 49.3
+        },
+        {
+          "t": 4440.0,
+          "label": "1:14:00",
+          "rms_db": -44.7,
+          "peak_db": -8.3,
+          "silence_pct": 48.0
+        },
+        {
+          "t": 4455.0,
+          "label": "1:14:15",
+          "rms_db": -45.2,
+          "peak_db": -11.4,
+          "silence_pct": 45.3
+        },
+        {
+          "t": 4470.0,
+          "label": "1:14:30",
+          "rms_db": -54.8,
+          "peak_db": -11.8,
+          "silence_pct": 67.3
+        },
+        {
+          "t": 4485.0,
+          "label": "1:14:45",
+          "rms_db": -44.5,
+          "peak_db": -10.1,
+          "silence_pct": 42.0
+        },
+        {
+          "t": 4500.0,
+          "label": "1:15:00",
+          "rms_db": -58.7,
+          "peak_db": -13.2,
+          "silence_pct": 68.7
+        },
+        {
+          "t": 4515.0,
+          "label": "1:15:15",
+          "rms_db": -57.1,
+          "peak_db": -6.7,
+          "silence_pct": 75.3
+        },
+        {
+          "t": 4530.0,
+          "label": "1:15:30",
+          "rms_db": -57.2,
+          "peak_db": -9.2,
+          "silence_pct": 62.7
+        },
+        {
+          "t": 4545.0,
+          "label": "1:15:45",
+          "rms_db": -51.6,
+          "peak_db": -6.5,
+          "silence_pct": 51.3
+        },
+        {
+          "t": 4560.0,
+          "label": "1:16:00",
+          "rms_db": -49.9,
+          "peak_db": -10.2,
+          "silence_pct": 58.0
+        },
+        {
+          "t": 4575.0,
+          "label": "1:16:15",
+          "rms_db": -49.4,
+          "peak_db": -9.5,
+          "silence_pct": 52.0
+        },
+        {
+          "t": 4590.0,
+          "label": "1:16:30",
+          "rms_db": -57.3,
+          "peak_db": -13.1,
+          "silence_pct": 74.0
+        },
+        {
+          "t": 4605.0,
+          "label": "1:16:45",
+          "rms_db": -59.6,
+          "peak_db": -7.9,
+          "silence_pct": 76.7
+        },
+        {
+          "t": 4620.0,
+          "label": "1:17:00",
+          "rms_db": -44.0,
+          "peak_db": -6.3,
+          "silence_pct": 52.0
+        },
+        {
+          "t": 4635.0,
+          "label": "1:17:15",
+          "rms_db": -44.2,
+          "peak_db": -15.2,
+          "silence_pct": 49.3
+        },
+        {
+          "t": 4650.0,
+          "label": "1:17:30",
+          "rms_db": -50.4,
+          "peak_db": -8.7,
+          "silence_pct": 66.7
+        },
+        {
+          "t": 4665.0,
+          "label": "1:17:45",
+          "rms_db": -54.9,
+          "peak_db": -8.4,
+          "silence_pct": 69.3
+        },
+        {
+          "t": 4680.0,
+          "label": "1:18:00",
+          "rms_db": -40.0,
+          "peak_db": -6.1,
+          "silence_pct": 43.3
+        },
+        {
+          "t": 4695.0,
+          "label": "1:18:15",
+          "rms_db": -46.1,
+          "peak_db": -8.5,
+          "silence_pct": 59.3
+        },
+        {
+          "t": 4710.0,
+          "label": "1:18:30",
+          "rms_db": -52.4,
+          "peak_db": -9.0,
+          "silence_pct": 63.3
+        },
+        {
+          "t": 4725.0,
+          "label": "1:18:45",
+          "rms_db": -56.3,
+          "peak_db": -11.1,
+          "silence_pct": 81.3
+        },
+        {
+          "t": 4740.0,
+          "label": "1:19:00",
+          "rms_db": -49.9,
+          "peak_db": -5.9,
+          "silence_pct": 58.7
+        },
+        {
+          "t": 4755.0,
+          "label": "1:19:15",
+          "rms_db": -47.2,
+          "peak_db": -9.4,
+          "silence_pct": 45.3
+        },
+        {
+          "t": 4770.0,
+          "label": "1:19:30",
+          "rms_db": -54.7,
+          "peak_db": -10.7,
+          "silence_pct": 69.3
+        },
+        {
+          "t": 4785.0,
+          "label": "1:19:45",
+          "rms_db": -55.5,
+          "peak_db": -7.8,
+          "silence_pct": 59.1
+        }
+      ],
+      "quiet_zones": []
+    },
+    {
+      "track": "ミツエ (MIC2)",
+      "meta": {
+        "duration_sec": 4794.383333,
+        "sample_rate": 48000,
+        "channels": 1,
+        "bit_rate": 1152001,
+        "size_mb": 658.41
+      },
+      "loudness": {
+        "integrated_lufs": -25.21,
+        "true_peak_db": 2.02,
+        "lra_lu": 22.7
+      },
+      "noise_floor_db": -63.4,
+      "median_speech_rms_db": -31.6,
+      "low_rumble_pct": 5.6,
+      "total_silence_pct": 55.1,
+      "silence_buckets": {
+        "0.4_to_0.8s": 812,
+        "0.8_to_1.5s": 700,
+        "over_1.5s": 431
+      },
+      "longest_silences": [
+        {
+          "start": 4269.9,
+          "end": 4335.4,
+          "duration": 65.5,
+          "time_label": "1:11:10"
+        },
+        {
+          "start": 13.7,
+          "end": 32.6,
+          "duration": 18.9,
+          "time_label": "00:14"
+        },
+        {
+          "start": 4063.8,
+          "end": 4074.1,
+          "duration": 10.3,
+          "time_label": "1:07:44"
+        },
+        {
+          "start": 2575.2,
+          "end": 2585.1,
+          "duration": 9.9,
+          "time_label": "42:55"
+        },
+        {
+          "start": 4209.6,
+          "end": 4217.6,
+          "duration": 8.0,
+          "time_label": "1:10:10"
+        },
+        {
+          "start": 3212.7,
+          "end": 3220.2,
+          "duration": 7.5,
+          "time_label": "53:33"
+        },
+        {
+          "start": 3256.4,
+          "end": 3263.7,
+          "duration": 7.3,
+          "time_label": "54:16"
+        },
+        {
+          "start": 1263.9,
+          "end": 1271.0,
+          "duration": 7.1,
+          "time_label": "21:04"
+        },
+        {
+          "start": 1302.7,
+          "end": 1309.8,
+          "duration": 7.1,
+          "time_label": "21:43"
+        },
+        {
+          "start": 2014.3,
+          "end": 2021.2,
+          "duration": 6.9,
+          "time_label": "33:34"
+        },
+        {
+          "start": 4149.3,
+          "end": 4156.2,
+          "duration": 6.9,
+          "time_label": "1:09:09"
+        },
+        {
+          "start": 4182.0,
+          "end": 4188.8,
+          "duration": 6.8,
+          "time_label": "1:09:42"
+        }
+      ],
+      "peak_events": [
+        {
+          "start": 4.2,
+          "end": 4.6,
+          "time_label": "00:04",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "みましょうか。"
+        },
+        {
+          "start": 936.8,
+          "end": 936.9,
+          "time_label": "15:37",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "手洗い上がい、そういう事だよ。"
+        },
+        {
+          "start": 955.5,
+          "end": 957.5,
+          "time_label": "15:56",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "ひとりでやれもないから。"
+        },
+        {
+          "start": 980.2,
+          "end": 980.3,
+          "time_label": "16:20",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "そっそっそっそ。"
+        },
+        {
+          "start": 1144.3,
+          "end": 1144.5,
+          "time_label": "19:04",
+          "peak_db": -0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "正直減らない"
+        },
+        {
+          "start": 1507.2,
+          "end": 1507.3,
+          "time_label": "25:07",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "ごめんなさい"
+        },
+        {
+          "start": 1594.5,
+          "end": 1596.4,
+          "time_label": "26:34",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "うん"
+        },
+        {
+          "start": 1598.4,
+          "end": 1598.6,
+          "time_label": "26:38",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "仕事"
+        },
+        {
+          "start": 1704.7,
+          "end": 1704.8,
+          "time_label": "28:25",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "第2個だとしては"
+        },
+        {
+          "start": 1737.4,
+          "end": 1737.5,
+          "time_label": "28:57",
+          "peak_db": -0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "やらと思って"
+        },
+        {
+          "start": 1759.0,
+          "end": 1759.4,
+          "time_label": "29:19",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "もうやめるじゃん"
+        },
+        {
+          "start": 1868.3,
+          "end": 1868.5,
+          "time_label": "31:08",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "気動しようすよ、"
+        },
+        {
+          "start": 1889.3,
+          "end": 1889.4,
+          "time_label": "31:29",
+          "peak_db": -0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "作ってる程で言っちゃうのね。"
+        },
+        {
+          "start": 2244.6,
+          "end": 2244.9,
+          "time_label": "37:25",
+          "peak_db": -0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "いいよ。"
+        },
+        {
+          "start": 2418.1,
+          "end": 2418.4,
+          "time_label": "40:18",
+          "peak_db": -0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "カレンダー。"
+        },
+        {
+          "start": 2509.1,
+          "end": 2511.1,
+          "time_label": "41:49",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "買いをってた、"
+        },
+        {
+          "start": 2632.4,
+          "end": 2632.7,
+          "time_label": "43:52",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "なんと言う。"
+        },
+        {
+          "start": 2669.9,
+          "end": 2670.0,
+          "time_label": "44:30",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "だそうか。"
+        },
+        {
+          "start": 2708.7,
+          "end": 2709.5,
+          "time_label": "45:09",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "ないんかいいなぁ"
+        },
+        {
+          "start": 2753.2,
+          "end": 2756.2,
+          "time_label": "45:53",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "ビンタって"
+        },
+        {
+          "start": 2763.7,
+          "end": 2766.2,
+          "time_label": "46:04",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "知らせます"
+        },
+        {
+          "start": 2783.9,
+          "end": 2784.4,
+          "time_label": "46:24",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "はい"
+        },
+        {
+          "start": 2796.3,
+          "end": 2796.4,
+          "time_label": "46:36",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "なんかオスススメある"
+        },
+        {
+          "start": 2804.2,
+          "end": 2804.7,
+          "time_label": "46:44",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "コーナー2つ目の"
+        },
+        {
+          "start": 2810.5,
+          "end": 2810.7,
+          "time_label": "46:50",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "いいやいやいやいやいやいや"
+        },
+        {
+          "start": 3064.8,
+          "end": 3065.1,
+          "time_label": "51:05",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "よそ"
+        },
+        {
+          "start": 3068.1,
+          "end": 3068.2,
+          "time_label": "51:08",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "らーゆう"
+        },
+        {
+          "start": 3142.6,
+          "end": 3143.0,
+          "time_label": "52:23",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "ここに来てアイユーフに出発めに来たもん"
+        },
+        {
+          "start": 3319.4,
+          "end": 3319.7,
+          "time_label": "55:19",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "そこ"
+        },
+        {
+          "start": 3356.3,
+          "end": 3356.4,
+          "time_label": "55:56",
+          "peak_db": 0.0,
+          "severity": "danger",
+          "track": "ミツエ (MIC2)",
+          "text": "まだまだまだ"
+        }
+      ],
+      "peak_count_total": 88,
+      "timeline": [
+        {
+          "t": 0.0,
+          "label": "00:00",
+          "rms_db": -56.3,
+          "peak_db": 0.0,
+          "silence_pct": 87.3
+        },
+        {
+          "t": 15.0,
+          "label": "00:15",
+          "rms_db": -64.8,
+          "peak_db": -37.3,
+          "silence_pct": 100.0
+        },
+        {
+          "t": 30.0,
+          "label": "00:30",
+          "rms_db": -50.9,
+          "peak_db": -21.7,
+          "silence_pct": 83.3
+        },
+        {
+          "t": 45.0,
+          "label": "00:45",
+          "rms_db": -43.7,
+          "peak_db": -6.1,
+          "silence_pct": 48.0
+        },
+        {
+          "t": 60.0,
+          "label": "01:00",
+          "rms_db": -49.6,
+          "peak_db": -16.0,
+          "silence_pct": 76.0
+        },
+        {
+          "t": 75.0,
+          "label": "01:15",
+          "rms_db": -40.2,
+          "peak_db": -3.4,
+          "silence_pct": 34.7
+        },
+        {
+          "t": 90.0,
+          "label": "01:30",
+          "rms_db": -43.5,
+          "peak_db": -11.9,
+          "silence_pct": 50.7
+        },
+        {
+          "t": 105.0,
+          "label": "01:45",
+          "rms_db": -49.5,
+          "peak_db": -7.1,
+          "silence_pct": 78.0
+        },
+        {
+          "t": 120.0,
+          "label": "02:00",
+          "rms_db": -42.0,
+          "peak_db": -0.2,
+          "silence_pct": 47.3
+        },
+        {
+          "t": 135.0,
+          "label": "02:15",
+          "rms_db": -42.9,
+          "peak_db": -8.6,
+          "silence_pct": 45.3
+        },
+        {
+          "t": 150.0,
+          "label": "02:30",
+          "rms_db": -39.7,
+          "peak_db": -1.4,
+          "silence_pct": 41.3
+        },
+        {
+          "t": 165.0,
+          "label": "02:45",
+          "rms_db": -44.6,
+          "peak_db": -7.7,
+          "silence_pct": 65.3
+        },
+        {
+          "t": 180.0,
+          "label": "03:00",
+          "rms_db": -49.0,
+          "peak_db": -12.9,
+          "silence_pct": 68.0
+        },
+        {
+          "t": 195.0,
+          "label": "03:15",
+          "rms_db": -36.8,
+          "peak_db": -7.7,
+          "silence_pct": 29.3
+        },
+        {
+          "t": 210.0,
+          "label": "03:30",
+          "rms_db": -37.3,
+          "peak_db": -4.3,
+          "silence_pct": 33.3
+        },
+        {
+          "t": 225.0,
+          "label": "03:45",
+          "rms_db": -37.8,
+          "peak_db": -5.0,
+          "silence_pct": 32.0
+        },
+        {
+          "t": 240.0,
+          "label": "04:00",
+          "rms_db": -48.6,
+          "peak_db": -10.0,
+          "silence_pct": 68.7
+        },
+        {
+          "t": 255.0,
+          "label": "04:15",
+          "rms_db": -42.2,
+          "peak_db": -7.3,
+          "silence_pct": 41.3
+        },
+        {
+          "t": 270.0,
+          "label": "04:30",
+          "rms_db": -36.9,
+          "peak_db": -6.8,
+          "silence_pct": 28.0
+        },
+        {
+          "t": 285.0,
+          "label": "04:45",
+          "rms_db": -37.3,
+          "peak_db": -5.3,
+          "silence_pct": 34.7
+        },
+        {
+          "t": 300.0,
+          "label": "05:00",
+          "rms_db": -39.4,
+          "peak_db": -9.1,
+          "silence_pct": 34.7
+        },
+        {
+          "t": 315.0,
+          "label": "05:15",
+          "rms_db": -38.4,
+          "peak_db": -8.3,
+          "silence_pct": 29.3
+        },
+        {
+          "t": 330.0,
+          "label": "05:30",
+          "rms_db": -51.7,
+          "peak_db": -13.5,
+          "silence_pct": 81.3
+        },
+        {
+          "t": 345.0,
+          "label": "05:45",
+          "rms_db": -47.5,
+          "peak_db": -7.5,
+          "silence_pct": 69.3
+        },
+        {
+          "t": 360.0,
+          "label": "06:00",
+          "rms_db": -45.1,
+          "peak_db": -11.9,
+          "silence_pct": 60.7
+        },
+        {
+          "t": 375.0,
+          "label": "06:15",
+          "rms_db": -41.6,
+          "peak_db": -7.3,
+          "silence_pct": 42.0
+        },
+        {
+          "t": 390.0,
+          "label": "06:30",
+          "rms_db": -38.2,
+          "peak_db": -0.6,
+          "silence_pct": 36.7
+        },
+        {
+          "t": 405.0,
+          "label": "06:45",
+          "rms_db": -38.0,
+          "peak_db": -9.3,
+          "silence_pct": 32.7
+        },
+        {
+          "t": 420.0,
+          "label": "07:00",
+          "rms_db": -42.5,
+          "peak_db": -10.4,
+          "silence_pct": 44.0
+        },
+        {
+          "t": 435.0,
+          "label": "07:15",
+          "rms_db": -46.7,
+          "peak_db": -7.2,
+          "silence_pct": 69.3
+        },
+        {
+          "t": 450.0,
+          "label": "07:30",
+          "rms_db": -48.2,
+          "peak_db": -12.5,
+          "silence_pct": 72.7
+        },
+        {
+          "t": 465.0,
+          "label": "07:45",
+          "rms_db": -45.4,
+          "peak_db": -12.2,
+          "silence_pct": 60.7
+        },
+        {
+          "t": 480.0,
+          "label": "08:00",
+          "rms_db": -48.8,
+          "peak_db": -17.6,
+          "silence_pct": 74.0
+        },
+        {
+          "t": 495.0,
+          "label": "08:15",
+          "rms_db": -51.1,
+          "peak_db": -9.6,
+          "silence_pct": 79.3
+        },
+        {
+          "t": 510.0,
+          "label": "08:30",
+          "rms_db": -42.2,
+          "peak_db": -4.8,
+          "silence_pct": 48.0
+        },
+        {
+          "t": 525.0,
+          "label": "08:45",
+          "rms_db": -37.9,
+          "peak_db": -5.6,
+          "silence_pct": 36.7
+        },
+        {
+          "t": 540.0,
+          "label": "09:00",
+          "rms_db": -41.0,
+          "peak_db": -10.1,
+          "silence_pct": 46.0
+        },
+        {
+          "t": 555.0,
+          "label": "09:15",
+          "rms_db": -36.3,
+          "peak_db": -8.9,
+          "silence_pct": 26.7
+        },
+        {
+          "t": 570.0,
+          "label": "09:30",
+          "rms_db": -43.1,
+          "peak_db": -6.7,
+          "silence_pct": 52.0
+        },
+        {
+          "t": 585.0,
+          "label": "09:45",
+          "rms_db": -43.6,
+          "peak_db": -7.5,
+          "silence_pct": 52.7
+        },
+        {
+          "t": 600.0,
+          "label": "10:00",
+          "rms_db": -47.1,
+          "peak_db": -14.9,
+          "silence_pct": 70.0
+        },
+        {
+          "t": 615.0,
+          "label": "10:15",
+          "rms_db": -47.9,
+          "peak_db": -8.5,
+          "silence_pct": 72.0
+        },
+        {
+          "t": 630.0,
+          "label": "10:30",
+          "rms_db": -43.2,
+          "peak_db": -1.7,
+          "silence_pct": 52.7
+        },
+        {
+          "t": 645.0,
+          "label": "10:45",
+          "rms_db": -46.8,
+          "peak_db": -8.9,
+          "silence_pct": 65.3
+        },
+        {
+          "t": 660.0,
+          "label": "11:00",
+          "rms_db": -36.5,
+          "peak_db": -7.2,
+          "silence_pct": 28.7
+        },
+        {
+          "t": 675.0,
+          "label": "11:15",
+          "rms_db": -36.7,
+          "peak_db": -6.2,
+          "silence_pct": 30.0
+        },
+        {
+          "t": 690.0,
+          "label": "11:30",
+          "rms_db": -40.9,
+          "peak_db": -10.6,
+          "silence_pct": 36.0
+        },
+        {
+          "t": 705.0,
+          "label": "11:45",
+          "rms_db": -40.6,
+          "peak_db": -4.4,
+          "silence_pct": 42.0
+        },
+        {
+          "t": 720.0,
+          "label": "12:00",
+          "rms_db": -49.5,
+          "peak_db": -10.2,
+          "silence_pct": 72.7
+        },
+        {
+          "t": 735.0,
+          "label": "12:15",
+          "rms_db": -40.4,
+          "peak_db": -4.8,
+          "silence_pct": 46.0
+        },
+        {
+          "t": 750.0,
+          "label": "12:30",
+          "rms_db": -41.6,
+          "peak_db": -2.5,
+          "silence_pct": 53.3
+        },
+        {
+          "t": 765.0,
+          "label": "12:45",
+          "rms_db": -43.3,
+          "peak_db": -7.6,
+          "silence_pct": 47.3
+        },
+        {
+          "t": 780.0,
+          "label": "13:00",
+          "rms_db": -37.8,
+          "peak_db": -8.1,
+          "silence_pct": 27.3
+        },
+        {
+          "t": 795.0,
+          "label": "13:15",
+          "rms_db": -45.9,
+          "peak_db": -8.8,
+          "silence_pct": 57.3
+        },
+        {
+          "t": 810.0,
+          "label": "13:30",
+          "rms_db": -43.8,
+          "peak_db": -7.1,
+          "silence_pct": 54.0
+        },
+        {
+          "t": 825.0,
+          "label": "13:45",
+          "rms_db": -37.5,
+          "peak_db": -3.4,
+          "silence_pct": 31.3
+        },
+        {
+          "t": 840.0,
+          "label": "14:00",
+          "rms_db": -46.4,
+          "peak_db": -9.6,
+          "silence_pct": 69.3
+        },
+        {
+          "t": 855.0,
+          "label": "14:15",
+          "rms_db": -42.0,
+          "peak_db": -0.1,
+          "silence_pct": 54.7
+        },
+        {
+          "t": 870.0,
+          "label": "14:30",
+          "rms_db": -47.1,
+          "peak_db": -8.5,
+          "silence_pct": 64.7
+        },
+        {
+          "t": 885.0,
+          "label": "14:45",
+          "rms_db": -52.1,
+          "peak_db": -9.7,
+          "silence_pct": 80.7
+        },
+        {
+          "t": 900.0,
+          "label": "15:00",
+          "rms_db": -50.9,
+          "peak_db": -15.5,
+          "silence_pct": 75.3
+        },
+        {
+          "t": 915.0,
+          "label": "15:15",
+          "rms_db": -45.7,
+          "peak_db": -10.4,
+          "silence_pct": 60.0
+        },
+        {
+          "t": 930.0,
+          "label": "15:30",
+          "rms_db": -41.0,
+          "peak_db": 0.0,
+          "silence_pct": 48.0
+        },
+        {
+          "t": 945.0,
+          "label": "15:45",
+          "rms_db": -33.5,
+          "peak_db": 0.0,
+          "silence_pct": 30.7
+        },
+        {
+          "t": 960.0,
+          "label": "16:00",
+          "rms_db": -35.3,
+          "peak_db": -3.2,
+          "silence_pct": 26.7
+        },
+        {
+          "t": 975.0,
+          "label": "16:15",
+          "rms_db": -41.3,
+          "peak_db": 0.0,
+          "silence_pct": 46.0
+        },
+        {
+          "t": 990.0,
+          "label": "16:30",
+          "rms_db": -42.8,
+          "peak_db": -5.8,
+          "silence_pct": 52.7
+        },
+        {
+          "t": 1005.0,
+          "label": "16:45",
+          "rms_db": -42.8,
+          "peak_db": -9.3,
+          "silence_pct": 52.0
+        },
+        {
+          "t": 1020.0,
+          "label": "17:00",
+          "rms_db": -41.9,
+          "peak_db": -8.6,
+          "silence_pct": 48.0
+        },
+        {
+          "t": 1035.0,
+          "label": "17:15",
+          "rms_db": -38.6,
+          "peak_db": -6.2,
+          "silence_pct": 40.7
+        },
+        {
+          "t": 1050.0,
+          "label": "17:30",
+          "rms_db": -35.1,
+          "peak_db": -0.4,
+          "silence_pct": 24.0
+        },
+        {
+          "t": 1065.0,
+          "label": "17:45",
+          "rms_db": -40.2,
+          "peak_db": -8.7,
+          "silence_pct": 40.7
+        },
+        {
+          "t": 1080.0,
+          "label": "18:00",
+          "rms_db": -40.9,
+          "peak_db": -12.2,
+          "silence_pct": 37.3
+        },
+        {
+          "t": 1095.0,
+          "label": "18:15",
+          "rms_db": -44.3,
+          "peak_db": -6.0,
+          "silence_pct": 53.3
+        },
+        {
+          "t": 1110.0,
+          "label": "18:30",
+          "rms_db": -36.5,
+          "peak_db": -1.6,
+          "silence_pct": 29.3
+        },
+        {
+          "t": 1125.0,
+          "label": "18:45",
+          "rms_db": -46.6,
+          "peak_db": -9.3,
+          "silence_pct": 65.3
+        },
+        {
+          "t": 1140.0,
+          "label": "19:00",
+          "rms_db": -42.4,
+          "peak_db": -0.0,
+          "silence_pct": 50.0
+        },
+        {
+          "t": 1155.0,
+          "label": "19:15",
+          "rms_db": -44.4,
+          "peak_db": -12.7,
+          "silence_pct": 53.3
+        },
+        {
+          "t": 1170.0,
+          "label": "19:30",
+          "rms_db": -49.3,
+          "peak_db": -15.2,
+          "silence_pct": 80.7
+        },
+        {
+          "t": 1185.0,
+          "label": "19:45",
+          "rms_db": -44.2,
+          "peak_db": -12.1,
+          "silence_pct": 59.3
+        },
+        {
+          "t": 1200.0,
+          "label": "20:00",
+          "rms_db": -49.4,
+          "peak_db": -19.6,
+          "silence_pct": 84.0
+        },
+        {
+          "t": 1215.0,
+          "label": "20:15",
+          "rms_db": -50.2,
+          "peak_db": -17.0,
+          "silence_pct": 82.7
+        },
+        {
+          "t": 1230.0,
+          "label": "20:30",
+          "rms_db": -51.6,
+          "peak_db": -16.8,
+          "silence_pct": 92.7
+        },
+        {
+          "t": 1245.0,
+          "label": "20:45",
+          "rms_db": -48.0,
+          "peak_db": -15.2,
+          "silence_pct": 80.0
+        },
+        {
+          "t": 1260.0,
+          "label": "21:00",
+          "rms_db": -52.3,
+          "peak_db": -22.7,
+          "silence_pct": 88.0
+        },
+        {
+          "t": 1275.0,
+          "label": "21:15",
+          "rms_db": -51.2,
+          "peak_db": -17.6,
+          "silence_pct": 88.0
+        },
+        {
+          "t": 1290.0,
+          "label": "21:30",
+          "rms_db": -48.8,
+          "peak_db": -12.7,
+          "silence_pct": 70.0
+        },
+        {
+          "t": 1305.0,
+          "label": "21:45",
+          "rms_db": -50.5,
+          "peak_db": -18.2,
+          "silence_pct": 86.7
+        },
+        {
+          "t": 1320.0,
+          "label": "22:00",
+          "rms_db": -46.1,
+          "peak_db": -10.8,
+          "silence_pct": 56.0
+        },
+        {
+          "t": 1335.0,
+          "label": "22:15",
+          "rms_db": -39.6,
+          "peak_db": -6.4,
+          "silence_pct": 36.7
+        },
+        {
+          "t": 1350.0,
+          "label": "22:30",
+          "rms_db": -50.7,
+          "peak_db": -10.0,
+          "silence_pct": 75.3
+        },
+        {
+          "t": 1365.0,
+          "label": "22:45",
+          "rms_db": -45.3,
+          "peak_db": -10.4,
+          "silence_pct": 62.0
+        },
+        {
+          "t": 1380.0,
+          "label": "23:00",
+          "rms_db": -45.8,
+          "peak_db": -11.8,
+          "silence_pct": 63.3
+        },
+        {
+          "t": 1395.0,
+          "label": "23:15",
+          "rms_db": -37.1,
+          "peak_db": -9.5,
+          "silence_pct": 28.0
+        },
+        {
+          "t": 1410.0,
+          "label": "23:30",
+          "rms_db": -38.1,
+          "peak_db": -8.2,
+          "silence_pct": 32.7
+        },
+        {
+          "t": 1425.0,
+          "label": "23:45",
+          "rms_db": -37.2,
+          "peak_db": -7.7,
+          "silence_pct": 35.3
+        },
+        {
+          "t": 1440.0,
+          "label": "24:00",
+          "rms_db": -36.8,
+          "peak_db": -6.8,
+          "silence_pct": 32.7
+        },
+        {
+          "t": 1455.0,
+          "label": "24:15",
+          "rms_db": -42.6,
+          "peak_db": -10.4,
+          "silence_pct": 52.7
+        },
+        {
+          "t": 1470.0,
+          "label": "24:30",
+          "rms_db": -47.3,
+          "peak_db": -4.7,
+          "silence_pct": 70.0
+        },
+        {
+          "t": 1485.0,
+          "label": "24:45",
+          "rms_db": -50.8,
+          "peak_db": -20.4,
+          "silence_pct": 80.7
+        },
+        {
+          "t": 1500.0,
+          "label": "25:00",
+          "rms_db": -35.7,
+          "peak_db": 0.0,
+          "silence_pct": 32.0
+        },
+        {
+          "t": 1515.0,
+          "label": "25:15",
+          "rms_db": -45.9,
+          "peak_db": -7.7,
+          "silence_pct": 66.0
+        },
+        {
+          "t": 1530.0,
+          "label": "25:30",
+          "rms_db": -41.5,
+          "peak_db": -4.0,
+          "silence_pct": 52.0
+        },
+        {
+          "t": 1545.0,
+          "label": "25:45",
+          "rms_db": -46.3,
+          "peak_db": -14.8,
+          "silence_pct": 63.3
+        },
+        {
+          "t": 1560.0,
+          "label": "26:00",
+          "rms_db": -38.3,
+          "peak_db": -8.4,
+          "silence_pct": 26.0
+        },
+        {
+          "t": 1575.0,
+          "label": "26:15",
+          "rms_db": -39.1,
+          "peak_db": -5.6,
+          "silence_pct": 34.7
+        },
+        {
+          "t": 1590.0,
+          "label": "26:30",
+          "rms_db": -33.2,
+          "peak_db": 0.0,
+          "silence_pct": 20.7
+        },
+        {
+          "t": 1605.0,
+          "label": "26:45",
+          "rms_db": -43.5,
+          "peak_db": -7.9,
+          "silence_pct": 60.7
+        },
+        {
+          "t": 1620.0,
+          "label": "27:00",
+          "rms_db": -45.4,
+          "peak_db": -0.3,
+          "silence_pct": 64.7
+        },
+        {
+          "t": 1635.0,
+          "label": "27:15",
+          "rms_db": -43.6,
+          "peak_db": -8.3,
+          "silence_pct": 55.3
+        },
+        {
+          "t": 1650.0,
+          "label": "27:30",
+          "rms_db": -32.5,
+          "peak_db": -1.2,
+          "silence_pct": 23.3
+        },
+        {
+          "t": 1665.0,
+          "label": "27:45",
+          "rms_db": -40.9,
+          "peak_db": -5.3,
+          "silence_pct": 53.3
+        },
+        {
+          "t": 1680.0,
+          "label": "28:00",
+          "rms_db": -36.9,
+          "peak_db": -4.0,
+          "silence_pct": 36.7
+        },
+        {
+          "t": 1695.0,
+          "label": "28:15",
+          "rms_db": -36.7,
+          "peak_db": 0.0,
+          "silence_pct": 33.3
+        },
+        {
+          "t": 1710.0,
+          "label": "28:30",
+          "rms_db": -35.1,
+          "peak_db": -0.6,
+          "silence_pct": 26.0
+        },
+        {
+          "t": 1725.0,
+          "label": "28:45",
+          "rms_db": -36.3,
+          "peak_db": -0.0,
+          "silence_pct": 31.3
+        },
+        {
+          "t": 1740.0,
+          "label": "29:00",
+          "rms_db": -39.6,
+          "peak_db": -3.4,
+          "silence_pct": 40.7
+        },
+        {
+          "t": 1755.0,
+          "label": "29:15",
+          "rms_db": -40.9,
+          "peak_db": 0.0,
+          "silence_pct": 47.3
+        },
+        {
+          "t": 1770.0,
+          "label": "29:30",
+          "rms_db": -37.3,
+          "peak_db": -5.9,
+          "silence_pct": 35.3
+        },
+        {
+          "t": 1785.0,
+          "label": "29:45",
+          "rms_db": -34.1,
+          "peak_db": -5.3,
+          "silence_pct": 26.0
+        },
+        {
+          "t": 1800.0,
+          "label": "30:00",
+          "rms_db": -40.9,
+          "peak_db": -6.6,
+          "silence_pct": 46.7
+        },
+        {
+          "t": 1815.0,
+          "label": "30:15",
+          "rms_db": -37.4,
+          "peak_db": -8.1,
+          "silence_pct": 34.7
+        },
+        {
+          "t": 1830.0,
+          "label": "30:30",
+          "rms_db": -38.9,
+          "peak_db": -2.2,
+          "silence_pct": 42.0
+        },
+        {
+          "t": 1845.0,
+          "label": "30:45",
+          "rms_db": -43.5,
+          "peak_db": -3.6,
+          "silence_pct": 50.7
+        },
+        {
+          "t": 1860.0,
+          "label": "31:00",
+          "rms_db": -38.0,
+          "peak_db": 0.0,
+          "silence_pct": 36.0
+        },
+        {
+          "t": 1875.0,
+          "label": "31:15",
+          "rms_db": -41.1,
+          "peak_db": -0.0,
+          "silence_pct": 44.7
+        },
+        {
+          "t": 1890.0,
+          "label": "31:30",
+          "rms_db": -45.9,
+          "peak_db": -4.9,
+          "silence_pct": 62.0
+        },
+        {
+          "t": 1905.0,
+          "label": "31:45",
+          "rms_db": -48.3,
+          "peak_db": -2.0,
+          "silence_pct": 74.7
+        },
+        {
+          "t": 1920.0,
+          "label": "32:00",
+          "rms_db": -47.3,
+          "peak_db": -13.6,
+          "silence_pct": 71.3
+        },
+        {
+          "t": 1935.0,
+          "label": "32:15",
+          "rms_db": -46.1,
+          "peak_db": -17.5,
+          "silence_pct": 62.0
+        },
+        {
+          "t": 1950.0,
+          "label": "32:30",
+          "rms_db": -49.9,
+          "peak_db": -21.8,
+          "silence_pct": 82.0
+        },
+        {
+          "t": 1965.0,
+          "label": "32:45",
+          "rms_db": -46.0,
+          "peak_db": -15.8,
+          "silence_pct": 67.3
+        },
+        {
+          "t": 1980.0,
+          "label": "33:00",
+          "rms_db": -49.9,
+          "peak_db": -22.0,
+          "silence_pct": 86.0
+        },
+        {
+          "t": 1995.0,
+          "label": "33:15",
+          "rms_db": -49.7,
+          "peak_db": -9.8,
+          "silence_pct": 79.3
+        },
+        {
+          "t": 2010.0,
+          "label": "33:30",
+          "rms_db": -71.4,
+          "peak_db": -15.5,
+          "silence_pct": 79.3
+        },
+        {
+          "t": 2025.0,
+          "label": "33:45",
+          "rms_db": -48.0,
+          "peak_db": -18.3,
+          "silence_pct": 70.0
+        },
+        {
+          "t": 2040.0,
+          "label": "34:00",
+          "rms_db": -48.7,
+          "peak_db": -16.7,
+          "silence_pct": 84.7
+        },
+        {
+          "t": 2055.0,
+          "label": "34:15",
+          "rms_db": -50.5,
+          "peak_db": -18.2,
+          "silence_pct": 76.7
+        },
+        {
+          "t": 2070.0,
+          "label": "34:30",
+          "rms_db": -41.6,
+          "peak_db": -11.9,
+          "silence_pct": 46.7
+        },
+        {
+          "t": 2085.0,
+          "label": "34:45",
+          "rms_db": -51.1,
+          "peak_db": -17.5,
+          "silence_pct": 77.3
+        },
+        {
+          "t": 2100.0,
+          "label": "35:00",
+          "rms_db": -48.2,
+          "peak_db": -16.5,
+          "silence_pct": 72.7
+        },
+        {
+          "t": 2115.0,
+          "label": "35:15",
+          "rms_db": -48.9,
+          "peak_db": -18.0,
+          "silence_pct": 70.0
+        },
+        {
+          "t": 2130.0,
+          "label": "35:30",
+          "rms_db": -51.3,
+          "peak_db": -10.2,
+          "silence_pct": 82.0
+        },
+        {
+          "t": 2145.0,
+          "label": "35:45",
+          "rms_db": -44.4,
+          "peak_db": -0.4,
+          "silence_pct": 61.3
+        },
+        {
+          "t": 2160.0,
+          "label": "36:00",
+          "rms_db": -50.1,
+          "peak_db": -12.9,
+          "silence_pct": 75.3
+        },
+        {
+          "t": 2175.0,
+          "label": "36:15",
+          "rms_db": -48.4,
+          "peak_db": -14.2,
+          "silence_pct": 68.0
+        },
+        {
+          "t": 2190.0,
+          "label": "36:30",
+          "rms_db": -34.6,
+          "peak_db": -8.6,
+          "silence_pct": 23.3
+        },
+        {
+          "t": 2205.0,
+          "label": "36:45",
+          "rms_db": -48.1,
+          "peak_db": -10.8,
+          "silence_pct": 69.3
+        },
+        {
+          "t": 2220.0,
+          "label": "37:00",
+          "rms_db": -45.5,
+          "peak_db": -9.4,
+          "silence_pct": 56.7
+        },
+        {
+          "t": 2235.0,
+          "label": "37:15",
+          "rms_db": -45.1,
+          "peak_db": -0.0,
+          "silence_pct": 56.0
+        },
+        {
+          "t": 2250.0,
+          "label": "37:30",
+          "rms_db": -41.5,
+          "peak_db": -3.4,
+          "silence_pct": 46.0
+        },
+        {
+          "t": 2265.0,
+          "label": "37:45",
+          "rms_db": -48.7,
+          "peak_db": -5.1,
+          "silence_pct": 64.0
+        },
+        {
+          "t": 2280.0,
+          "label": "38:00",
+          "rms_db": -49.2,
+          "peak_db": -5.9,
+          "silence_pct": 72.0
+        },
+        {
+          "t": 2295.0,
+          "label": "38:15",
+          "rms_db": -48.0,
+          "peak_db": -12.1,
+          "silence_pct": 78.0
+        },
+        {
+          "t": 2310.0,
+          "label": "38:30",
+          "rms_db": -35.5,
+          "peak_db": -2.5,
+          "silence_pct": 34.7
+        },
+        {
+          "t": 2325.0,
+          "label": "38:45",
+          "rms_db": -42.6,
+          "peak_db": -2.0,
+          "silence_pct": 55.3
+        },
+        {
+          "t": 2340.0,
+          "label": "39:00",
+          "rms_db": -38.3,
+          "peak_db": -1.1,
+          "silence_pct": 39.3
+        },
+        {
+          "t": 2355.0,
+          "label": "39:15",
+          "rms_db": -40.0,
+          "peak_db": -4.9,
+          "silence_pct": 38.7
+        },
+        {
+          "t": 2370.0,
+          "label": "39:30",
+          "rms_db": -41.7,
+          "peak_db": -5.9,
+          "silence_pct": 46.0
+        },
+        {
+          "t": 2385.0,
+          "label": "39:45",
+          "rms_db": -45.3,
+          "peak_db": -9.0,
+          "silence_pct": 58.7
+        },
+        {
+          "t": 2400.0,
+          "label": "40:00",
+          "rms_db": -43.2,
+          "peak_db": -1.9,
+          "silence_pct": 45.3
+        },
+        {
+          "t": 2415.0,
+          "label": "40:15",
+          "rms_db": -37.5,
+          "peak_db": -0.0,
+          "silence_pct": 38.7
+        },
+        {
+          "t": 2430.0,
+          "label": "40:30",
+          "rms_db": -38.2,
+          "peak_db": -6.3,
+          "silence_pct": 34.0
+        },
+        {
+          "t": 2445.0,
+          "label": "40:45",
+          "rms_db": -44.8,
+          "peak_db": -7.2,
+          "silence_pct": 56.7
+        },
+        {
+          "t": 2460.0,
+          "label": "41:00",
+          "rms_db": -47.2,
+          "peak_db": -12.7,
+          "silence_pct": 60.0
+        },
+        {
+          "t": 2475.0,
+          "label": "41:15",
+          "rms_db": -38.3,
+          "peak_db": -0.7,
+          "silence_pct": 38.0
+        },
+        {
+          "t": 2490.0,
+          "label": "41:30",
+          "rms_db": -41.5,
+          "peak_db": -2.9,
+          "silence_pct": 47.3
+        },
+        {
+          "t": 2505.0,
+          "label": "41:45",
+          "rms_db": -42.6,
+          "peak_db": 0.0,
+          "silence_pct": 60.7
+        },
+        {
+          "t": 2520.0,
+          "label": "42:00",
+          "rms_db": -47.6,
+          "peak_db": -12.8,
+          "silence_pct": 72.7
+        },
+        {
+          "t": 2535.0,
+          "label": "42:15",
+          "rms_db": -39.6,
+          "peak_db": -7.1,
+          "silence_pct": 43.3
+        },
+        {
+          "t": 2550.0,
+          "label": "42:30",
+          "rms_db": -45.3,
+          "peak_db": -9.4,
+          "silence_pct": 60.0
+        },
+        {
+          "t": 2565.0,
+          "label": "42:45",
+          "rms_db": -46.7,
+          "peak_db": -9.9,
+          "silence_pct": 61.3
+        },
+        {
+          "t": 2580.0,
+          "label": "43:00",
+          "rms_db": -43.7,
+          "peak_db": -4.4,
+          "silence_pct": 50.0
+        },
+        {
+          "t": 2595.0,
+          "label": "43:15",
+          "rms_db": -49.2,
+          "peak_db": -13.5,
+          "silence_pct": 78.0
+        },
+        {
+          "t": 2610.0,
+          "label": "43:30",
+          "rms_db": -49.5,
+          "peak_db": -10.9,
+          "silence_pct": 76.7
+        },
+        {
+          "t": 2625.0,
+          "label": "43:45",
+          "rms_db": -37.9,
+          "peak_db": 0.0,
+          "silence_pct": 35.3
+        },
+        {
+          "t": 2640.0,
+          "label": "44:00",
+          "rms_db": -44.4,
+          "peak_db": -4.2,
+          "silence_pct": 56.0
+        },
+        {
+          "t": 2655.0,
+          "label": "44:15",
+          "rms_db": -40.7,
+          "peak_db": 0.0,
+          "silence_pct": 46.0
+        },
+        {
+          "t": 2670.0,
+          "label": "44:30",
+          "rms_db": -41.0,
+          "peak_db": -3.0,
+          "silence_pct": 43.3
+        },
+        {
+          "t": 2685.0,
+          "label": "44:45",
+          "rms_db": -39.3,
+          "peak_db": -5.8,
+          "silence_pct": 36.7
+        },
+        {
+          "t": 2700.0,
+          "label": "45:00",
+          "rms_db": -44.4,
+          "peak_db": 0.0,
+          "silence_pct": 48.7
+        },
+        {
+          "t": 2715.0,
+          "label": "45:15",
+          "rms_db": -36.8,
+          "peak_db": -0.0,
+          "silence_pct": 46.0
+        },
+        {
+          "t": 2730.0,
+          "label": "45:30",
+          "rms_db": -36.5,
+          "peak_db": -3.2,
+          "silence_pct": 36.7
+        },
+        {
+          "t": 2745.0,
+          "label": "45:45",
+          "rms_db": -35.5,
+          "peak_db": 0.0,
+          "silence_pct": 31.3
+        },
+        {
+          "t": 2760.0,
+          "label": "46:00",
+          "rms_db": -36.8,
+          "peak_db": 0.0,
+          "silence_pct": 33.3
+        },
+        {
+          "t": 2775.0,
+          "label": "46:15",
+          "rms_db": -45.3,
+          "peak_db": 0.0,
+          "silence_pct": 56.0
+        },
+        {
+          "t": 2790.0,
+          "label": "46:30",
+          "rms_db": -36.9,
+          "peak_db": 0.0,
+          "silence_pct": 34.7
+        },
+        {
+          "t": 2805.0,
+          "label": "46:45",
+          "rms_db": -35.2,
+          "peak_db": 0.0,
+          "silence_pct": 25.3
+        },
+        {
+          "t": 2820.0,
+          "label": "47:00",
+          "rms_db": -35.9,
+          "peak_db": -0.4,
+          "silence_pct": 33.3
+        },
+        {
+          "t": 2835.0,
+          "label": "47:15",
+          "rms_db": -36.2,
+          "peak_db": -4.1,
+          "silence_pct": 28.0
+        },
+        {
+          "t": 2850.0,
+          "label": "47:30",
+          "rms_db": -39.6,
+          "peak_db": -5.9,
+          "silence_pct": 35.3
+        },
+        {
+          "t": 2865.0,
+          "label": "47:45",
+          "rms_db": -43.7,
+          "peak_db": -3.2,
+          "silence_pct": 51.3
+        },
+        {
+          "t": 2880.0,
+          "label": "48:00",
+          "rms_db": -49.3,
+          "peak_db": -3.1,
+          "silence_pct": 69.3
+        },
+        {
+          "t": 2895.0,
+          "label": "48:15",
+          "rms_db": -52.3,
+          "peak_db": -16.3,
+          "silence_pct": 80.7
+        },
+        {
+          "t": 2910.0,
+          "label": "48:30",
+          "rms_db": -38.6,
+          "peak_db": -3.5,
+          "silence_pct": 33.3
+        },
+        {
+          "t": 2925.0,
+          "label": "48:45",
+          "rms_db": -52.4,
+          "peak_db": -11.4,
+          "silence_pct": 85.3
+        },
+        {
+          "t": 2940.0,
+          "label": "49:00",
+          "rms_db": -43.8,
+          "peak_db": -8.3,
+          "silence_pct": 58.0
+        },
+        {
+          "t": 2955.0,
+          "label": "49:15",
+          "rms_db": -45.1,
+          "peak_db": -5.2,
+          "silence_pct": 61.3
+        },
+        {
+          "t": 2970.0,
+          "label": "49:30",
+          "rms_db": -40.6,
+          "peak_db": -4.5,
+          "silence_pct": 44.7
+        },
+        {
+          "t": 2985.0,
+          "label": "49:45",
+          "rms_db": -47.9,
+          "peak_db": -11.6,
+          "silence_pct": 69.3
+        },
+        {
+          "t": 3000.0,
+          "label": "50:00",
+          "rms_db": -50.5,
+          "peak_db": -16.2,
+          "silence_pct": 74.7
+        },
+        {
+          "t": 3015.0,
+          "label": "50:15",
+          "rms_db": -50.6,
+          "peak_db": -5.8,
+          "silence_pct": 79.3
+        },
+        {
+          "t": 3030.0,
+          "label": "50:30",
+          "rms_db": -46.8,
+          "peak_db": -8.3,
+          "silence_pct": 65.3
+        },
+        {
+          "t": 3045.0,
+          "label": "50:45",
+          "rms_db": -43.8,
+          "peak_db": -4.5,
+          "silence_pct": 55.3
+        },
+        {
+          "t": 3060.0,
+          "label": "51:00",
+          "rms_db": -44.3,
+          "peak_db": 0.0,
+          "silence_pct": 54.0
+        },
+        {
+          "t": 3075.0,
+          "label": "51:15",
+          "rms_db": -46.5,
+          "peak_db": -3.8,
+          "silence_pct": 58.0
+        },
+        {
+          "t": 3090.0,
+          "label": "51:30",
+          "rms_db": -49.4,
+          "peak_db": -11.6,
+          "silence_pct": 70.0
+        },
+        {
+          "t": 3105.0,
+          "label": "51:45",
+          "rms_db": -48.3,
+          "peak_db": -7.1,
+          "silence_pct": 64.7
+        },
+        {
+          "t": 3120.0,
+          "label": "52:00",
+          "rms_db": -37.4,
+          "peak_db": -4.1,
+          "silence_pct": 30.0
+        },
+        {
+          "t": 3135.0,
+          "label": "52:15",
+          "rms_db": -38.3,
+          "peak_db": 0.0,
+          "silence_pct": 41.3
+        },
+        {
+          "t": 3150.0,
+          "label": "52:30",
+          "rms_db": -51.5,
+          "peak_db": -22.0,
+          "silence_pct": 86.0
+        },
+        {
+          "t": 3165.0,
+          "label": "52:45",
+          "rms_db": -45.2,
+          "peak_db": -9.0,
+          "silence_pct": 60.7
+        },
+        {
+          "t": 3180.0,
+          "label": "53:00",
+          "rms_db": -46.2,
+          "peak_db": -7.5,
+          "silence_pct": 69.3
+        },
+        {
+          "t": 3195.0,
+          "label": "53:15",
+          "rms_db": -51.3,
+          "peak_db": -14.7,
+          "silence_pct": 78.0
+        },
+        {
+          "t": 3210.0,
+          "label": "53:30",
+          "rms_db": -52.6,
+          "peak_db": -23.5,
+          "silence_pct": 93.3
+        },
+        {
+          "t": 3225.0,
+          "label": "53:45",
+          "rms_db": -50.6,
+          "peak_db": -19.7,
+          "silence_pct": 80.0
+        },
+        {
+          "t": 3240.0,
+          "label": "54:00",
+          "rms_db": -46.8,
+          "peak_db": -11.5,
+          "silence_pct": 66.0
+        },
+        {
+          "t": 3255.0,
+          "label": "54:15",
+          "rms_db": -48.2,
+          "peak_db": -11.5,
+          "silence_pct": 78.7
+        },
+        {
+          "t": 3270.0,
+          "label": "54:30",
+          "rms_db": -48.0,
+          "peak_db": -11.9,
+          "silence_pct": 62.7
+        },
+        {
+          "t": 3285.0,
+          "label": "54:45",
+          "rms_db": -48.6,
+          "peak_db": -12.2,
+          "silence_pct": 78.0
+        },
+        {
+          "t": 3300.0,
+          "label": "55:00",
+          "rms_db": -42.5,
+          "peak_db": -1.5,
+          "silence_pct": 54.7
+        },
+        {
+          "t": 3315.0,
+          "label": "55:15",
+          "rms_db": -44.1,
+          "peak_db": 0.0,
+          "silence_pct": 58.7
+        },
+        {
+          "t": 3330.0,
+          "label": "55:30",
+          "rms_db": -42.7,
+          "peak_db": -10.5,
+          "silence_pct": 46.0
+        },
+        {
+          "t": 3345.0,
+          "label": "55:45",
+          "rms_db": -37.3,
+          "peak_db": 0.0,
+          "silence_pct": 36.0
+        },
+        {
+          "t": 3360.0,
+          "label": "56:00",
+          "rms_db": -42.2,
+          "peak_db": -5.9,
+          "silence_pct": 45.3
+        },
+        {
+          "t": 3375.0,
+          "label": "56:15",
+          "rms_db": -48.6,
+          "peak_db": -1.3,
+          "silence_pct": 70.7
+        },
+        {
+          "t": 3390.0,
+          "label": "56:30",
+          "rms_db": -40.4,
+          "peak_db": -8.0,
+          "silence_pct": 42.0
+        },
+        {
+          "t": 3405.0,
+          "label": "56:45",
+          "rms_db": -39.4,
+          "peak_db": -3.1,
+          "silence_pct": 40.0
+        },
+        {
+          "t": 3420.0,
+          "label": "57:00",
+          "rms_db": -46.7,
+          "peak_db": -10.9,
+          "silence_pct": 56.0
+        },
+        {
+          "t": 3435.0,
+          "label": "57:15",
+          "rms_db": -49.6,
+          "peak_db": -15.9,
+          "silence_pct": 80.7
+        },
+        {
+          "t": 3450.0,
+          "label": "57:30",
+          "rms_db": -50.2,
+          "peak_db": -18.6,
+          "silence_pct": 82.0
+        },
+        {
+          "t": 3465.0,
+          "label": "57:45",
+          "rms_db": -51.6,
+          "peak_db": -3.1,
+          "silence_pct": 80.7
+        },
+        {
+          "t": 3480.0,
+          "label": "58:00",
+          "rms_db": -46.6,
+          "peak_db": -7.4,
+          "silence_pct": 59.3
+        },
+        {
+          "t": 3495.0,
+          "label": "58:15",
+          "rms_db": -36.9,
+          "peak_db": 0.0,
+          "silence_pct": 38.7
+        },
+        {
+          "t": 3510.0,
+          "label": "58:30",
+          "rms_db": -33.9,
+          "peak_db": 0.0,
+          "silence_pct": 28.0
+        },
+        {
+          "t": 3525.0,
+          "label": "58:45",
+          "rms_db": -36.4,
+          "peak_db": -3.7,
+          "silence_pct": 36.0
+        },
+        {
+          "t": 3540.0,
+          "label": "59:00",
+          "rms_db": -39.4,
+          "peak_db": -4.0,
+          "silence_pct": 38.0
+        },
+        {
+          "t": 3555.0,
+          "label": "59:15",
+          "rms_db": -48.4,
+          "peak_db": -12.3,
+          "silence_pct": 63.3
+        },
+        {
+          "t": 3570.0,
+          "label": "59:30",
+          "rms_db": -52.1,
+          "peak_db": -5.2,
+          "silence_pct": 78.0
+        },
+        {
+          "t": 3585.0,
+          "label": "59:45",
+          "rms_db": -45.8,
+          "peak_db": -6.3,
+          "silence_pct": 70.0
+        },
+        {
+          "t": 3600.0,
+          "label": "1:00:00",
+          "rms_db": -43.5,
+          "peak_db": -12.0,
+          "silence_pct": 47.3
+        },
+        {
+          "t": 3615.0,
+          "label": "1:00:15",
+          "rms_db": -41.4,
+          "peak_db": -6.8,
+          "silence_pct": 48.7
+        },
+        {
+          "t": 3630.0,
+          "label": "1:00:30",
+          "rms_db": -40.9,
+          "peak_db": 0.0,
+          "silence_pct": 46.0
+        },
+        {
+          "t": 3645.0,
+          "label": "1:00:45",
+          "rms_db": -49.2,
+          "peak_db": -13.3,
+          "silence_pct": 68.7
+        },
+        {
+          "t": 3660.0,
+          "label": "1:01:00",
+          "rms_db": -40.4,
+          "peak_db": -6.6,
+          "silence_pct": 39.3
+        },
+        {
+          "t": 3675.0,
+          "label": "1:01:15",
+          "rms_db": -48.1,
+          "peak_db": -5.6,
+          "silence_pct": 75.3
+        },
+        {
+          "t": 3690.0,
+          "label": "1:01:30",
+          "rms_db": -37.0,
+          "peak_db": -6.0,
+          "silence_pct": 32.7
+        },
+        {
+          "t": 3705.0,
+          "label": "1:01:45",
+          "rms_db": -45.0,
+          "peak_db": -0.0,
+          "silence_pct": 52.7
+        },
+        {
+          "t": 3720.0,
+          "label": "1:02:00",
+          "rms_db": -42.0,
+          "peak_db": -3.3,
+          "silence_pct": 50.0
+        },
+        {
+          "t": 3735.0,
+          "label": "1:02:15",
+          "rms_db": -38.9,
+          "peak_db": -0.0,
+          "silence_pct": 45.3
+        },
+        {
+          "t": 3750.0,
+          "label": "1:02:30",
+          "rms_db": -47.9,
+          "peak_db": -10.7,
+          "silence_pct": 68.0
+        },
+        {
+          "t": 3765.0,
+          "label": "1:02:45",
+          "rms_db": -51.3,
+          "peak_db": -15.7,
+          "silence_pct": 77.3
+        },
+        {
+          "t": 3780.0,
+          "label": "1:03:00",
+          "rms_db": -40.9,
+          "peak_db": 0.0,
+          "silence_pct": 38.7
+        },
+        {
+          "t": 3795.0,
+          "label": "1:03:15",
+          "rms_db": -46.2,
+          "peak_db": -11.3,
+          "silence_pct": 58.7
+        },
+        {
+          "t": 3810.0,
+          "label": "1:03:30",
+          "rms_db": -51.2,
+          "peak_db": -7.0,
+          "silence_pct": 83.3
+        },
+        {
+          "t": 3825.0,
+          "label": "1:03:45",
+          "rms_db": -39.5,
+          "peak_db": -0.0,
+          "silence_pct": 37.3
+        },
+        {
+          "t": 3840.0,
+          "label": "1:04:00",
+          "rms_db": -37.8,
+          "peak_db": 0.0,
+          "silence_pct": 38.0
+        },
+        {
+          "t": 3855.0,
+          "label": "1:04:15",
+          "rms_db": -32.2,
+          "peak_db": 0.0,
+          "silence_pct": 21.3
+        },
+        {
+          "t": 3870.0,
+          "label": "1:04:30",
+          "rms_db": -44.9,
+          "peak_db": -7.1,
+          "silence_pct": 50.0
+        },
+        {
+          "t": 3885.0,
+          "label": "1:04:45",
+          "rms_db": -37.8,
+          "peak_db": -1.8,
+          "silence_pct": 44.7
+        },
+        {
+          "t": 3900.0,
+          "label": "1:05:00",
+          "rms_db": -41.0,
+          "peak_db": -0.8,
+          "silence_pct": 52.0
+        },
+        {
+          "t": 3915.0,
+          "label": "1:05:15",
+          "rms_db": -30.2,
+          "peak_db": 0.0,
+          "silence_pct": 13.3
+        },
+        {
+          "t": 3930.0,
+          "label": "1:05:30",
+          "rms_db": -34.4,
+          "peak_db": -2.0,
+          "silence_pct": 23.3
+        },
+        {
+          "t": 3945.0,
+          "label": "1:05:45",
+          "rms_db": -41.2,
+          "peak_db": -4.2,
+          "silence_pct": 44.7
+        },
+        {
+          "t": 3960.0,
+          "label": "1:06:00",
+          "rms_db": -50.2,
+          "peak_db": -6.2,
+          "silence_pct": 79.3
+        },
+        {
+          "t": 3975.0,
+          "label": "1:06:15",
+          "rms_db": -40.8,
+          "peak_db": -0.5,
+          "silence_pct": 42.7
+        },
+        {
+          "t": 3990.0,
+          "label": "1:06:30",
+          "rms_db": -45.1,
+          "peak_db": -7.8,
+          "silence_pct": 54.0
+        },
+        {
+          "t": 4005.0,
+          "label": "1:06:45",
+          "rms_db": -40.7,
+          "peak_db": 0.0,
+          "silence_pct": 50.0
+        },
+        {
+          "t": 4020.0,
+          "label": "1:07:00",
+          "rms_db": -36.2,
+          "peak_db": -0.3,
+          "silence_pct": 34.7
+        },
+        {
+          "t": 4035.0,
+          "label": "1:07:15",
+          "rms_db": -39.3,
+          "peak_db": -7.2,
+          "silence_pct": 34.0
+        },
+        {
+          "t": 4050.0,
+          "label": "1:07:30",
+          "rms_db": -43.9,
+          "peak_db": -7.2,
+          "silence_pct": 54.7
+        },
+        {
+          "t": 4065.0,
+          "label": "1:07:45",
+          "rms_db": -79.0,
+          "peak_db": -25.9,
+          "silence_pct": 96.0
+        },
+        {
+          "t": 4080.0,
+          "label": "1:08:00",
+          "rms_db": -49.0,
+          "peak_db": -6.3,
+          "silence_pct": 70.0
+        },
+        {
+          "t": 4095.0,
+          "label": "1:08:15",
+          "rms_db": -40.9,
+          "peak_db": 0.0,
+          "silence_pct": 49.3
+        },
+        {
+          "t": 4110.0,
+          "label": "1:08:30",
+          "rms_db": -46.8,
+          "peak_db": -10.3,
+          "silence_pct": 71.3
+        },
+        {
+          "t": 4125.0,
+          "label": "1:08:45",
+          "rms_db": -38.6,
+          "peak_db": -1.7,
+          "silence_pct": 42.7
+        },
+        {
+          "t": 4140.0,
+          "label": "1:09:00",
+          "rms_db": -52.4,
+          "peak_db": -23.4,
+          "silence_pct": 86.0
+        },
+        {
+          "t": 4155.0,
+          "label": "1:09:15",
+          "rms_db": -50.2,
+          "peak_db": -6.7,
+          "silence_pct": 76.7
+        },
+        {
+          "t": 4170.0,
+          "label": "1:09:30",
+          "rms_db": -51.5,
+          "peak_db": -10.0,
+          "silence_pct": 80.7
+        },
+        {
+          "t": 4185.0,
+          "label": "1:09:45",
+          "rms_db": -55.7,
+          "peak_db": -17.5,
+          "silence_pct": 90.7
+        },
+        {
+          "t": 4200.0,
+          "label": "1:10:00",
+          "rms_db": -53.3,
+          "peak_db": -12.8,
+          "silence_pct": 92.7
+        },
+        {
+          "t": 4215.0,
+          "label": "1:10:15",
+          "rms_db": -52.3,
+          "peak_db": -8.6,
+          "silence_pct": 88.7
+        },
+        {
+          "t": 4230.0,
+          "label": "1:10:30",
+          "rms_db": -38.3,
+          "peak_db": 0.0,
+          "silence_pct": 38.0
+        },
+        {
+          "t": 4245.0,
+          "label": "1:10:45",
+          "rms_db": -42.7,
+          "peak_db": 0.0,
+          "silence_pct": 61.3
+        },
+        {
+          "t": 4260.0,
+          "label": "1:11:00",
+          "rms_db": -53.0,
+          "peak_db": -14.7,
+          "silence_pct": 73.3
+        },
+        {
+          "t": 4275.0,
+          "label": "1:11:15",
+          "rms_db": -64.2,
+          "peak_db": -51.0,
+          "silence_pct": 100.0
+        },
+        {
+          "t": 4290.0,
+          "label": "1:11:30",
+          "rms_db": -63.5,
+          "peak_db": -44.0,
+          "silence_pct": 100.0
+        },
+        {
+          "t": 4305.0,
+          "label": "1:11:45",
+          "rms_db": -63.8,
+          "peak_db": -50.4,
+          "silence_pct": 100.0
+        },
+        {
+          "t": 4320.0,
+          "label": "1:12:00",
+          "rms_db": -62.3,
+          "peak_db": -31.0,
+          "silence_pct": 100.0
+        },
+        {
+          "t": 4335.0,
+          "label": "1:12:15",
+          "rms_db": -36.8,
+          "peak_db": 0.0,
+          "silence_pct": 32.7
+        },
+        {
+          "t": 4350.0,
+          "label": "1:12:30",
+          "rms_db": -38.3,
+          "peak_db": 0.0,
+          "silence_pct": 41.3
+        },
+        {
+          "t": 4365.0,
+          "label": "1:12:45",
+          "rms_db": -42.3,
+          "peak_db": 0.0,
+          "silence_pct": 48.0
+        },
+        {
+          "t": 4380.0,
+          "label": "1:13:00",
+          "rms_db": -38.5,
+          "peak_db": 0.0,
+          "silence_pct": 39.3
+        },
+        {
+          "t": 4395.0,
+          "label": "1:13:15",
+          "rms_db": -37.3,
+          "peak_db": -0.0,
+          "silence_pct": 35.3
+        },
+        {
+          "t": 4410.0,
+          "label": "1:13:30",
+          "rms_db": -33.1,
+          "peak_db": 0.0,
+          "silence_pct": 28.0
+        },
+        {
+          "t": 4425.0,
+          "label": "1:13:45",
+          "rms_db": -39.2,
+          "peak_db": -0.5,
+          "silence_pct": 36.7
+        },
+        {
+          "t": 4440.0,
+          "label": "1:14:00",
+          "rms_db": -35.2,
+          "peak_db": -4.8,
+          "silence_pct": 31.3
+        },
+        {
+          "t": 4455.0,
+          "label": "1:14:15",
+          "rms_db": -40.3,
+          "peak_db": -5.1,
+          "silence_pct": 39.3
+        },
+        {
+          "t": 4470.0,
+          "label": "1:14:30",
+          "rms_db": -46.6,
+          "peak_db": -8.8,
+          "silence_pct": 65.3
+        },
+        {
+          "t": 4485.0,
+          "label": "1:14:45",
+          "rms_db": -47.2,
+          "peak_db": -17.7,
+          "silence_pct": 68.0
+        },
+        {
+          "t": 4500.0,
+          "label": "1:15:00",
+          "rms_db": -51.9,
+          "peak_db": -14.7,
+          "silence_pct": 77.3
+        },
+        {
+          "t": 4515.0,
+          "label": "1:15:15",
+          "rms_db": -41.4,
+          "peak_db": -3.5,
+          "silence_pct": 42.0
+        },
+        {
+          "t": 4530.0,
+          "label": "1:15:30",
+          "rms_db": -52.5,
+          "peak_db": -17.9,
+          "silence_pct": 82.0
+        },
+        {
+          "t": 4545.0,
+          "label": "1:15:45",
+          "rms_db": -48.6,
+          "peak_db": -0.4,
+          "silence_pct": 72.0
+        },
+        {
+          "t": 4560.0,
+          "label": "1:16:00",
+          "rms_db": -45.3,
+          "peak_db": -7.9,
+          "silence_pct": 58.0
+        },
+        {
+          "t": 4575.0,
+          "label": "1:16:15",
+          "rms_db": -43.7,
+          "peak_db": -2.3,
+          "silence_pct": 52.7
+        },
+        {
+          "t": 4590.0,
+          "label": "1:16:30",
+          "rms_db": -47.4,
+          "peak_db": -11.8,
+          "silence_pct": 62.7
+        },
+        {
+          "t": 4605.0,
+          "label": "1:16:45",
+          "rms_db": -50.5,
+          "peak_db": -14.4,
+          "silence_pct": 72.0
+        },
+        {
+          "t": 4620.0,
+          "label": "1:17:00",
+          "rms_db": -32.7,
+          "peak_db": 0.0,
+          "silence_pct": 22.7
+        },
+        {
+          "t": 4635.0,
+          "label": "1:17:15",
+          "rms_db": -30.2,
+          "peak_db": -3.5,
+          "silence_pct": 15.3
+        },
+        {
+          "t": 4650.0,
+          "label": "1:17:30",
+          "rms_db": -45.8,
+          "peak_db": -11.7,
+          "silence_pct": 62.0
+        },
+        {
+          "t": 4665.0,
+          "label": "1:17:45",
+          "rms_db": -46.6,
+          "peak_db": -2.9,
+          "silence_pct": 62.0
+        },
+        {
+          "t": 4680.0,
+          "label": "1:18:00",
+          "rms_db": -30.4,
+          "peak_db": 0.0,
+          "silence_pct": 24.0
+        },
+        {
+          "t": 4695.0,
+          "label": "1:18:15",
+          "rms_db": -35.5,
+          "peak_db": 0.0,
+          "silence_pct": 32.0
+        },
+        {
+          "t": 4710.0,
+          "label": "1:18:30",
+          "rms_db": -47.5,
+          "peak_db": -9.0,
+          "silence_pct": 67.3
+        },
+        {
+          "t": 4725.0,
+          "label": "1:18:45",
+          "rms_db": -44.8,
+          "peak_db": -7.6,
+          "silence_pct": 56.7
+        },
+        {
+          "t": 4740.0,
+          "label": "1:19:00",
+          "rms_db": -38.8,
+          "peak_db": 0.0,
+          "silence_pct": 36.7
+        },
+        {
+          "t": 4755.0,
+          "label": "1:19:15",
+          "rms_db": -41.4,
+          "peak_db": -0.2,
+          "silence_pct": 44.0
+        },
+        {
+          "t": 4770.0,
+          "label": "1:19:30",
+          "rms_db": -44.8,
+          "peak_db": -5.6,
+          "silence_pct": 60.0
+        },
+        {
+          "t": 4785.0,
+          "label": "1:19:45",
+          "rms_db": -38.6,
+          "peak_db": -1.2,
+          "silence_pct": 35.5
+        }
+      ],
+      "quiet_zones": []
+    }
+  ],
+  "combined_peak_events": [
+    {
+      "start": 4.2,
+      "end": 4.6,
+      "time_label": "00:04",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "みましょうか。"
+    },
+    {
+      "start": 936.8,
+      "end": 936.9,
+      "time_label": "15:37",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "手洗い上がい、そういう事だよ。"
+    },
+    {
+      "start": 955.5,
+      "end": 957.5,
+      "time_label": "15:56",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "ひとりでやれもないから。"
+    },
+    {
+      "start": 980.2,
+      "end": 980.3,
+      "time_label": "16:20",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "そっそっそっそ。"
+    },
+    {
+      "start": 1144.3,
+      "end": 1144.5,
+      "time_label": "19:04",
+      "peak_db": -0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "正直減らない"
+    },
+    {
+      "start": 1507.2,
+      "end": 1507.3,
+      "time_label": "25:07",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "ごめんなさい"
+    },
+    {
+      "start": 1594.5,
+      "end": 1596.4,
+      "time_label": "26:34",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "うん"
+    },
+    {
+      "start": 1598.4,
+      "end": 1598.6,
+      "time_label": "26:38",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "仕事"
+    },
+    {
+      "start": 1704.7,
+      "end": 1704.8,
+      "time_label": "28:25",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "第2個だとしては"
+    },
+    {
+      "start": 1737.4,
+      "end": 1737.5,
+      "time_label": "28:57",
+      "peak_db": -0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "やらと思って"
+    },
+    {
+      "start": 1759.0,
+      "end": 1759.4,
+      "time_label": "29:19",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "もうやめるじゃん"
+    },
+    {
+      "start": 1868.3,
+      "end": 1868.5,
+      "time_label": "31:08",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "気動しようすよ、"
+    },
+    {
+      "start": 1889.3,
+      "end": 1889.4,
+      "time_label": "31:29",
+      "peak_db": -0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "作ってる程で言っちゃうのね。"
+    },
+    {
+      "start": 2244.6,
+      "end": 2244.9,
+      "time_label": "37:25",
+      "peak_db": -0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "いいよ。"
+    },
+    {
+      "start": 2418.1,
+      "end": 2418.4,
+      "time_label": "40:18",
+      "peak_db": -0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "カレンダー。"
+    },
+    {
+      "start": 2509.1,
+      "end": 2511.1,
+      "time_label": "41:49",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "買いをってた、"
+    },
+    {
+      "start": 2632.4,
+      "end": 2632.7,
+      "time_label": "43:52",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "なんと言う。"
+    },
+    {
+      "start": 2669.9,
+      "end": 2670.0,
+      "time_label": "44:30",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "だそうか。"
+    },
+    {
+      "start": 2708.7,
+      "end": 2709.5,
+      "time_label": "45:09",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "ないんかいいなぁ"
+    },
+    {
+      "start": 2753.2,
+      "end": 2756.2,
+      "time_label": "45:53",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "ビンタって"
+    },
+    {
+      "start": 2763.7,
+      "end": 2766.2,
+      "time_label": "46:04",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "知らせます"
+    },
+    {
+      "start": 2783.9,
+      "end": 2784.4,
+      "time_label": "46:24",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "はい"
+    },
+    {
+      "start": 2796.3,
+      "end": 2796.4,
+      "time_label": "46:36",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "なんかオスススメある"
+    },
+    {
+      "start": 2804.2,
+      "end": 2804.7,
+      "time_label": "46:44",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "コーナー2つ目の"
+    },
+    {
+      "start": 2810.5,
+      "end": 2810.7,
+      "time_label": "46:50",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "いいやいやいやいやいやいや"
+    },
+    {
+      "start": 3064.8,
+      "end": 3065.1,
+      "time_label": "51:05",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "よそ"
+    },
+    {
+      "start": 3068.1,
+      "end": 3068.2,
+      "time_label": "51:08",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "らーゆう"
+    },
+    {
+      "start": 3142.6,
+      "end": 3143.0,
+      "time_label": "52:23",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "ここに来てアイユーフに出発めに来たもん"
+    },
+    {
+      "start": 3319.4,
+      "end": 3319.7,
+      "time_label": "55:19",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "そこ"
+    },
+    {
+      "start": 3356.3,
+      "end": 3356.4,
+      "time_label": "55:56",
+      "peak_db": 0.0,
+      "severity": "danger",
+      "track": "ミツエ (MIC2)",
+      "text": "まだまだまだ"
+    }
+  ],
+  "combined_quiet_zones": [],
+  "transcript": {
+    "available": true,
+    "segment_count": 3440,
+    "total_chars": 23283,
+    "avg_cpm": 291.4,
+    "total_fillers": 144,
+    "fillers_per_min": 1.8,
+    "total_kuchiguse": 127,
+    "kuchiguse_per_min": 1.59,
+    "items": [
+      {
+        "label": "なんか",
+        "category": "フィラー",
+        "count": 88,
+        "per_min": 1.1,
+        "examples": [
+          {
+            "time_label": "02:18",
+            "start": 137.7,
+            "text": "なんかじゃあこれから"
+          },
+          {
+            "time_label": "04:11",
+            "start": 250.58,
+            "text": "いやなんか"
+          },
+          {
+            "time_label": "04:50",
+            "start": 290.48,
+            "text": "なんか"
+          },
+          {
+            "time_label": "05:08",
+            "start": 308.48,
+            "text": "なんかそういうのにやっていきたい"
+          }
+        ]
+      },
+      {
+        "label": "〜みたいな",
+        "category": "口癖",
+        "count": 44,
+        "per_min": 0.55,
+        "examples": [
+          {
+            "time_label": "01:00",
+            "start": 59.74,
+            "text": "すごい中央みたいなってじゃん。"
+          },
+          {
+            "time_label": "01:21",
+            "start": 80.51,
+            "text": "そそ、向こうせいみたいなものですよ。"
+          },
+          {
+            "time_label": "01:58",
+            "start": 118.35,
+            "text": "みたいなさ"
+          },
+          {
+            "time_label": "01:59",
+            "start": 119.35,
+            "text": "別にみたいな"
+          }
+        ]
+      },
+      {
+        "label": "というか / っていうか",
+        "category": "フィラー",
+        "count": 25,
+        "per_min": 0.31,
+        "examples": [
+          {
+            "time_label": "01:23",
+            "start": 82.59,
+            "text": "なんで何にもないというからでしょ?"
+          },
+          {
+            "time_label": "08:16",
+            "start": 496.33,
+            "text": "もうちょっと生活感というか"
+          },
+          {
+            "time_label": "09:07",
+            "start": 546.55,
+            "text": "あんまりメニューしないっていうか"
+          },
+          {
+            "time_label": "09:33",
+            "start": 572.62,
+            "text": "っていうか"
+          }
+        ]
+      },
+      {
+        "label": "確かに",
+        "category": "口癖",
+        "count": 25,
+        "per_min": 0.31,
+        "examples": [
+          {
+            "time_label": "04:06",
+            "start": 245.58,
+            "text": "確かにね"
+          },
+          {
+            "time_label": "07:48",
+            "start": 468.17,
+            "text": "確かにね"
+          },
+          {
+            "time_label": "08:36",
+            "start": 515.55,
+            "text": "確かに"
+          },
+          {
+            "time_label": "09:10",
+            "start": 549.55,
+            "text": "確かにね"
+          }
+        ]
+      },
+      {
+        "label": "すごい / すごく",
+        "category": "口癖",
+        "count": 14,
+        "per_min": 0.18,
+        "examples": [
+          {
+            "time_label": "01:00",
+            "start": 59.74,
+            "text": "すごい中央みたいなってじゃん。"
+          },
+          {
+            "time_label": "01:14",
+            "start": 74.1,
+            "text": "すごい、"
+          },
+          {
+            "time_label": "02:24",
+            "start": 143.7,
+            "text": "すごい"
+          },
+          {
+            "time_label": "08:56",
+            "start": 535.55,
+            "text": "すごい注目されてる"
+          }
+        ]
+      },
+      {
+        "label": "あのー / あの",
+        "category": "フィラー",
+        "count": 12,
+        "per_min": 0.15,
+        "examples": [
+          {
+            "time_label": "33:46",
+            "start": 2025.68,
+            "text": "あの、"
+          },
+          {
+            "time_label": "33:52",
+            "start": 2031.68,
+            "text": "あの、"
+          },
+          {
+            "time_label": "34:30",
+            "start": 2069.94,
+            "text": "あの、"
+          },
+          {
+            "time_label": "35:17",
+            "start": 2116.58,
+            "text": "あの、"
+          }
+        ]
+      },
+      {
+        "label": "めっちゃ",
+        "category": "口癖",
+        "count": 10,
+        "per_min": 0.13,
+        "examples": [
+          {
+            "time_label": "01:02",
+            "start": 61.7,
+            "text": "めっちゃかっこいや。"
+          },
+          {
+            "time_label": "28:34",
+            "start": 1713.54,
+            "text": "めっちゃ良かったよ"
+          },
+          {
+            "time_label": "39:18",
+            "start": 2357.54,
+            "text": "なんかね、めっちゃ好きな秋それ、"
+          },
+          {
+            "time_label": "50:44",
+            "start": 3043.51,
+            "text": "めっちゃうまいバン"
+          }
+        ]
+      },
+      {
+        "label": "そのー / その",
+        "category": "フィラー",
+        "count": 10,
+        "per_min": 0.13,
+        "examples": [
+          {
+            "time_label": "01:09",
+            "start": 68.94,
+            "text": "その、"
+          },
+          {
+            "time_label": "01:49",
+            "start": 109.27,
+            "text": "その、"
+          },
+          {
+            "time_label": "31:38",
+            "start": 1898.31,
+            "text": "その、"
+          },
+          {
+            "time_label": "31:41",
+            "start": 1901.31,
+            "text": "その、"
+          }
+        ]
+      },
+      {
+        "label": "〜的な",
+        "category": "口癖",
+        "count": 8,
+        "per_min": 0.1,
+        "examples": [
+          {
+            "time_label": "06:48",
+            "start": 408.4,
+            "text": "手伝く的な"
+          },
+          {
+            "time_label": "11:04",
+            "start": 664.22,
+            "text": "もうもちろん理想的な"
+          },
+          {
+            "time_label": "25:48",
+            "start": 1547.84,
+            "text": "家庭的な"
+          },
+          {
+            "time_label": "27:04",
+            "start": 1623.84,
+            "text": "ずっと彼女的な"
+          }
+        ]
+      },
+      {
+        "label": "なるほど",
+        "category": "口癖",
+        "count": 8,
+        "per_min": 0.1,
+        "examples": [
+          {
+            "time_label": "07:31",
+            "start": 450.78,
+            "text": "なるほど"
+          },
+          {
+            "time_label": "22:43",
+            "start": 1363.41,
+            "text": "なるほどね"
+          },
+          {
+            "time_label": "27:01",
+            "start": 1620.84,
+            "text": "なるほどかもしれない"
+          },
+          {
+            "time_label": "36:04",
+            "start": 2163.54,
+            "text": "なるほど。"
+          }
+        ]
+      },
+      {
+        "label": "マジで / マジ",
+        "category": "口癖",
+        "count": 6,
+        "per_min": 0.08,
+        "examples": [
+          {
+            "time_label": "01:03",
+            "start": 62.86,
+            "text": "え、マジ?"
+          },
+          {
+            "time_label": "24:11",
+            "start": 1450.82,
+            "text": "いや、マジでそう"
+          },
+          {
+            "time_label": "24:28",
+            "start": 1468.5,
+            "text": "いや、マジ"
+          },
+          {
+            "time_label": "35:13",
+            "start": 2112.58,
+            "text": "マジで優秀。"
+          }
+        ]
+      },
+      {
+        "label": "本当に / ホント",
+        "category": "口癖",
+        "count": 6,
+        "per_min": 0.08,
+        "examples": [
+          {
+            "time_label": "24:08",
+            "start": 1447.76,
+            "text": "本当に"
+          },
+          {
+            "time_label": "26:21",
+            "start": 1580.84,
+            "text": "本当に美味しいわね"
+          },
+          {
+            "time_label": "33:44",
+            "start": 2023.68,
+            "text": "本当に簡単に作りたければ、"
+          },
+          {
+            "time_label": "54:27",
+            "start": 3266.62,
+            "text": "本当に"
+          }
+        ]
+      },
+      {
+        "label": "ヤバい / ヤバ",
+        "category": "口癖",
+        "count": 4,
+        "per_min": 0.05,
+        "examples": [
+          {
+            "time_label": "05:14",
+            "start": 314.48,
+            "text": "やばい"
+          },
+          {
+            "time_label": "09:17",
+            "start": 556.62,
+            "text": "ちょっとうきやばくなりしたいよ"
+          },
+          {
+            "time_label": "40:34",
+            "start": 2433.64,
+            "text": "やばいよ。"
+          },
+          {
+            "time_label": "41:32",
+            "start": 2492.4,
+            "text": "やばしみが、"
+          }
+        ]
+      },
+      {
+        "label": "こう（つなぎ）",
+        "category": "フィラー",
+        "count": 4,
+        "per_min": 0.05,
+        "examples": [
+          {
+            "time_label": "36:50",
+            "start": 2209.53,
+            "text": "こう、曲が作っているのも、"
+          },
+          {
+            "time_label": "38:24",
+            "start": 2303.51,
+            "text": "こう、"
+          },
+          {
+            "time_label": "40:27",
+            "start": 2426.64,
+            "text": "こう、"
+          },
+          {
+            "time_label": "40:28",
+            "start": 2427.64,
+            "text": "こう、"
+          }
+        ]
+      },
+      {
+        "label": "まあ",
+        "category": "フィラー",
+        "count": 3,
+        "per_min": 0.04,
+        "examples": [
+          {
+            "time_label": "31:34",
+            "start": 1894.31,
+            "text": "まあ、"
+          },
+          {
+            "time_label": "33:43",
+            "start": 2022.68,
+            "text": "まあ、"
+          },
+          {
+            "time_label": "1:15:29",
+            "start": 4528.55,
+            "text": "そうね、まあ、セミをく"
+          }
+        ]
+      },
+      {
+        "label": "えー / えーと",
+        "category": "フィラー",
+        "count": 2,
+        "per_min": 0.03,
+        "examples": [
+          {
+            "time_label": "34:46",
+            "start": 2086.13,
+            "text": "えー。"
+          },
+          {
+            "time_label": "35:02",
+            "start": 2101.58,
+            "text": "えー、"
+          }
+        ]
+      },
+      {
+        "label": "ちなみに",
+        "category": "口癖",
+        "count": 2,
+        "per_min": 0.03,
+        "examples": [
+          {
+            "time_label": "53:05",
+            "start": 3184.83,
+            "text": "ちなみに作ってるところは"
+          },
+          {
+            "time_label": "1:02:33",
+            "start": 3752.82,
+            "text": "ちなみに悪悪悪悪し"
+          }
+        ]
+      }
+    ],
+    "pacing_timeline": [
+      {
+        "label": "00:00〜05:00",
+        "cpm": 267.6,
+        "fillers": 6,
+        "fillers_per_min": 1.2
+      },
+      {
+        "label": "05:00〜10:00",
+        "cpm": 310.8,
+        "fillers": 9,
+        "fillers_per_min": 1.8
+      },
+      {
+        "label": "10:00〜15:00",
+        "cpm": 291.6,
+        "fillers": 17,
+        "fillers_per_min": 3.4
+      },
+      {
+        "label": "15:00〜20:00",
+        "cpm": 294.0,
+        "fillers": 2,
+        "fillers_per_min": 0.4
+      },
+      {
+        "label": "20:00〜25:00",
+        "cpm": 262.6,
+        "fillers": 7,
+        "fillers_per_min": 1.4
+      },
+      {
+        "label": "25:00〜30:00",
+        "cpm": 307.4,
+        "fillers": 9,
+        "fillers_per_min": 1.8
+      },
+      {
+        "label": "30:00〜35:00",
+        "cpm": 331.6,
+        "fillers": 16,
+        "fillers_per_min": 3.2
+      },
+      {
+        "label": "35:00〜40:00",
+        "cpm": 272.2,
+        "fillers": 13,
+        "fillers_per_min": 2.6
+      },
+      {
+        "label": "40:00〜45:00",
+        "cpm": 314.6,
+        "fillers": 13,
+        "fillers_per_min": 2.6
+      },
+      {
+        "label": "45:00〜50:00",
+        "cpm": 299.2,
+        "fillers": 5,
+        "fillers_per_min": 1.0
+      },
+      {
+        "label": "50:00〜55:00",
+        "cpm": 258.2,
+        "fillers": 4,
+        "fillers_per_min": 0.8
+      },
+      {
+        "label": "55:00〜1:00:00",
+        "cpm": 240.4,
+        "fillers": 3,
+        "fillers_per_min": 0.6
+      },
+      {
+        "label": "1:00:00〜1:05:00",
+        "cpm": 357.0,
+        "fillers": 10,
+        "fillers_per_min": 2.0
+      },
+      {
+        "label": "1:05:00〜1:10:00",
+        "cpm": 326.8,
+        "fillers": 10,
+        "fillers_per_min": 2.0
+      },
+      {
+        "label": "1:10:00〜1:15:00",
+        "cpm": 243.6,
+        "fillers": 10,
+        "fillers_per_min": 2.0
+      },
+      {
+        "label": "1:15:00〜1:19:54",
+        "cpm": 284.3,
+        "fillers": 10,
+        "fillers_per_min": 2.04
+      }
+    ]
+  }
+}
