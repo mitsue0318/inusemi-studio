@@ -44,9 +44,17 @@
           タブを切り替えるだけで Part 1〜4 をそのまま再生・チェックできます（同期ボタンなし・ズレゼロ／最終結合は256kbps原盤を使用）。
         </p>
       </div>
-      <button id="copyBtn" class="px-4 py-2 text-xs font-bold rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer shrink-0">
-        📋 全件コピー
-      </button>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="syncBtn" class="px-3 py-2 text-xs font-bold rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] transition cursor-pointer">
+          🔄 同期
+        </button>
+        <button id="sheetConfigBtn" class="px-3 py-2 text-xs font-bold rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] transition cursor-pointer">
+          📊 シート連携
+        </button>
+        <button id="copyBtn" class="px-4 py-2 text-xs font-bold rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+          📋 全件コピー
+        </button>
+      </div>
     </header>
 
     <!-- Tabs & Embedded Audio Player -->
@@ -128,20 +136,55 @@
     <!-- Stamp List -->
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <h2 class="text-sm font-bold">📝 修整指示リスト</h2>
           <span id="stampCount" class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)] font-mono">0件</span>
+          <span id="syncStatusBadge" class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">ローカル保存</span>
         </div>
-        <div class="flex items-center gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <div id="statusFilterGroup" class="inline-flex rounded-lg border border-[var(--border)] overflow-hidden">
+            <button data-filter="all" class="filter-btn px-2.5 py-1 bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">すべて</button>
+            <button data-filter="pending" class="filter-btn px-2.5 py-1 bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer">未対応</button>
+            <button data-filter="done" class="filter-btn px-2.5 py-1 bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer">対応済み</button>
+          </div>
           <label class="flex items-center gap-1.5 text-[var(--muted-foreground)] cursor-pointer">
             <input id="showAllParts" type="checkbox" checked class="accent-[var(--primary)]" />
-            全パート表示
+            全パート
           </label>
-          <button id="resetPresetBtn" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">初期メモ復元</button>
+          <button id="resetPresetBtn" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">初期復元</button>
         </div>
       </div>
       <div id="stampList" class="space-y-2"></div>
     </section>
+
+    <!-- Sheet Sync Modal -->
+    <div id="sheetModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-lg w-full p-4 space-y-3 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <h3 class="text-sm font-bold">📊 Google スプレッドシート連携設定</h3>
+          <button id="closeSheetModalBtn" class="px-2 py-1 text-xs rounded border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">✕</button>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          スプレッドシートの「拡張機能 → Apps Script」に下のコードを貼り付けて「ウェブアプリ」としてデプロイし、発行された URL を入力すると、ミツエ・やのしん間でコメントと「対応済み」フラグが同期されます。
+        </p>
+        <div class="space-y-1.5">
+          <label class="block text-xs font-semibold">Apps Script ウェブアプリ URL</label>
+          <input id="sheetUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="saveSheetUrlBtn" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">保存して同期</button>
+          <button id="pushAllToSheetBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">📤 現在のリストをシートへ送信</button>
+          <button id="copyShareUrlBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">🔗 連携URL付きリンクをコピー</button>
+        </div>
+        <div class="pt-2 border-t border-[var(--border)] space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold">Apps Script コード（Code.gs）</span>
+            <button id="copyGasBtn" class="px-2.5 py-1 text-xs font-semibold rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">📋 コードをコピー</button>
+          </div>
+          <pre id="gasCodePreview" class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono overflow-x-auto max-h-40 text-[var(--muted-foreground)]"></pre>
+        </div>
+      </div>
+    </div>
 
     <div id="toast" class="fixed bottom-4 right-4 hidden px-4 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold shadow-lg"></div>
   </div>
@@ -332,7 +375,9 @@
       };
       stamps.push(item);
       saveStamps();
+      renderTabs();
       renderStamps();
+      postToSheet({ action: 'upsert', item });
 
       const tsText = `${fmt(item.startFull)}${item.endFull !== null ? '〜' + fmt(item.endFull) : ''}`;
       lastDispatch = `【ep001 ${part.label}（${part.range}）修整指示】\n- [${tsText}] 【${item.category}】（${item.author}）${item.note}`;
@@ -394,16 +439,175 @@
       });
     }
 
+    const SHEET_URL_KEY = "inusemi_ep001_sheet_url";
+    let statusFilter = 'all';
+    const GAS_CODE = `const SHEET_NAME = "ep001_review";
+const HEADERS = ["id", "partId", "startFull", "endFull", "時刻", "category", "author", "ステータス", "done", "note", "updatedAt"];
+
+function getSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) {
+    sh = ss.insertSheet(SHEET_NAME);
+    sh.appendRow(HEADERS);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function fmt_(sec) {
+  if (sec === "" || sec === null || sec === undefined) return "";
+  const n = Number(sec);
+  if (isNaN(n)) return "";
+  return String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(Math.floor(n % 60)).padStart(2, "0");
+}
+
+function readAll_(sh) {
+  const rows = sh.getDataRange().getValues();
+  const items = [];
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r[0]) continue;
+    items.push({
+      id: String(r[0]),
+      partId: String(r[1] || "part1"),
+      startFull: r[2] === "" ? null : Number(r[2]),
+      endFull: r[3] === "" ? null : Number(r[3]),
+      category: String(r[5] || "メモ"),
+      author: String(r[6] || "共通"),
+      done: r[8] === true || r[8] === "TRUE" || r[7] === "対応済み",
+      note: String(r[9] || ""),
+      updatedAt: String(r[10] || "")
+    });
+  }
+  return items;
+}
+
+function doGet() {
+  const sh = getSheet_();
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, items: readAll_(sh) }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const sh = getSheet_();
+  const data = JSON.parse(e.postData.contents || "{}");
+  const now = new Date().toISOString();
+  const rows = sh.getDataRange().getValues();
+
+  if (data.action === "upsert" && data.item) {
+    const it = data.item;
+    const ts = it.startFull !== null ? fmt_(it.startFull) + (it.endFull ? "〜" + fmt_(it.endFull) : "") : "時刻未指定";
+    const rowVals = [it.id, it.partId, it.startFull ?? "", it.endFull ?? "", ts, it.category, it.author, it.done ? "対応済み" : "未対応", !!it.done, it.note, now];
+    let found = -1;
+    for (let i = 1; i < rows.length; i++) {
+      if (String(rows[i][0]) === String(it.id)) { found = i + 1; break; }
+    }
+    if (found > 0) sh.getRange(found, 1, 1, HEADERS.length).setValues([rowVals]);
+    else sh.appendRow(rowVals);
+  } else if (data.action === "delete" && data.id) {
+    for (let i = rows.length - 1; i >= 1; i--) {
+      if (String(rows[i][0]) === String(data.id)) sh.deleteRow(i + 1);
+    }
+  } else if (data.action === "syncAll" && Array.isArray(data.items)) {
+    const existingIds = new Set(rows.slice(1).map(r => String(r[0])));
+    data.items.forEach(it => {
+      if (!existingIds.has(String(it.id))) {
+        const ts = it.startFull !== null ? fmt_(it.startFull) + (it.endFull ? "〜" + fmt_(it.endFull) : "") : "時刻未指定";
+        sh.appendRow([it.id, it.partId, it.startFull ?? "", it.endFull ?? "", ts, it.category, it.author, it.done ? "対応済み" : "未対応", !!it.done, it.note, now]);
+      }
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, items: readAll_(sh) }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    function getSheetUrl() {
+      const p = new URLSearchParams(window.location.search).get('sheet');
+      if (p) {
+        try { localStorage.setItem(SHEET_URL_KEY, p); } catch (e) {}
+        return p;
+      }
+      try { return localStorage.getItem(SHEET_URL_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function updateSyncBadge(text, ok = true) {
+      const el = document.getElementById('syncStatusBadge');
+      if (!el) return;
+      el.textContent = text;
+      el.className = ok
+        ? 'text-xs px-2 py-0.5 rounded-full border border-[var(--success)]/40 bg-[var(--success)]/10 text-[var(--success)] font-medium'
+        : 'text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]';
+    }
+
+    async function syncFromSheet(silent = false) {
+      const url = getSheetUrl();
+      if (!url) {
+        updateSyncBadge('ローカル保存', false);
+        return;
+      }
+      try {
+        updateSyncBadge('同期中...', false);
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.items)) {
+          stamps = json.items;
+          saveStamps();
+          renderTabs();
+          renderStamps();
+          updateSyncBadge('シート同期済', true);
+          if (!silent) showToast(`スプレッドシートと同期しました（${stamps.length}件）`);
+        }
+      } catch (e) {
+        updateSyncBadge('同期エラー', false);
+        if (!silent) showToast('シート同期に失敗しました（URLを確認してください）');
+      }
+    }
+
+    async function postToSheet(payload) {
+      const url = getSheetUrl();
+      if (!url) return;
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.items)) {
+          stamps = json.items;
+          saveStamps();
+          renderTabs();
+          renderStamps();
+          updateSyncBadge('シート同期済', true);
+        }
+      } catch (e) {
+        updateSyncBadge('送信エラー', false);
+      }
+    }
+
     function renderStamps() {
       const showAll = document.getElementById('showAllParts').checked;
       const list = document.getElementById('stampList');
-      const filtered = stamps
-        .filter(s => showAll || s.partId === activePartId)
-        .sort((a, b) => (a.startFull ?? 999999) - (b.startFull ?? 999999));
-      document.getElementById('stampCount').textContent = `${filtered.length}件`;
+      const base = stamps.filter(s => showAll || s.partId === activePartId);
+      const pendingCount = base.filter(s => !s.done).length;
+      const doneCount = base.filter(s => s.done).length;
+
+      const filtered = base
+        .filter(s => statusFilter === 'all' ? true : (statusFilter === 'pending' ? !s.done : !!s.done))
+        .sort((a, b) => (a.done === b.done ? (a.startFull ?? 999999) - (b.startFull ?? 999999) : (a.done ? 1 : -1)));
+
+      document.getElementById('stampCount').textContent = `未対応 ${pendingCount} / 完了 ${doneCount}`;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === statusFilter;
+        btn.className = active
+          ? 'filter-btn px-2.5 py-1 bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer'
+          : 'filter-btn px-2.5 py-1 bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer';
+      });
+
       list.innerHTML = '';
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] py-4 text-center">まだ修整指示がありません。</div>`;
+        list.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] py-4 text-center">該当する修整指示がありません。</div>`;
         return;
       }
       filtered.forEach(s => {
@@ -411,21 +615,34 @@
         const tsText = s.startFull !== null ? `${fmt(s.startFull)}${s.endFull !== null ? '〜' + fmt(s.endFull) : ''}` : '時刻未指定';
         const chunkSec = s.startFull !== null ? Math.max(0, s.startFull - part.offset) : null;
         const row = document.createElement('div');
-        row.className = `p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${s.done ? 'opacity-55' : ''}`;
+        row.className = s.done
+          ? 'p-3 rounded-lg border border-[var(--border)] bg-[var(--secondary)]/35 opacity-65 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition'
+          : 'p-3 rounded-lg border border-[var(--border)] border-l-4 border-l-[var(--warning)] bg-[var(--background)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition';
 
         const left = document.createElement('div');
         left.className = 'flex items-start gap-2.5 min-w-0';
         const chk = document.createElement('input');
         chk.type = 'checkbox'; chk.checked = !!s.done;
-        chk.className = 'mt-1 accent-[var(--primary)] cursor-pointer';
-        chk.onchange = () => { s.done = chk.checked; saveStamps(); renderTabs(); renderStamps(); };
+        chk.className = 'mt-1 w-4 h-4 accent-[var(--success)] cursor-pointer shrink-0';
+        chk.onchange = () => {
+          s.done = chk.checked;
+          saveStamps(); renderTabs(); renderStamps();
+          postToSheet({ action: 'upsert', item: s });
+        };
 
         const body = document.createElement('div');
         body.className = 'space-y-1 min-w-0';
         const meta = document.createElement('div');
         meta.className = 'flex flex-wrap items-center gap-1.5 text-xs';
+
+        const statusBadge = document.createElement('span');
+        statusBadge.className = s.done
+          ? 'px-1.5 py-0.5 rounded font-bold bg-[var(--success)]/15 text-[var(--success)]'
+          : 'px-1.5 py-0.5 rounded font-bold bg-[var(--warning)]/15 text-[var(--warning)]';
+        statusBadge.textContent = s.done ? '✓ 対応済み' : '⏳ 未対応';
+
         const tsBtn = document.createElement('button');
-        tsBtn.className = 'font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--link)] hover:underline cursor-pointer';
+        tsBtn.className = `font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--link)] hover:underline cursor-pointer ${s.done ? 'line-through' : ''}`;
         tsBtn.textContent = tsText;
         tsBtn.title = 'クリックして該当パート＆位置へ即ジャンプ再生';
         tsBtn.onclick = () => {
@@ -437,10 +654,10 @@
         const who = document.createElement('span');
         who.className = 'text-[var(--muted-foreground)]';
         who.textContent = `${part.label} / ${s.author}`;
-        meta.append(tsBtn, catBadge, who);
+        meta.append(statusBadge, tsBtn, catBadge, who);
 
         const noteEl = document.createElement('div');
-        noteEl.className = `text-sm break-words ${s.done ? 'line-through' : ''}`;
+        noteEl.className = `text-sm break-words ${s.done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}`;
         noteEl.textContent = s.note;
         body.append(meta, noteEl);
         left.append(chk, body);
@@ -448,7 +665,12 @@
         const delBtn = document.createElement('button');
         delBtn.className = 'self-end sm:self-center px-2 py-1 text-xs rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer shrink-0';
         delBtn.textContent = '削除';
-        delBtn.onclick = () => { stamps = stamps.filter(x => x.id !== s.id); saveStamps(); renderTabs(); renderStamps(); };
+        delBtn.onclick = () => {
+          const delId = s.id;
+          stamps = stamps.filter(x => x.id !== delId);
+          saveStamps(); renderTabs(); renderStamps();
+          postToSheet({ action: 'delete', id: delId });
+        };
         row.append(left, delBtn);
         list.appendChild(row);
       });
@@ -475,8 +697,43 @@
       copyText(lines.join('\n').trim(), '全パートの修整指示をコピーしました！');
     };
 
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.onclick = () => { statusFilter = btn.dataset.filter; renderStamps(); };
+    });
+    document.getElementById('syncBtn').onclick = () => syncFromSheet(false);
+    const sheetModal = document.getElementById('sheetModal');
+    document.getElementById('gasCodePreview').textContent = GAS_CODE;
+    document.getElementById('sheetConfigBtn').onclick = () => {
+      document.getElementById('sheetUrlInput').value = getSheetUrl();
+      sheetModal.classList.remove('hidden');
+    };
+    document.getElementById('closeSheetModalBtn').onclick = () => sheetModal.classList.add('hidden');
+    document.getElementById('saveSheetUrlBtn').onclick = () => {
+      const val = document.getElementById('sheetUrlInput').value.trim();
+      try { localStorage.setItem(SHEET_URL_KEY, val); } catch (e) {}
+      sheetModal.classList.add('hidden');
+      syncFromSheet(false);
+    };
+    document.getElementById('pushAllToSheetBtn').onclick = async () => {
+      const val = document.getElementById('sheetUrlInput').value.trim();
+      if (!val) { showToast('先にウェブアプリ URL を入力してください'); return; }
+      try { localStorage.setItem(SHEET_URL_KEY, val); } catch (e) {}
+      await postToSheet({ action: 'syncAll', items: stamps });
+      showToast('現在のリストをシートへ送信しました');
+    };
+    document.getElementById('copyShareUrlBtn').onclick = () => {
+      const val = document.getElementById('sheetUrlInput').value.trim() || getSheetUrl();
+      if (!val) { showToast('先にウェブアプリ URL を入力してください'); return; }
+      const u = new URL(window.location.href);
+      u.searchParams.set('sheet', val);
+      copyText(u.toString(), '連携URL付きリンクをコピーしました！やのしんさんにそのまま送れます');
+    };
+    document.getElementById('copyGasBtn').onclick = () => copyText(GAS_CODE, 'Apps Script コードをコピーしました');
+
     renderCats();
     switchPart('part1', 0, false);
+    if (getSheetUrl()) syncFromSheet(true);
+    else updateSyncBadge('ローカル保存', false);
   </script>
 </body>
 </html>
