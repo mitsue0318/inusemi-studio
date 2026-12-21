@@ -1,7 +1,7 @@
 {
   "episode": "ep002",
   "title": "ep002｜第2回本収録（生録音 やのしんMIC1 + ミツエMIC2）",
-  "analyzed_at": "2026-12-22 02:02 JST",
+  "analyzed_at": "2026-12-22 03:10 JST",
   "duration_sec": 2915.4,
   "duration_label": "48:35",
   "scores": {
@@ -38,6 +38,12 @@
       "area": "フィラー・口癖",
       "title": "フィラー発生率 2.08 回/分（最多: 「なんか」(61回)・「というか / っていうか」(13回)）",
       "detail": "一文の言い出しで詰まった箇所を中心に、編集時のレベル2カット対象を確認。"
+    },
+    {
+      "priority": "low",
+      "area": "連続トーク（独演）",
+      "title": "45秒以上の連続トークが 4 回発生",
+      "detail": "最長 83.4秒（やのしん (MIC1) @ 13:12）。途中に相槌や問いかけを挟むと聴きやすさUP。"
     }
   ],
   "multi_track": {
@@ -5572,5 +5578,94 @@
         "fillers_per_min": 1.39
       }
     ]
+  },
+  "conversation": {
+    "available": true,
+    "overlap_pct": 3.8,
+    "turn_switches": 559,
+    "turns_per_min": 11.5,
+    "long_monologues": [
+      {
+        "speaker": "やのしん (MIC1)",
+        "time_label": "13:12",
+        "duration_sec": 83.4,
+        "text": "今あって、 てわけでもないけど、なんでその頃はそういうメンタルでいられたのかなとかも分析 必ずではあるけど、なんかね、だったら中学校でも同じ"
+      },
+      {
+        "speaker": "ミツエ (MIC2)",
+        "time_label": "05:14",
+        "duration_sec": 70.3,
+        "text": "どバいやん、こないですか。 どうバいやなんっけんごめるがよ。 やめんよ。 ガイオランではっときますみんな。 ガイオランていうふうなの。 ポト"
+      },
+      {
+        "speaker": "ミツエ (MIC2)",
+        "time_label": "26:11",
+        "duration_sec": 65.3,
+        "text": "今、綺麗拡一殊、本々は、 綺麗招手に, いろんな法を余っているのは、結構楽しくてうまくいうほうに自分が楽しいから、 またと言えばずっと働き続"
+      },
+      {
+        "speaker": "やのしん (MIC1)",
+        "time_label": "14:39",
+        "duration_sec": 58.5,
+        "text": "そう、そう、一回、ゼロに戻すみたいなことをやってしまったことにより、 自分との友達の連絡差がほぼなかなるっていう。 そう、なってから、その後"
+      }
+    ],
+    "long_monologue_count": 4,
+    "speakers": {
+      "やのしん (MIC1)": {
+        "speaking_pct": 47.6,
+        "listening_pct": 52.4,
+        "topic_init_count": 11,
+        "topic_init_pct": 47.8,
+        "question_count": 31,
+        "question_pct": 31.6,
+        "question_per_min": 0.64,
+        "backchannel_count": 19,
+        "backchannel_pct": 43.2,
+        "avg_turn_sec": 3.9,
+        "max_turn_sec": 83.4,
+        "question_examples": [
+          {
+            "time_label": "00:46",
+            "text": "これ、なん、考えてくるんじゃなかったの?"
+          },
+          {
+            "time_label": "01:28",
+            "text": "まかさんの証明だったの?"
+          },
+          {
+            "time_label": "02:48",
+            "text": "そうなの?"
+          }
+        ]
+      },
+      "ミツエ (MIC2)": {
+        "speaking_pct": 56.3,
+        "listening_pct": 43.7,
+        "topic_init_count": 12,
+        "topic_init_pct": 52.2,
+        "question_count": 67,
+        "question_pct": 68.4,
+        "question_per_min": 1.38,
+        "backchannel_count": 25,
+        "backchannel_pct": 56.8,
+        "avg_turn_sec": 6.2,
+        "max_turn_sec": 70.3,
+        "question_examples": [
+          {
+            "time_label": "01:07",
+            "text": "辛くなってくるの?"
+          },
+          {
+            "time_label": "01:10",
+            "text": "するんでしょ?"
+          },
+          {
+            "time_label": "01:43",
+            "text": "そこかどう事じゃないの?"
+          }
+        ]
+      }
+    }
   }
 }

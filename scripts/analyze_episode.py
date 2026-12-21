@@ -570,6 +570,158 @@ def attach_transcript_snippets(
                 break
 
 
+QUESTION_RE = re.compile(
+    r"(?:[？\?]$|(?:ですか|ますか|でしょうか|なの|かな|だろう|どう思う|どうです|なんで|なぜ|どんな|どっち|どれ|いつ|どこ|誰)[？\?]?$)"
+)
+TOPIC_SHIFT_RE = re.compile(
+    r"(?:そういえば|ちなみに|ところで|話変わる|それはそうと|じゃあ次|次のコーナー|続いて|まずは|そもそも|てか|ひとつ目|二つ目|三つ目|お題|テーマ)"
+)
+BACKCHANNEL_RE = re.compile(
+    r"^(?:うん+|はい+|へー+|なるほど(?:ね)?|たしかに|確かに|そうそう|わかる|わかります|マジで|ほんとに|ホント|すごい|いいね|いいっすね|そっか|あー+|おー+|えー+|そう(?:なん)?だ(?:よね)?|笑|あはは+|ふふ+)[！!。、\s]*$"
+)
+
+
+def analyze_conversation_dynamics(
+    segments: list[dict[str, Any]],
+    track_rms_list: list[tuple[str, np.ndarray, float]],
+    duration_sec: float,
+) -> dict[str, Any]:
+    """2人の掛け合い・傾聴・話題振り・質問・ターン交代を数値化する。"""
+    if len(track_rms_list) < 2 or not segments:
+        return {"available": False}
+
+    dur_min = max(1.0, duration_sec / 60.0)
+    t1_name, r1, m1 = track_rms_list[0]
+    t2_name, r2, m2 = track_rms_list[1]
+    n_frames = min(len(r1), len(r2))
+    r1 = r1[:n_frames]
+    r2 = r2[:n_frames]
+
+    # 1. 音響フレーム単位での「喋ってる / 聞き手 / 同時掛け合い」割合
+    rel1 = r1 - m1
+    rel2 = r2 - m2
+    a1 = r1 > -42.0
+    a2 = r2 > -42.0
+    both_active = a1 & a2 & (np.abs(rel1 - rel2) <= 4.0)
+    solo1 = a1 & (~both_active) & ((~a2) | (rel1 > rel2))
+    solo2 = a2 & (~both_active) & ((~a1) | (rel2 >= rel1))
+
+    active_total = int(np.sum(solo1 | solo2 | both_active)) or 1
+    overlap_pct = round(float(np.sum(both_active)) / active_total * 100.0, 1)
+
+    speak_pct = {
+        t1_name: round(float(np.sum(solo1 | both_active)) / active_total * 100.0, 1),
+        t2_name: round(float(np.sum(solo2 | both_active)) / active_total * 100.0, 1),
+    }
+    listen_pct = {
+        t1_name: round(float(np.sum(solo2)) / active_total * 100.0, 1),
+        t2_name: round(float(np.sum(solo1)) / active_total * 100.0, 1),
+    }
+
+    # 2. 文字起こしベース：質問・話題振り・相槌
+    q_counts: Counter[str] = Counter()
+    topic_counts: Counter[str] = Counter()
+    back_counts: Counter[str] = Counter()
+    q_examples: dict[str, list[dict[str, Any]]] = defaultdict(list)
+
+    prev_end = 0.0
+    prev_spk = None
+    for seg in segments:
+        spk = seg.get("speaker")
+        if not spk:
+            continue
+        txt = seg["text"].strip()
+        clean = re.sub(r"\s+", "", txt)
+        gap = seg["start"] - prev_end
+
+        is_backchannel = len(clean) <= 10 and bool(BACKCHANNEL_RE.match(clean))
+        if is_backchannel and prev_spk and prev_spk != spk:
+            back_counts[spk] += 1
+
+        if QUESTION_RE.search(clean) and len(clean) >= 4:
+            q_counts[spk] += 1
+            if len(q_examples[spk]) < 3:
+                q_examples[spk].append(
+                    {"time_label": fmt_time(seg["start"]), "text": txt[:60]}
+                )
+
+        if (TOPIC_SHIFT_RE.search(clean) or (gap >= 1.2 and not is_backchannel and len(clean) >= 8)):
+            topic_counts[spk] += 1
+
+        prev_end = seg["end"]
+        prev_spk = spk
+
+    # 3. ターン交代・連続モノローグ (>= 45秒)
+    turns: list[dict[str, Any]] = []
+    for seg in segments:
+        spk = seg.get("speaker")
+        if not spk:
+            continue
+        if turns and turns[-1]["speaker"] == spk and (seg["start"] - turns[-1]["end"]) < 2.5:
+            turns[-1]["end"] = seg["end"]
+            turns[-1]["text"] += " " + seg["text"]
+        else:
+            turns.append(
+                {
+                    "speaker": spk,
+                    "start": seg["start"],
+                    "end": seg["end"],
+                    "text": seg["text"],
+                }
+            )
+
+    turn_switches = max(0, len(turns) - 1)
+    turns_per_min = round(turn_switches / dur_min, 2)
+
+    long_monologues = []
+    turn_durs: dict[str, list[float]] = defaultdict(list)
+    for trn in turns:
+        dur = round(trn["end"] - trn["start"], 1)
+        turn_durs[trn["speaker"]].append(dur)
+        if dur >= 45.0:
+            long_monologues.append(
+                {
+                    "speaker": trn["speaker"],
+                    "time_label": fmt_time(trn["start"]),
+                    "duration_sec": dur,
+                    "text": trn["text"].strip()[:70],
+                }
+            )
+    long_monologues.sort(key=lambda x: x["duration_sec"], reverse=True)
+
+    total_q = max(1, sum(q_counts.values()))
+    total_topic = max(1, sum(topic_counts.values()))
+    total_back = max(1, sum(back_counts.values()))
+
+    speakers_summary = {}
+    for spk in [t1_name, t2_name]:
+        durs = turn_durs.get(spk, [])
+        speakers_summary[spk] = {
+            "speaking_pct": speak_pct.get(spk, 0.0),
+            "listening_pct": listen_pct.get(spk, 0.0),
+            "topic_init_count": topic_counts.get(spk, 0),
+            "topic_init_pct": round(topic_counts.get(spk, 0) / total_topic * 100.0, 1),
+            "question_count": q_counts.get(spk, 0),
+            "question_pct": round(q_counts.get(spk, 0) / total_q * 100.0, 1),
+            "question_per_min": round(q_counts.get(spk, 0) / dur_min, 2),
+            "backchannel_count": back_counts.get(spk, 0),
+            "backchannel_pct": round(back_counts.get(spk, 0) / total_back * 100.0, 1),
+            "avg_turn_sec": round(float(np.mean(durs)), 1) if durs else 0.0,
+            "max_turn_sec": round(max(durs), 1) if durs else 0.0,
+            "question_examples": q_examples.get(spk, []),
+        }
+
+    return {
+        "available": True,
+        "overlap_pct": overlap_pct,
+        "turn_switches": turn_switches,
+        "turns_per_min": turns_per_min,
+        "long_monologues": long_monologues[:12],
+        "long_monologue_count": len(long_monologues),
+        "speakers": speakers_summary,
+    }
+
+
 def build_recommendations(
     primary_audio: dict[str, Any],
     all_peak_events: list[dict[str, Any]],
@@ -754,6 +906,7 @@ def main() -> None:
     primary = tracks_result[0]
     duration_sec = primary["meta"]["duration_sec"]
     transcript_stats = analyze_transcript(segments, duration_sec)
+    conversation_stats = analyze_conversation_dynamics(segments, track_rms_list, duration_sec)
 
     multi_track = None
     if len(tracks_result) >= 2:
@@ -772,6 +925,32 @@ def main() -> None:
         primary, all_peak_events, all_quiet_zones, transcript_stats, multi_track
     )
 
+    if conversation_stats.get("available"):
+        spks = conversation_stats["speakers"]
+        spk_names = list(spks.keys())
+        if len(spk_names) == 2:
+            s1, s2 = spks[spk_names[0]], spks[spk_names[1]]
+            if abs(s1["speaking_pct"] - s2["speaking_pct"]) >= 25.0:
+                dominant = spk_names[0] if s1["speaking_pct"] > s2["speaking_pct"] else spk_names[1]
+                recs.append(
+                    {
+                        "priority": "medium",
+                        "area": "会話バランス",
+                        "title": f"発話時間の偏り（{spk_names[0].split(' ')[0]} {s1['speaking_pct']}% vs {spk_names[1].split(' ')[0]} {s2['speaking_pct']}%）",
+                        "detail": f"{dominant} が長めに話す傾向。聞き手側への質問を増やすと掛け合いがさらに活性化します。",
+                    }
+                )
+        if conversation_stats["long_monologue_count"] >= 3:
+            top_m = conversation_stats["long_monologues"][0]
+            recs.append(
+                {
+                    "priority": "low",
+                    "area": "連続トーク（独演）",
+                    "title": f"45秒以上の連続トークが {conversation_stats['long_monologue_count']} 回発生",
+                    "detail": f"最長 {top_m['duration_sec']}秒（{top_m['speaker']} @ {top_m['time_label']}）。途中に相槌や問いかけを挟むと聴きやすさUP。",
+                }
+            )
+
     output = {
         "episode": args.episode,
         "title": args.title or f"{args.episode} 録音・編集データ分析",
@@ -785,6 +964,7 @@ def main() -> None:
         "combined_peak_events": all_peak_events[:30],
         "combined_quiet_zones": all_quiet_zones[:25],
         "transcript": transcript_stats,
+        "conversation": conversation_stats,
     }
 
     args.out.parent.mkdir(parents=True, exist_ok=True)

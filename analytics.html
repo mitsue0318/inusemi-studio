@@ -85,6 +85,7 @@
           <a href="#sec-score" class="min-h-[44px] px-3 inline-flex items-center rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold whitespace-nowrap">総合評価</a>
           <a href="#sec-volume" class="min-h-[44px] px-3 inline-flex items-center rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold whitespace-nowrap">音量・ピーク</a>
           <a href="#sec-fillers" class="min-h-[44px] px-3 inline-flex items-center rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold whitespace-nowrap">フィラー・口癖</a>
+          <a href="#sec-conversation" class="min-h-[44px] px-3 inline-flex items-center rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold whitespace-nowrap">掛け合い分析</a>
           <a href="#sec-pacing" class="min-h-[44px] px-3 inline-flex items-center rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold whitespace-nowrap">テンポ・間</a>
         </nav>
       </div>
@@ -256,6 +257,47 @@
         <div id="speakerFilterBar" class="hidden flex flex-wrap gap-1.5" role="group" aria-label="話者別絞り込み"></div>
 
         <div id="fillerList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- Section 3.5: Conversation Dynamics -->
+    <section id="sec-conversation" class="hidden space-y-3 scroll-mt-32">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">💬 会話ダイナミクス・掛け合い分析</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">「喋りすぎていないか」「質問や話題振りで相手を引き出せているか」を2人の音声と発話から数値化。</p>
+        </div>
+
+        <!-- Summary KPIs -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="rounded-xl border border-[var(--border)] p-3 text-center">
+            <div class="text-[11px] text-[var(--muted-foreground)]">キャッチボール</div>
+            <div id="convTurns" class="text-base sm:text-lg font-bold tabular-nums mt-0.5">--</div>
+            <div id="convTurnsPerMin" class="text-[11px] text-[var(--muted-foreground)]">-- 回/分</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] p-3 text-center">
+            <div class="text-[11px] text-[var(--muted-foreground)]">同時掛け合い率</div>
+            <div id="convOverlap" class="text-base sm:text-lg font-bold tabular-nums mt-0.5">--%</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">笑い・被り目安</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] p-3 text-center">
+            <div class="text-[11px] text-[var(--muted-foreground)]">45秒超モノローグ</div>
+            <div id="convMonologues" class="text-base sm:text-lg font-bold tabular-nums mt-0.5">--回</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">連続独演アラート</div>
+          </div>
+        </div>
+
+        <!-- 4 Role Balance Bars -->
+        <div id="convBalanceBars" class="space-y-3"></div>
+
+        <!-- Speaker Detail Cards (Avg Turn / Max Turn / Question Examples) -->
+        <div id="convSpeakerCards" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+        <!-- Long Monologues List -->
+        <div id="convMonologueListWrap" class="hidden space-y-2 pt-1">
+          <h3 class="text-xs font-bold text-[var(--muted-foreground)]">⏳ 45秒以上の連続トーク（合間に相槌・質問を入れると改善）</h3>
+          <div id="convMonologueList" class="space-y-1.5 max-h-64 overflow-y-auto pr-1"></div>
+        </div>
       </div>
     </section>
 
@@ -459,6 +501,7 @@
       renderVolumeChart();
       renderPeakAndQuietLists();
       renderFillers();
+      renderConversation();
       renderPacingAndSilence();
     }
 
@@ -659,6 +702,91 @@
         </details>
       `;
       }).join("");
+    }
+
+    function renderConversation() {
+      const conv = currentData?.conversation;
+      const sec = document.getElementById("sec-conversation");
+      if (!conv || !conv.available) {
+        sec.classList.add("hidden");
+        return;
+      }
+      sec.classList.remove("hidden");
+
+      document.getElementById("convTurns").textContent = `${conv.turn_switches}回`;
+      document.getElementById("convTurnsPerMin").textContent = `${conv.turns_per_min} 回/分`;
+      document.getElementById("convOverlap").textContent = `${conv.overlap_pct}%`;
+      document.getElementById("convMonologues").textContent = `${conv.long_monologue_count}回`;
+
+      const spks = conv.speakers || {};
+      const names = Object.keys(spks);
+      if (names.length < 2) return;
+      const [n1, n2] = names;
+      const s1 = spks[n1], s2 = spks[n2];
+      const short1 = escapeHtml(n1.split(" ")[0]);
+      const short2 = escapeHtml(n2.split(" ")[0]);
+
+      const rows = [
+        { label: "🎙️ 喋っている割合", v1: s1.speaking_pct, v2: s2.speaking_pct, u1: `${s1.speaking_pct}%`, u2: `${s2.speaking_pct}%` },
+        { label: "👂 聞き手になっている割合", v1: s1.listening_pct, v2: s2.listening_pct, u1: `${s1.listening_pct}% (相槌${s1.backchannel_count}回)`, u2: `${s2.listening_pct}% (相槌${s2.backchannel_count}回)` },
+        { label: "🧭 話題を振っている割合", v1: s1.topic_init_pct, v2: s2.topic_init_pct, u1: `${s1.topic_init_pct}% (${s1.topic_init_count}回)`, u2: `${s2.topic_init_pct}% (${s2.topic_init_count}回)` },
+        { label: "❓ 質問している割合", v1: s1.question_pct, v2: s2.question_pct, u1: `${s1.question_pct}% (${s1.question_count}回)`, u2: `${s2.question_pct}% (${s2.question_count}回)` },
+      ];
+
+      document.getElementById("convBalanceBars").innerHTML = rows.map(r => {
+        const tot = (r.v1 + r.v2) || 1;
+        const w1 = Math.round((r.v1 / tot) * 100);
+        const w2 = 100 - w1;
+        return `<div class="space-y-1">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span>${r.label}</span>
+          </div>
+          <div class="flex items-center justify-between text-[11px] tabular-nums text-[var(--muted-foreground)]">
+            <span><strong class="text-[#3b82f6]">■ ${short1}</strong>: ${r.u1}</span>
+            <span><strong class="text-[#8b5cf6]">■ ${short2}</strong>: ${r.u2}</span>
+          </div>
+          <div class="h-3 rounded-full overflow-hidden flex bg-[var(--secondary)]">
+            <div style="width:${w1}%;background:#3b82f6" title="${short1} ${r.v1}%"></div>
+            <div style="width:${w2}%;background:#8b5cf6" title="${short2} ${r.v2}%"></div>
+          </div>
+        </div>`;
+      }).join("");
+
+      document.getElementById("convSpeakerCards").innerHTML = names.map((nm, idx) => {
+        const s = spks[nm];
+        const color = idx === 0 ? "#3b82f6" : "#8b5cf6";
+        const qEx = (s.question_examples || []).map(ex => `<div class="text-[11px] text-[var(--muted-foreground)] truncate">[${ex.time_label}] ${escapeHtml(ex.text)}</div>`).join("");
+        return `<div class="rounded-xl border border-[var(--border)] p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold" style="color:${color}">🗣️ ${escapeHtml(nm)}</span>
+            <span class="text-xs text-[var(--muted-foreground)] tabular-nums">質問 ${s.question_per_min}/分</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs tabular-nums">
+            <div><span class="text-[var(--muted-foreground)] block">平均ターン</span><strong>${s.avg_turn_sec}秒</strong></div>
+            <div><span class="text-[var(--muted-foreground)] block">最長ターン</span><strong>${s.max_turn_sec}秒</strong></div>
+            <div><span class="text-[var(--muted-foreground)] block">相槌回数</span><strong>${s.backchannel_count}回</strong></div>
+          </div>
+          ${qEx ? `<details class="pt-1 border-t border-[var(--border)]"><summary class="text-[11px] font-semibold cursor-pointer">質問例を見る</summary><div class="mt-1 space-y-1">${qEx}</div></details>` : ""}
+        </div>`;
+      }).join("");
+
+      const monoWrap = document.getElementById("convMonologueListWrap");
+      const monoList = document.getElementById("convMonologueList");
+      const monos = conv.long_monologues || [];
+      if (monos.length) {
+        monoWrap.classList.remove("hidden");
+        monoList.innerHTML = monos.map(m => `
+          <div class="rounded-lg border border-[var(--border)] p-2.5 text-xs space-y-0.5">
+            <div class="flex items-center justify-between font-bold tabular-nums">
+              <span>⏱️ ${m.time_label} ｜ ${escapeHtml(m.speaker)}</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--secondary)]">${m.duration_sec}秒連続</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] truncate">「${escapeHtml(m.text)}…」</p>
+          </div>
+        `).join("");
+      } else {
+        monoWrap.classList.add("hidden");
+      }
     }
 
     function renderPacingAndSilence() {
