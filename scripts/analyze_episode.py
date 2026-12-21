@@ -442,6 +442,7 @@ def analyze_transcript(
                         {
                             "time_label": fmt_time(seg["start"]),
                             "start": seg["start"],
+                            "speaker": seg.get("speaker", ""),
                             "text": seg["text"][:70],
                         }
                     )
@@ -464,6 +465,66 @@ def analyze_transcript(
                 "examples": filler_examples[label],
             }
         )
+
+    # 話者別集計
+    by_speaker: dict[str, Any] = {}
+    speaker_segs: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for seg in segments:
+        spk = seg.get("speaker")
+        if spk:
+            speaker_segs[spk].append(seg)
+
+    for spk, s_list in speaker_segs.items():
+        spk_chars = sum(len(re.sub(r"\s+", "", s["text"])) for s in s_list)
+        spk_dur_sec = sum(max(0.1, s["end"] - s["start"]) for s in s_list)
+        spk_dur_min = max(0.5, spk_dur_sec / 60.0)
+        spk_counts: Counter[str] = Counter()
+        spk_cats: dict[str, str] = {}
+        spk_examples: dict[str, list[dict[str, Any]]] = defaultdict(list)
+
+        for seg in s_list:
+            for label, cat, pattern in FILLER_PATTERNS:
+                matches = re.findall(pattern, seg["text"])
+                if matches:
+                    cnt = len(matches)
+                    spk_counts[label] += cnt
+                    spk_cats[label] = cat
+                    if len(spk_examples[label]) < 4:
+                        spk_examples[label].append(
+                            {
+                                "time_label": fmt_time(seg["start"]),
+                                "start": seg["start"],
+                                "speaker": spk,
+                                "text": seg["text"][:70],
+                            }
+                        )
+
+        spk_fillers = sum(c for lbl, c in spk_counts.items() if spk_cats.get(lbl) == "フィラー")
+        spk_kuchiguse = sum(c for lbl, c in spk_counts.items() if spk_cats.get(lbl) == "口癖")
+        spk_items = [
+            {
+                "label": label,
+                "category": spk_cats[label],
+                "count": count,
+                "per_min": round(count / dur_min, 2),
+                "per_speaking_min": round(count / spk_dur_min, 2),
+                "examples": spk_examples[label],
+            }
+            for label, count in spk_counts.most_common()
+        ]
+        by_speaker[spk] = {
+            "segment_count": len(s_list),
+            "total_chars": spk_chars,
+            "speech_share_pct": round((spk_chars / max(1, total_chars)) * 100.0, 1),
+            "speaking_min": round(spk_dur_min, 1),
+            "avg_cpm": round(spk_chars / spk_dur_min, 1),
+            "total_fillers": spk_fillers,
+            "fillers_per_min": round(spk_fillers / dur_min, 2),
+            "fillers_per_speaking_min": round(spk_fillers / spk_dur_min, 2),
+            "total_kuchiguse": spk_kuchiguse,
+            "kuchiguse_per_min": round(spk_kuchiguse / dur_min, 2),
+            "items": spk_items,
+        }
 
     pacing_timeline = []
     for i in range(num_buckets):
@@ -489,6 +550,7 @@ def analyze_transcript(
         "total_kuchiguse": total_kuchiguse,
         "kuchiguse_per_min": round(total_kuchiguse / dur_min, 2),
         "items": items,
+        "by_speaker": by_speaker,
         "pacing_timeline": pacing_timeline,
     }
 
@@ -648,6 +710,7 @@ def main() -> None:
         segments = parse_transcript(args.transcript)
 
     tracks_result: list[dict[str, Any]] = []
+    track_rms_list: list[tuple[str, np.ndarray, float]] = []
     all_quiet_zones: list[dict[str, Any]] = []
     all_peak_events: list[dict[str, Any]] = []
 
@@ -660,6 +723,7 @@ def main() -> None:
         p = Path(path_str)
         res = analyze_audio_stream(p, track_name=label)
         rms_arr = res.pop("_rms_arr")
+        track_rms_list.append((label, rms_arr, res["median_speech_rms_db"]))
         attach_transcript_snippets(res["peak_events"], segments)
         q_zones = detect_quiet_speech_zones(
             rms_arr, res["median_speech_rms_db"], segments, track_name=label
@@ -668,6 +732,24 @@ def main() -> None:
         tracks_result.append(res)
         all_quiet_zones.extend(q_zones)
         all_peak_events.extend(res["peak_events"])
+
+    if len(track_rms_list) >= 2 and segments:
+        frame_sec = 0.1
+        for seg in segments:
+            s_idx = max(0, int(seg["start"] / frame_sec))
+            e_idx = int(seg["end"] / frame_sec)
+            best_spk = track_rms_list[0][0]
+            best_rel = -999.0
+            for label, rms_arr, med_db in track_rms_list:
+                ee = min(len(rms_arr), e_idx)
+                if ee <= s_idx:
+                    continue
+                seg_mean = float(np.mean(rms_arr[s_idx:ee]))
+                rel = seg_mean - med_db
+                if rel > best_rel:
+                    best_rel = rel
+                    best_spk = label
+            seg["speaker"] = best_spk
 
     primary = tracks_result[0]
     duration_sec = primary["meta"]["duration_sec"]

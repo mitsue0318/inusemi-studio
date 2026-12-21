@@ -1,14 +1,14 @@
 {
   "episode": "ep001",
   "title": "ep001｜第1回本収録（生録音 やのしんMIC1 + ミツエMIC2）",
-  "analyzed_at": "2026-12-22 01:33 JST",
+  "analyzed_at": "2026-12-22 01:59 JST",
   "duration_sec": 4794.4,
   "duration_label": "1:19:54",
   "scores": {
-    "total": 78,
-    "grade": "A",
+    "total": 68,
+    "grade": "B",
     "pillars": {
-      "dynamics": 13,
+      "dynamics": 3,
       "clarity": 25,
       "pacing": 15,
       "speech": 25
@@ -20,6 +20,12 @@
       "area": "音量ピーク（音割れ注意）",
       "title": "-0.5 dBFS 超えのピークが 30 箇所発生（ミツエ (MIC2)）",
       "detail": "最大 0.0 dBFS（00:04付近）。次回収録時はマイクゲインを 2〜3dB 下げるか、リミッターを推奨。"
+    },
+    {
+      "priority": "medium",
+      "area": "極小音量（聞こえにくい箇所）",
+      "title": "発話中なのに極端に小さい区間を 50 箇所検出",
+      "detail": "最小 -49.1 dBFS（43:26）。マイクから顔を離して話した箇所のコンプ強化／個別ゲイン補正対象。"
     },
     {
       "priority": "low",
@@ -2384,7 +2390,233 @@
           "silence_pct": 59.1
         }
       ],
-      "quiet_zones": []
+      "quiet_zones": [
+        {
+          "start": 2605.8,
+          "end": 2606.8,
+          "time_label": "43:26",
+          "rms_db": -49.1,
+          "diff_from_median_db": -16.0,
+          "track": "やのしん (MIC1)",
+          "text": "僕があります。"
+        },
+        {
+          "start": 2771.02,
+          "end": 2772.02,
+          "time_label": "46:11",
+          "rms_db": -49.1,
+          "diff_from_median_db": -16.0,
+          "track": "やのしん (MIC1)",
+          "text": "紹介の"
+        },
+        {
+          "start": 315.48,
+          "end": 316.48,
+          "time_label": "05:15",
+          "rms_db": -48.7,
+          "diff_from_median_db": -15.6,
+          "track": "やのしん (MIC1)",
+          "text": "最近ならないように"
+        },
+        {
+          "start": 3330.72,
+          "end": 3331.72,
+          "time_label": "55:31",
+          "rms_db": -48.6,
+          "diff_from_median_db": -15.5,
+          "track": "やのしん (MIC1)",
+          "text": "それはあれだね"
+        },
+        {
+          "start": 735.57,
+          "end": 736.57,
+          "time_label": "12:16",
+          "rms_db": -48.5,
+          "diff_from_median_db": -15.4,
+          "track": "やのしん (MIC1)",
+          "text": "確かで"
+        },
+        {
+          "start": 2466.18,
+          "end": 2467.18,
+          "time_label": "41:06",
+          "rms_db": -48.5,
+          "diff_from_median_db": -15.4,
+          "track": "やのしん (MIC1)",
+          "text": "自放のさ、"
+        },
+        {
+          "start": 700.44,
+          "end": 701.44,
+          "time_label": "11:40",
+          "rms_db": -48.4,
+          "diff_from_median_db": -15.3,
+          "track": "やのしん (MIC1)",
+          "text": "かったんだ"
+        },
+        {
+          "start": 2541.65,
+          "end": 2542.65,
+          "time_label": "42:22",
+          "rms_db": -48.4,
+          "diff_from_median_db": -15.3,
+          "track": "やのしん (MIC1)",
+          "text": "毎回さ、"
+        },
+        {
+          "start": 2832.01,
+          "end": 2833.01,
+          "time_label": "47:12",
+          "rms_db": -48.4,
+          "diff_from_median_db": -15.3,
+          "track": "やのしん (MIC1)",
+          "text": "みたいな感じで"
+        },
+        {
+          "start": 520.55,
+          "end": 521.55,
+          "time_label": "08:41",
+          "rms_db": -48.3,
+          "diff_from_median_db": -15.2,
+          "track": "やのしん (MIC1)",
+          "text": "って"
+        },
+        {
+          "start": 1684.54,
+          "end": 1685.54,
+          "time_label": "28:05",
+          "rms_db": -48.3,
+          "diff_from_median_db": -15.2,
+          "track": "やのしん (MIC1)",
+          "text": "味に"
+        },
+        {
+          "start": 2571.58,
+          "end": 2572.58,
+          "time_label": "42:52",
+          "rms_db": -48.3,
+          "diff_from_median_db": -15.2,
+          "track": "やのしん (MIC1)",
+          "text": "ササが、"
+        },
+        {
+          "start": 1578.84,
+          "end": 1579.84,
+          "time_label": "26:19",
+          "rms_db": -48.2,
+          "diff_from_median_db": -15.1,
+          "track": "やのしん (MIC1)",
+          "text": "貼ってって"
+        },
+        {
+          "start": 3419.61,
+          "end": 3420.61,
+          "time_label": "57:00",
+          "rms_db": -48.2,
+          "diff_from_median_db": -15.1,
+          "track": "やのしん (MIC1)",
+          "text": "それ"
+        },
+        {
+          "start": 4600.82,
+          "end": 4601.82,
+          "time_label": "1:16:41",
+          "rms_db": -48.2,
+          "diff_from_median_db": -15.1,
+          "track": "やのしん (MIC1)",
+          "text": "これがメインテーマ"
+        },
+        {
+          "start": 4729.34,
+          "end": 4730.34,
+          "time_label": "1:18:49",
+          "rms_db": -48.2,
+          "diff_from_median_db": -15.1,
+          "track": "やのしん (MIC1)",
+          "text": "めちゃくちゃかっとして"
+        },
+        {
+          "start": 1500.84,
+          "end": 1501.84,
+          "time_label": "25:01",
+          "rms_db": -48.1,
+          "diff_from_median_db": -15.0,
+          "track": "やのしん (MIC1)",
+          "text": "じゃあ"
+        },
+        {
+          "start": 2350.54,
+          "end": 2351.54,
+          "time_label": "39:11",
+          "rms_db": -48.1,
+          "diff_from_median_db": -15.0,
+          "track": "やのしん (MIC1)",
+          "text": "2!"
+        },
+        {
+          "start": 3782.53,
+          "end": 3783.57,
+          "time_label": "1:03:03",
+          "rms_db": -48.1,
+          "diff_from_median_db": -15.0,
+          "track": "やのしん (MIC1)",
+          "text": "何か"
+        },
+        {
+          "start": 3970.46,
+          "end": 3971.46,
+          "time_label": "1:06:10",
+          "rms_db": -48.1,
+          "diff_from_median_db": -15.0,
+          "track": "やのしん (MIC1)",
+          "text": "え、やった。"
+        },
+        {
+          "start": 4439.68,
+          "end": 4440.68,
+          "time_label": "1:14:00",
+          "rms_db": -48.1,
+          "diff_from_median_db": -15.0,
+          "track": "やのしん (MIC1)",
+          "text": "この意味も好きずい"
+        },
+        {
+          "start": 2192.53,
+          "end": 2193.53,
+          "time_label": "36:33",
+          "rms_db": -48.0,
+          "diff_from_median_db": -14.9,
+          "track": "やのしん (MIC1)",
+          "text": "描く曲で、"
+        },
+        {
+          "start": 2817.01,
+          "end": 2818.01,
+          "time_label": "46:57",
+          "rms_db": -48.0,
+          "diff_from_median_db": -14.9,
+          "track": "やのしん (MIC1)",
+          "text": "知ってる?"
+        },
+        {
+          "start": 2917.74,
+          "end": 2919.74,
+          "time_label": "48:38",
+          "rms_db": -48.0,
+          "diff_from_median_db": -14.9,
+          "track": "やのしん (MIC1)",
+          "text": "食べてると欲し方がないから"
+        },
+        {
+          "start": 3683.79,
+          "end": 3685.11,
+          "time_label": "1:01:24",
+          "rms_db": -48.0,
+          "diff_from_median_db": -14.9,
+          "track": "やのしん (MIC1)",
+          "text": "絶対使えないね"
+        }
+      ]
     },
     {
       "track": "ミツエ (MIC2)",
@@ -4998,7 +5230,233 @@
           "silence_pct": 35.5
         }
       ],
-      "quiet_zones": []
+      "quiet_zones": [
+        {
+          "start": 2930.09,
+          "end": 2931.09,
+          "time_label": "48:50",
+          "rms_db": -48.9,
+          "diff_from_median_db": -17.3,
+          "track": "ミツエ (MIC2)",
+          "text": "一食"
+        },
+        {
+          "start": 3677.83,
+          "end": 3678.95,
+          "time_label": "1:01:18",
+          "rms_db": -48.8,
+          "diff_from_median_db": -17.2,
+          "track": "ミツエ (MIC2)",
+          "text": "え"
+        },
+        {
+          "start": 572.62,
+          "end": 573.62,
+          "time_label": "09:33",
+          "rms_db": -48.7,
+          "diff_from_median_db": -17.1,
+          "track": "ミツエ (MIC2)",
+          "text": "っていうか"
+        },
+        {
+          "start": 2972.64,
+          "end": 2973.64,
+          "time_label": "49:33",
+          "rms_db": -48.7,
+          "diff_from_median_db": -17.1,
+          "track": "ミツエ (MIC2)",
+          "text": "一回だけだよ"
+        },
+        {
+          "start": 3225.2,
+          "end": 3227.27,
+          "time_label": "53:45",
+          "rms_db": -48.6,
+          "diff_from_median_db": -17.0,
+          "track": "ミツエ (MIC2)",
+          "text": "作りましたよ"
+        },
+        {
+          "start": 3766.3,
+          "end": 3767.18,
+          "time_label": "1:02:46",
+          "rms_db": -48.6,
+          "diff_from_median_db": -17.0,
+          "track": "ミツエ (MIC2)",
+          "text": "思わないか"
+        },
+        {
+          "start": 895.16,
+          "end": 896.16,
+          "time_label": "14:55",
+          "rms_db": -48.4,
+          "diff_from_median_db": -16.8,
+          "track": "ミツエ (MIC2)",
+          "text": "そう。"
+        },
+        {
+          "start": 2025.68,
+          "end": 2026.68,
+          "time_label": "33:46",
+          "rms_db": -48.4,
+          "diff_from_median_db": -16.8,
+          "track": "ミツエ (MIC2)",
+          "text": "あの、"
+        },
+        {
+          "start": 2295.51,
+          "end": 2296.51,
+          "time_label": "38:16",
+          "rms_db": -48.4,
+          "diff_from_median_db": -16.8,
+          "track": "ミツエ (MIC2)",
+          "text": "アティストが"
+        },
+        {
+          "start": 3978.46,
+          "end": 3979.46,
+          "time_label": "1:06:18",
+          "rms_db": -48.4,
+          "diff_from_median_db": -16.8,
+          "track": "ミツエ (MIC2)",
+          "text": "うん。"
+        },
+        {
+          "start": 447.4,
+          "end": 448.4,
+          "time_label": "07:27",
+          "rms_db": -48.3,
+          "diff_from_median_db": -16.7,
+          "track": "ミツエ (MIC2)",
+          "text": "聞くって"
+        },
+        {
+          "start": 1272.68,
+          "end": 1273.68,
+          "time_label": "21:13",
+          "rms_db": -48.3,
+          "diff_from_median_db": -16.7,
+          "track": "ミツエ (MIC2)",
+          "text": "こういうのいいのありますよ"
+        },
+        {
+          "start": 1672.54,
+          "end": 1673.54,
+          "time_label": "27:53",
+          "rms_db": -48.3,
+          "diff_from_median_db": -16.7,
+          "track": "ミツエ (MIC2)",
+          "text": "結構なんか"
+        },
+        {
+          "start": 2108.58,
+          "end": 2109.58,
+          "time_label": "35:09",
+          "rms_db": -48.3,
+          "diff_from_median_db": -16.7,
+          "track": "ミツエ (MIC2)",
+          "text": "目標してい、"
+        },
+        {
+          "start": 2596.8,
+          "end": 2597.8,
+          "time_label": "43:17",
+          "rms_db": -48.3,
+          "diff_from_median_db": -16.7,
+          "track": "ミツエ (MIC2)",
+          "text": "自分の、"
+        },
+        {
+          "start": 478.17,
+          "end": 479.17,
+          "time_label": "07:58",
+          "rms_db": -48.2,
+          "diff_from_median_db": -16.6,
+          "track": "ミツエ (MIC2)",
+          "text": "とか"
+        },
+        {
+          "start": 4535.55,
+          "end": 4537.55,
+          "time_label": "1:15:36",
+          "rms_db": -48.2,
+          "diff_from_median_db": -16.6,
+          "track": "ミツエ (MIC2)",
+          "text": "嬉しい出来事なのか"
+        },
+        {
+          "start": 4548.66,
+          "end": 4550.66,
+          "time_label": "1:15:49",
+          "rms_db": -48.2,
+          "diff_from_median_db": -16.6,
+          "track": "ミツエ (MIC2)",
+          "text": "その人の命をいただいてしまう"
+        },
+        {
+          "start": 1241.52,
+          "end": 1242.52,
+          "time_label": "20:42",
+          "rms_db": -48.1,
+          "diff_from_median_db": -16.5,
+          "track": "ミツエ (MIC2)",
+          "text": "っていうところに"
+        },
+        {
+          "start": 2101.58,
+          "end": 2102.58,
+          "time_label": "35:02",
+          "rms_db": -48.1,
+          "diff_from_median_db": -16.5,
+          "track": "ミツエ (MIC2)",
+          "text": "えー、"
+        },
+        {
+          "start": 3326.72,
+          "end": 3328.72,
+          "time_label": "55:27",
+          "rms_db": -48.1,
+          "diff_from_median_db": -16.5,
+          "track": "ミツエ (MIC2)",
+          "text": "なんて"
+        },
+        {
+          "start": 477.17,
+          "end": 478.17,
+          "time_label": "07:57",
+          "rms_db": -48.0,
+          "diff_from_median_db": -16.4,
+          "track": "ミツエ (MIC2)",
+          "text": "種夫をされていたり"
+        },
+        {
+          "start": 1018.8,
+          "end": 1019.8,
+          "time_label": "16:59",
+          "rms_db": -48.0,
+          "diff_from_median_db": -16.4,
+          "track": "ミツエ (MIC2)",
+          "text": "1種味。"
+        },
+        {
+          "start": 1608.84,
+          "end": 1609.84,
+          "time_label": "26:49",
+          "rms_db": -48.0,
+          "diff_from_median_db": -16.4,
+          "track": "ミツエ (MIC2)",
+          "text": "そうなったら"
+        },
+        {
+          "start": 553.62,
+          "end": 554.62,
+          "time_label": "09:14",
+          "rms_db": -47.9,
+          "diff_from_median_db": -16.3,
+          "track": "ミツエ (MIC2)",
+          "text": "何か"
+        }
+      ]
     }
   ],
   "combined_peak_events": [
@@ -5273,7 +5731,233 @@
       "text": "まだまだまだ"
     }
   ],
-  "combined_quiet_zones": [],
+  "combined_quiet_zones": [
+    {
+      "start": 2605.8,
+      "end": 2606.8,
+      "time_label": "43:26",
+      "rms_db": -49.1,
+      "diff_from_median_db": -16.0,
+      "track": "やのしん (MIC1)",
+      "text": "僕があります。"
+    },
+    {
+      "start": 2771.02,
+      "end": 2772.02,
+      "time_label": "46:11",
+      "rms_db": -49.1,
+      "diff_from_median_db": -16.0,
+      "track": "やのしん (MIC1)",
+      "text": "紹介の"
+    },
+    {
+      "start": 2930.09,
+      "end": 2931.09,
+      "time_label": "48:50",
+      "rms_db": -48.9,
+      "diff_from_median_db": -17.3,
+      "track": "ミツエ (MIC2)",
+      "text": "一食"
+    },
+    {
+      "start": 3677.83,
+      "end": 3678.95,
+      "time_label": "1:01:18",
+      "rms_db": -48.8,
+      "diff_from_median_db": -17.2,
+      "track": "ミツエ (MIC2)",
+      "text": "え"
+    },
+    {
+      "start": 315.48,
+      "end": 316.48,
+      "time_label": "05:15",
+      "rms_db": -48.7,
+      "diff_from_median_db": -15.6,
+      "track": "やのしん (MIC1)",
+      "text": "最近ならないように"
+    },
+    {
+      "start": 572.62,
+      "end": 573.62,
+      "time_label": "09:33",
+      "rms_db": -48.7,
+      "diff_from_median_db": -17.1,
+      "track": "ミツエ (MIC2)",
+      "text": "っていうか"
+    },
+    {
+      "start": 2972.64,
+      "end": 2973.64,
+      "time_label": "49:33",
+      "rms_db": -48.7,
+      "diff_from_median_db": -17.1,
+      "track": "ミツエ (MIC2)",
+      "text": "一回だけだよ"
+    },
+    {
+      "start": 3330.72,
+      "end": 3331.72,
+      "time_label": "55:31",
+      "rms_db": -48.6,
+      "diff_from_median_db": -15.5,
+      "track": "やのしん (MIC1)",
+      "text": "それはあれだね"
+    },
+    {
+      "start": 3225.2,
+      "end": 3227.27,
+      "time_label": "53:45",
+      "rms_db": -48.6,
+      "diff_from_median_db": -17.0,
+      "track": "ミツエ (MIC2)",
+      "text": "作りましたよ"
+    },
+    {
+      "start": 3766.3,
+      "end": 3767.18,
+      "time_label": "1:02:46",
+      "rms_db": -48.6,
+      "diff_from_median_db": -17.0,
+      "track": "ミツエ (MIC2)",
+      "text": "思わないか"
+    },
+    {
+      "start": 735.57,
+      "end": 736.57,
+      "time_label": "12:16",
+      "rms_db": -48.5,
+      "diff_from_median_db": -15.4,
+      "track": "やのしん (MIC1)",
+      "text": "確かで"
+    },
+    {
+      "start": 2466.18,
+      "end": 2467.18,
+      "time_label": "41:06",
+      "rms_db": -48.5,
+      "diff_from_median_db": -15.4,
+      "track": "やのしん (MIC1)",
+      "text": "自放のさ、"
+    },
+    {
+      "start": 700.44,
+      "end": 701.44,
+      "time_label": "11:40",
+      "rms_db": -48.4,
+      "diff_from_median_db": -15.3,
+      "track": "やのしん (MIC1)",
+      "text": "かったんだ"
+    },
+    {
+      "start": 2541.65,
+      "end": 2542.65,
+      "time_label": "42:22",
+      "rms_db": -48.4,
+      "diff_from_median_db": -15.3,
+      "track": "やのしん (MIC1)",
+      "text": "毎回さ、"
+    },
+    {
+      "start": 2832.01,
+      "end": 2833.01,
+      "time_label": "47:12",
+      "rms_db": -48.4,
+      "diff_from_median_db": -15.3,
+      "track": "やのしん (MIC1)",
+      "text": "みたいな感じで"
+    },
+    {
+      "start": 895.16,
+      "end": 896.16,
+      "time_label": "14:55",
+      "rms_db": -48.4,
+      "diff_from_median_db": -16.8,
+      "track": "ミツエ (MIC2)",
+      "text": "そう。"
+    },
+    {
+      "start": 2025.68,
+      "end": 2026.68,
+      "time_label": "33:46",
+      "rms_db": -48.4,
+      "diff_from_median_db": -16.8,
+      "track": "ミツエ (MIC2)",
+      "text": "あの、"
+    },
+    {
+      "start": 2295.51,
+      "end": 2296.51,
+      "time_label": "38:16",
+      "rms_db": -48.4,
+      "diff_from_median_db": -16.8,
+      "track": "ミツエ (MIC2)",
+      "text": "アティストが"
+    },
+    {
+      "start": 3978.46,
+      "end": 3979.46,
+      "time_label": "1:06:18",
+      "rms_db": -48.4,
+      "diff_from_median_db": -16.8,
+      "track": "ミツエ (MIC2)",
+      "text": "うん。"
+    },
+    {
+      "start": 520.55,
+      "end": 521.55,
+      "time_label": "08:41",
+      "rms_db": -48.3,
+      "diff_from_median_db": -15.2,
+      "track": "やのしん (MIC1)",
+      "text": "って"
+    },
+    {
+      "start": 1684.54,
+      "end": 1685.54,
+      "time_label": "28:05",
+      "rms_db": -48.3,
+      "diff_from_median_db": -15.2,
+      "track": "やのしん (MIC1)",
+      "text": "味に"
+    },
+    {
+      "start": 2571.58,
+      "end": 2572.58,
+      "time_label": "42:52",
+      "rms_db": -48.3,
+      "diff_from_median_db": -15.2,
+      "track": "やのしん (MIC1)",
+      "text": "ササが、"
+    },
+    {
+      "start": 447.4,
+      "end": 448.4,
+      "time_label": "07:27",
+      "rms_db": -48.3,
+      "diff_from_median_db": -16.7,
+      "track": "ミツエ (MIC2)",
+      "text": "聞くって"
+    },
+    {
+      "start": 1272.68,
+      "end": 1273.68,
+      "time_label": "21:13",
+      "rms_db": -48.3,
+      "diff_from_median_db": -16.7,
+      "track": "ミツエ (MIC2)",
+      "text": "こういうのいいのありますよ"
+    },
+    {
+      "start": 1672.54,
+      "end": 1673.54,
+      "time_label": "27:53",
+      "rms_db": -48.3,
+      "diff_from_median_db": -16.7,
+      "track": "ミツエ (MIC2)",
+      "text": "結構なんか"
+    }
+  ],
   "transcript": {
     "available": true,
     "segment_count": 3440,
@@ -5293,21 +5977,25 @@
           {
             "time_label": "02:18",
             "start": 137.7,
+            "speaker": "ミツエ (MIC2)",
             "text": "なんかじゃあこれから"
           },
           {
             "time_label": "04:11",
             "start": 250.58,
+            "speaker": "ミツエ (MIC2)",
             "text": "いやなんか"
           },
           {
             "time_label": "04:50",
             "start": 290.48,
+            "speaker": "ミツエ (MIC2)",
             "text": "なんか"
           },
           {
             "time_label": "05:08",
             "start": 308.48,
+            "speaker": "ミツエ (MIC2)",
             "text": "なんかそういうのにやっていきたい"
           }
         ]
@@ -5321,21 +6009,25 @@
           {
             "time_label": "01:00",
             "start": 59.74,
+            "speaker": "ミツエ (MIC2)",
             "text": "すごい中央みたいなってじゃん。"
           },
           {
             "time_label": "01:21",
             "start": 80.51,
+            "speaker": "ミツエ (MIC2)",
             "text": "そそ、向こうせいみたいなものですよ。"
           },
           {
             "time_label": "01:58",
             "start": 118.35,
+            "speaker": "やのしん (MIC1)",
             "text": "みたいなさ"
           },
           {
             "time_label": "01:59",
             "start": 119.35,
+            "speaker": "やのしん (MIC1)",
             "text": "別にみたいな"
           }
         ]
@@ -5349,21 +6041,25 @@
           {
             "time_label": "01:23",
             "start": 82.59,
+            "speaker": "ミツエ (MIC2)",
             "text": "なんで何にもないというからでしょ?"
           },
           {
             "time_label": "08:16",
             "start": 496.33,
+            "speaker": "やのしん (MIC1)",
             "text": "もうちょっと生活感というか"
           },
           {
             "time_label": "09:07",
             "start": 546.55,
+            "speaker": "ミツエ (MIC2)",
             "text": "あんまりメニューしないっていうか"
           },
           {
             "time_label": "09:33",
             "start": 572.62,
+            "speaker": "やのしん (MIC1)",
             "text": "っていうか"
           }
         ]
@@ -5377,21 +6073,25 @@
           {
             "time_label": "04:06",
             "start": 245.58,
+            "speaker": "ミツエ (MIC2)",
             "text": "確かにね"
           },
           {
             "time_label": "07:48",
             "start": 468.17,
+            "speaker": "ミツエ (MIC2)",
             "text": "確かにね"
           },
           {
             "time_label": "08:36",
             "start": 515.55,
+            "speaker": "ミツエ (MIC2)",
             "text": "確かに"
           },
           {
             "time_label": "09:10",
             "start": 549.55,
+            "speaker": "やのしん (MIC1)",
             "text": "確かにね"
           }
         ]
@@ -5405,21 +6105,25 @@
           {
             "time_label": "01:00",
             "start": 59.74,
+            "speaker": "ミツエ (MIC2)",
             "text": "すごい中央みたいなってじゃん。"
           },
           {
             "time_label": "01:14",
             "start": 74.1,
+            "speaker": "ミツエ (MIC2)",
             "text": "すごい、"
           },
           {
             "time_label": "02:24",
             "start": 143.7,
+            "speaker": "ミツエ (MIC2)",
             "text": "すごい"
           },
           {
             "time_label": "08:56",
             "start": 535.55,
+            "speaker": "ミツエ (MIC2)",
             "text": "すごい注目されてる"
           }
         ]
@@ -5433,21 +6137,25 @@
           {
             "time_label": "33:46",
             "start": 2025.68,
+            "speaker": "やのしん (MIC1)",
             "text": "あの、"
           },
           {
             "time_label": "33:52",
             "start": 2031.68,
+            "speaker": "ミツエ (MIC2)",
             "text": "あの、"
           },
           {
             "time_label": "34:30",
             "start": 2069.94,
+            "speaker": "ミツエ (MIC2)",
             "text": "あの、"
           },
           {
             "time_label": "35:17",
             "start": 2116.58,
+            "speaker": "やのしん (MIC1)",
             "text": "あの、"
           }
         ]
@@ -5461,21 +6169,25 @@
           {
             "time_label": "01:02",
             "start": 61.7,
+            "speaker": "やのしん (MIC1)",
             "text": "めっちゃかっこいや。"
           },
           {
             "time_label": "28:34",
             "start": 1713.54,
+            "speaker": "ミツエ (MIC2)",
             "text": "めっちゃ良かったよ"
           },
           {
             "time_label": "39:18",
             "start": 2357.54,
+            "speaker": "ミツエ (MIC2)",
             "text": "なんかね、めっちゃ好きな秋それ、"
           },
           {
             "time_label": "50:44",
             "start": 3043.51,
+            "speaker": "ミツエ (MIC2)",
             "text": "めっちゃうまいバン"
           }
         ]
@@ -5489,21 +6201,25 @@
           {
             "time_label": "01:09",
             "start": 68.94,
+            "speaker": "ミツエ (MIC2)",
             "text": "その、"
           },
           {
             "time_label": "01:49",
             "start": 109.27,
+            "speaker": "ミツエ (MIC2)",
             "text": "その、"
           },
           {
             "time_label": "31:38",
             "start": 1898.31,
+            "speaker": "ミツエ (MIC2)",
             "text": "その、"
           },
           {
             "time_label": "31:41",
             "start": 1901.31,
+            "speaker": "ミツエ (MIC2)",
             "text": "その、"
           }
         ]
@@ -5517,21 +6233,25 @@
           {
             "time_label": "06:48",
             "start": 408.4,
+            "speaker": "ミツエ (MIC2)",
             "text": "手伝く的な"
           },
           {
             "time_label": "11:04",
             "start": 664.22,
+            "speaker": "ミツエ (MIC2)",
             "text": "もうもちろん理想的な"
           },
           {
             "time_label": "25:48",
             "start": 1547.84,
+            "speaker": "やのしん (MIC1)",
             "text": "家庭的な"
           },
           {
             "time_label": "27:04",
             "start": 1623.84,
+            "speaker": "やのしん (MIC1)",
             "text": "ずっと彼女的な"
           }
         ]
@@ -5545,21 +6265,25 @@
           {
             "time_label": "07:31",
             "start": 450.78,
+            "speaker": "ミツエ (MIC2)",
             "text": "なるほど"
           },
           {
             "time_label": "22:43",
             "start": 1363.41,
+            "speaker": "ミツエ (MIC2)",
             "text": "なるほどね"
           },
           {
             "time_label": "27:01",
             "start": 1620.84,
+            "speaker": "ミツエ (MIC2)",
             "text": "なるほどかもしれない"
           },
           {
             "time_label": "36:04",
             "start": 2163.54,
+            "speaker": "やのしん (MIC1)",
             "text": "なるほど。"
           }
         ]
@@ -5573,21 +6297,25 @@
           {
             "time_label": "01:03",
             "start": 62.86,
+            "speaker": "ミツエ (MIC2)",
             "text": "え、マジ?"
           },
           {
             "time_label": "24:11",
             "start": 1450.82,
+            "speaker": "ミツエ (MIC2)",
             "text": "いや、マジでそう"
           },
           {
             "time_label": "24:28",
             "start": 1468.5,
+            "speaker": "やのしん (MIC1)",
             "text": "いや、マジ"
           },
           {
             "time_label": "35:13",
             "start": 2112.58,
+            "speaker": "ミツエ (MIC2)",
             "text": "マジで優秀。"
           }
         ]
@@ -5601,21 +6329,25 @@
           {
             "time_label": "24:08",
             "start": 1447.76,
+            "speaker": "ミツエ (MIC2)",
             "text": "本当に"
           },
           {
             "time_label": "26:21",
             "start": 1580.84,
+            "speaker": "ミツエ (MIC2)",
             "text": "本当に美味しいわね"
           },
           {
             "time_label": "33:44",
             "start": 2023.68,
+            "speaker": "やのしん (MIC1)",
             "text": "本当に簡単に作りたければ、"
           },
           {
             "time_label": "54:27",
             "start": 3266.62,
+            "speaker": "やのしん (MIC1)",
             "text": "本当に"
           }
         ]
@@ -5629,21 +6361,25 @@
           {
             "time_label": "05:14",
             "start": 314.48,
+            "speaker": "ミツエ (MIC2)",
             "text": "やばい"
           },
           {
             "time_label": "09:17",
             "start": 556.62,
+            "speaker": "ミツエ (MIC2)",
             "text": "ちょっとうきやばくなりしたいよ"
           },
           {
             "time_label": "40:34",
             "start": 2433.64,
+            "speaker": "ミツエ (MIC2)",
             "text": "やばいよ。"
           },
           {
             "time_label": "41:32",
             "start": 2492.4,
+            "speaker": "ミツエ (MIC2)",
             "text": "やばしみが、"
           }
         ]
@@ -5657,21 +6393,25 @@
           {
             "time_label": "36:50",
             "start": 2209.53,
+            "speaker": "ミツエ (MIC2)",
             "text": "こう、曲が作っているのも、"
           },
           {
             "time_label": "38:24",
             "start": 2303.51,
+            "speaker": "やのしん (MIC1)",
             "text": "こう、"
           },
           {
             "time_label": "40:27",
             "start": 2426.64,
+            "speaker": "ミツエ (MIC2)",
             "text": "こう、"
           },
           {
             "time_label": "40:28",
             "start": 2427.64,
+            "speaker": "ミツエ (MIC2)",
             "text": "こう、"
           }
         ]
@@ -5685,16 +6425,19 @@
           {
             "time_label": "31:34",
             "start": 1894.31,
+            "speaker": "ミツエ (MIC2)",
             "text": "まあ、"
           },
           {
             "time_label": "33:43",
             "start": 2022.68,
+            "speaker": "ミツエ (MIC2)",
             "text": "まあ、"
           },
           {
             "time_label": "1:15:29",
             "start": 4528.55,
+            "speaker": "やのしん (MIC1)",
             "text": "そうね、まあ、セミをく"
           }
         ]
@@ -5708,11 +6451,13 @@
           {
             "time_label": "34:46",
             "start": 2086.13,
+            "speaker": "ミツエ (MIC2)",
             "text": "えー。"
           },
           {
             "time_label": "35:02",
             "start": 2101.58,
+            "speaker": "やのしん (MIC1)",
             "text": "えー、"
           }
         ]
@@ -5726,16 +6471,930 @@
           {
             "time_label": "53:05",
             "start": 3184.83,
+            "speaker": "やのしん (MIC1)",
             "text": "ちなみに作ってるところは"
           },
           {
             "time_label": "1:02:33",
             "start": 3752.82,
+            "speaker": "やのしん (MIC1)",
             "text": "ちなみに悪悪悪悪し"
           }
         ]
       }
     ],
+    "by_speaker": {
+      "ミツエ (MIC2)": {
+        "segment_count": 2210,
+        "total_chars": 14845,
+        "speech_share_pct": 63.8,
+        "speaking_min": 51.3,
+        "avg_cpm": 289.1,
+        "total_fillers": 95,
+        "fillers_per_min": 1.19,
+        "fillers_per_speaking_min": 1.85,
+        "total_kuchiguse": 92,
+        "kuchiguse_per_min": 1.15,
+        "items": [
+          {
+            "label": "なんか",
+            "category": "フィラー",
+            "count": 60,
+            "per_min": 0.75,
+            "per_speaking_min": 1.17,
+            "examples": [
+              {
+                "time_label": "02:18",
+                "start": 137.7,
+                "speaker": "ミツエ (MIC2)",
+                "text": "なんかじゃあこれから"
+              },
+              {
+                "time_label": "04:11",
+                "start": 250.58,
+                "speaker": "ミツエ (MIC2)",
+                "text": "いやなんか"
+              },
+              {
+                "time_label": "04:50",
+                "start": 290.48,
+                "speaker": "ミツエ (MIC2)",
+                "text": "なんか"
+              },
+              {
+                "time_label": "05:08",
+                "start": 308.48,
+                "speaker": "ミツエ (MIC2)",
+                "text": "なんかそういうのにやっていきたい"
+              }
+            ]
+          },
+          {
+            "label": "〜みたいな",
+            "category": "口癖",
+            "count": 31,
+            "per_min": 0.39,
+            "per_speaking_min": 0.6,
+            "examples": [
+              {
+                "time_label": "01:00",
+                "start": 59.74,
+                "speaker": "ミツエ (MIC2)",
+                "text": "すごい中央みたいなってじゃん。"
+              },
+              {
+                "time_label": "01:21",
+                "start": 80.51,
+                "speaker": "ミツエ (MIC2)",
+                "text": "そそ、向こうせいみたいなものですよ。"
+              },
+              {
+                "time_label": "03:20",
+                "start": 200.4,
+                "speaker": "ミツエ (MIC2)",
+                "text": "十古大社をみたいな"
+              },
+              {
+                "time_label": "06:40",
+                "start": 400.4,
+                "speaker": "ミツエ (MIC2)",
+                "text": "みたいな"
+              }
+            ]
+          },
+          {
+            "label": "確かに",
+            "category": "口癖",
+            "count": 21,
+            "per_min": 0.26,
+            "per_speaking_min": 0.41,
+            "examples": [
+              {
+                "time_label": "04:06",
+                "start": 245.58,
+                "speaker": "ミツエ (MIC2)",
+                "text": "確かにね"
+              },
+              {
+                "time_label": "07:48",
+                "start": 468.17,
+                "speaker": "ミツエ (MIC2)",
+                "text": "確かにね"
+              },
+              {
+                "time_label": "08:36",
+                "start": 515.55,
+                "speaker": "ミツエ (MIC2)",
+                "text": "確かに"
+              },
+              {
+                "time_label": "09:35",
+                "start": 574.62,
+                "speaker": "ミツエ (MIC2)",
+                "text": "確かに"
+              }
+            ]
+          },
+          {
+            "label": "というか / っていうか",
+            "category": "フィラー",
+            "count": 14,
+            "per_min": 0.18,
+            "per_speaking_min": 0.27,
+            "examples": [
+              {
+                "time_label": "01:23",
+                "start": 82.59,
+                "speaker": "ミツエ (MIC2)",
+                "text": "なんで何にもないというからでしょ?"
+              },
+              {
+                "time_label": "09:07",
+                "start": 546.55,
+                "speaker": "ミツエ (MIC2)",
+                "text": "あんまりメニューしないっていうか"
+              },
+              {
+                "time_label": "13:14",
+                "start": 793.92,
+                "speaker": "ミツエ (MIC2)",
+                "text": "期待というか"
+              },
+              {
+                "time_label": "13:50",
+                "start": 830.5,
+                "speaker": "ミツエ (MIC2)",
+                "text": "ぶつかにおじさん人生は"
+              }
+            ]
+          },
+          {
+            "label": "すごい / すごく",
+            "category": "口癖",
+            "count": 9,
+            "per_min": 0.11,
+            "per_speaking_min": 0.18,
+            "examples": [
+              {
+                "time_label": "01:00",
+                "start": 59.74,
+                "speaker": "ミツエ (MIC2)",
+                "text": "すごい中央みたいなってじゃん。"
+              },
+              {
+                "time_label": "01:14",
+                "start": 74.1,
+                "speaker": "ミツエ (MIC2)",
+                "text": "すごい、"
+              },
+              {
+                "time_label": "02:24",
+                "start": 143.7,
+                "speaker": "ミツエ (MIC2)",
+                "text": "すごい"
+              },
+              {
+                "time_label": "08:56",
+                "start": 535.55,
+                "speaker": "ミツエ (MIC2)",
+                "text": "すごい注目されてる"
+              }
+            ]
+          },
+          {
+            "label": "そのー / その",
+            "category": "フィラー",
+            "count": 8,
+            "per_min": 0.1,
+            "per_speaking_min": 0.16,
+            "examples": [
+              {
+                "time_label": "01:09",
+                "start": 68.94,
+                "speaker": "ミツエ (MIC2)",
+                "text": "その、"
+              },
+              {
+                "time_label": "01:49",
+                "start": 109.27,
+                "speaker": "ミツエ (MIC2)",
+                "text": "その、"
+              },
+              {
+                "time_label": "31:38",
+                "start": 1898.31,
+                "speaker": "ミツエ (MIC2)",
+                "text": "その、"
+              },
+              {
+                "time_label": "31:41",
+                "start": 1901.31,
+                "speaker": "ミツエ (MIC2)",
+                "text": "その、"
+              }
+            ]
+          },
+          {
+            "label": "めっちゃ",
+            "category": "口癖",
+            "count": 8,
+            "per_min": 0.1,
+            "per_speaking_min": 0.16,
+            "examples": [
+              {
+                "time_label": "28:34",
+                "start": 1713.54,
+                "speaker": "ミツエ (MIC2)",
+                "text": "めっちゃ良かったよ"
+              },
+              {
+                "time_label": "39:18",
+                "start": 2357.54,
+                "speaker": "ミツエ (MIC2)",
+                "text": "なんかね、めっちゃ好きな秋それ、"
+              },
+              {
+                "time_label": "50:44",
+                "start": 3043.51,
+                "speaker": "ミツエ (MIC2)",
+                "text": "めっちゃうまいバン"
+              },
+              {
+                "time_label": "54:14",
+                "start": 3254.43,
+                "speaker": "ミツエ (MIC2)",
+                "text": "めっちゃないかもないし"
+              }
+            ]
+          },
+          {
+            "label": "なるほど",
+            "category": "口癖",
+            "count": 7,
+            "per_min": 0.09,
+            "per_speaking_min": 0.14,
+            "examples": [
+              {
+                "time_label": "07:31",
+                "start": 450.78,
+                "speaker": "ミツエ (MIC2)",
+                "text": "なるほど"
+              },
+              {
+                "time_label": "22:43",
+                "start": 1363.41,
+                "speaker": "ミツエ (MIC2)",
+                "text": "なるほどね"
+              },
+              {
+                "time_label": "27:01",
+                "start": 1620.84,
+                "speaker": "ミツエ (MIC2)",
+                "text": "なるほどかもしれない"
+              },
+              {
+                "time_label": "42:18",
+                "start": 2537.65,
+                "speaker": "ミツエ (MIC2)",
+                "text": "なるほどね。"
+              }
+            ]
+          },
+          {
+            "label": "あのー / あの",
+            "category": "フィラー",
+            "count": 7,
+            "per_min": 0.09,
+            "per_speaking_min": 0.14,
+            "examples": [
+              {
+                "time_label": "33:52",
+                "start": 2031.68,
+                "speaker": "ミツエ (MIC2)",
+                "text": "あの、"
+              },
+              {
+                "time_label": "34:30",
+                "start": 2069.94,
+                "speaker": "ミツエ (MIC2)",
+                "text": "あの、"
+              },
+              {
+                "time_label": "37:31",
+                "start": 2250.66,
+                "speaker": "ミツエ (MIC2)",
+                "text": "あの、"
+              },
+              {
+                "time_label": "41:08",
+                "start": 2468.18,
+                "speaker": "ミツエ (MIC2)",
+                "text": "あの、"
+              }
+            ]
+          },
+          {
+            "label": "〜的な",
+            "category": "口癖",
+            "count": 5,
+            "per_min": 0.06,
+            "per_speaking_min": 0.1,
+            "examples": [
+              {
+                "time_label": "06:48",
+                "start": 408.4,
+                "speaker": "ミツエ (MIC2)",
+                "text": "手伝く的な"
+              },
+              {
+                "time_label": "11:04",
+                "start": 664.22,
+                "speaker": "ミツエ (MIC2)",
+                "text": "もうもちろん理想的な"
+              },
+              {
+                "time_label": "44:53",
+                "start": 2693.48,
+                "speaker": "ミツエ (MIC2)",
+                "text": "主題か的なメインテーマが的なやつを、"
+              },
+              {
+                "time_label": "1:07:30",
+                "start": 4050.38,
+                "speaker": "ミツエ (MIC2)",
+                "text": "メンテーマ的なものを流すってことでいいですか 早いですよ"
+              }
+            ]
+          },
+          {
+            "label": "マジで / マジ",
+            "category": "口癖",
+            "count": 4,
+            "per_min": 0.05,
+            "per_speaking_min": 0.08,
+            "examples": [
+              {
+                "time_label": "01:03",
+                "start": 62.86,
+                "speaker": "ミツエ (MIC2)",
+                "text": "え、マジ?"
+              },
+              {
+                "time_label": "24:11",
+                "start": 1450.82,
+                "speaker": "ミツエ (MIC2)",
+                "text": "いや、マジでそう"
+              },
+              {
+                "time_label": "35:13",
+                "start": 2112.58,
+                "speaker": "ミツエ (MIC2)",
+                "text": "マジで優秀。"
+              },
+              {
+                "time_label": "56:49",
+                "start": 3408.81,
+                "speaker": "ミツエ (MIC2)",
+                "text": "マジョム"
+              }
+            ]
+          },
+          {
+            "label": "ヤバい / ヤバ",
+            "category": "口癖",
+            "count": 4,
+            "per_min": 0.05,
+            "per_speaking_min": 0.08,
+            "examples": [
+              {
+                "time_label": "05:14",
+                "start": 314.48,
+                "speaker": "ミツエ (MIC2)",
+                "text": "やばい"
+              },
+              {
+                "time_label": "09:17",
+                "start": 556.62,
+                "speaker": "ミツエ (MIC2)",
+                "text": "ちょっとうきやばくなりしたいよ"
+              },
+              {
+                "time_label": "40:34",
+                "start": 2433.64,
+                "speaker": "ミツエ (MIC2)",
+                "text": "やばいよ。"
+              },
+              {
+                "time_label": "41:32",
+                "start": 2492.4,
+                "speaker": "ミツエ (MIC2)",
+                "text": "やばしみが、"
+              }
+            ]
+          },
+          {
+            "label": "本当に / ホント",
+            "category": "口癖",
+            "count": 3,
+            "per_min": 0.04,
+            "per_speaking_min": 0.06,
+            "examples": [
+              {
+                "time_label": "24:08",
+                "start": 1447.76,
+                "speaker": "ミツエ (MIC2)",
+                "text": "本当に"
+              },
+              {
+                "time_label": "26:21",
+                "start": 1580.84,
+                "speaker": "ミツエ (MIC2)",
+                "text": "本当に美味しいわね"
+              },
+              {
+                "time_label": "1:14:12",
+                "start": 4451.68,
+                "speaker": "ミツエ (MIC2)",
+                "text": "本当に"
+              }
+            ]
+          },
+          {
+            "label": "こう（つなぎ）",
+            "category": "フィラー",
+            "count": 3,
+            "per_min": 0.04,
+            "per_speaking_min": 0.06,
+            "examples": [
+              {
+                "time_label": "36:50",
+                "start": 2209.53,
+                "speaker": "ミツエ (MIC2)",
+                "text": "こう、曲が作っているのも、"
+              },
+              {
+                "time_label": "40:27",
+                "start": 2426.64,
+                "speaker": "ミツエ (MIC2)",
+                "text": "こう、"
+              },
+              {
+                "time_label": "40:28",
+                "start": 2427.64,
+                "speaker": "ミツエ (MIC2)",
+                "text": "こう、"
+              }
+            ]
+          },
+          {
+            "label": "まあ",
+            "category": "フィラー",
+            "count": 2,
+            "per_min": 0.03,
+            "per_speaking_min": 0.04,
+            "examples": [
+              {
+                "time_label": "31:34",
+                "start": 1894.31,
+                "speaker": "ミツエ (MIC2)",
+                "text": "まあ、"
+              },
+              {
+                "time_label": "33:43",
+                "start": 2022.68,
+                "speaker": "ミツエ (MIC2)",
+                "text": "まあ、"
+              }
+            ]
+          },
+          {
+            "label": "えー / えーと",
+            "category": "フィラー",
+            "count": 1,
+            "per_min": 0.01,
+            "per_speaking_min": 0.02,
+            "examples": [
+              {
+                "time_label": "34:46",
+                "start": 2086.13,
+                "speaker": "ミツエ (MIC2)",
+                "text": "えー。"
+              }
+            ]
+          }
+        ]
+      },
+      "やのしん (MIC1)": {
+        "segment_count": 1230,
+        "total_chars": 8438,
+        "speech_share_pct": 36.2,
+        "speaking_min": 27.7,
+        "avg_cpm": 304.7,
+        "total_fillers": 49,
+        "fillers_per_min": 0.61,
+        "fillers_per_speaking_min": 1.77,
+        "total_kuchiguse": 35,
+        "kuchiguse_per_min": 0.44,
+        "items": [
+          {
+            "label": "なんか",
+            "category": "フィラー",
+            "count": 28,
+            "per_min": 0.35,
+            "per_speaking_min": 1.01,
+            "examples": [
+              {
+                "time_label": "05:38",
+                "start": 338.41,
+                "speaker": "やのしん (MIC1)",
+                "text": "ではなんかそれこそ"
+              },
+              {
+                "time_label": "10:05",
+                "start": 605.06,
+                "speaker": "やのしん (MIC1)",
+                "text": "なんか"
+              },
+              {
+                "time_label": "10:42",
+                "start": 642.22,
+                "speaker": "やのしん (MIC1)",
+                "text": "なんか"
+              },
+              {
+                "time_label": "12:34",
+                "start": 753.8,
+                "speaker": "やのしん (MIC1)",
+                "text": "なんか"
+              }
+            ]
+          },
+          {
+            "label": "〜みたいな",
+            "category": "口癖",
+            "count": 13,
+            "per_min": 0.16,
+            "per_speaking_min": 0.47,
+            "examples": [
+              {
+                "time_label": "01:58",
+                "start": 118.35,
+                "speaker": "やのしん (MIC1)",
+                "text": "みたいなさ"
+              },
+              {
+                "time_label": "01:59",
+                "start": 119.35,
+                "speaker": "やのしん (MIC1)",
+                "text": "別にみたいな"
+              },
+              {
+                "time_label": "03:10",
+                "start": 189.95,
+                "speaker": "やのしん (MIC1)",
+                "text": "みたいな"
+              },
+              {
+                "time_label": "12:25",
+                "start": 744.57,
+                "speaker": "やのしん (MIC1)",
+                "text": "みたいな"
+              }
+            ]
+          },
+          {
+            "label": "というか / っていうか",
+            "category": "フィラー",
+            "count": 11,
+            "per_min": 0.14,
+            "per_speaking_min": 0.4,
+            "examples": [
+              {
+                "time_label": "08:16",
+                "start": 496.33,
+                "speaker": "やのしん (MIC1)",
+                "text": "もうちょっと生活感というか"
+              },
+              {
+                "time_label": "09:33",
+                "start": 572.62,
+                "speaker": "やのしん (MIC1)",
+                "text": "っていうか"
+              },
+              {
+                "time_label": "10:00",
+                "start": 600.06,
+                "speaker": "やのしん (MIC1)",
+                "text": "っていうか"
+              },
+              {
+                "time_label": "14:27",
+                "start": 866.8,
+                "speaker": "やのしん (MIC1)",
+                "text": "ぶつかりおじさんになったけど"
+              }
+            ]
+          },
+          {
+            "label": "すごい / すごく",
+            "category": "口癖",
+            "count": 5,
+            "per_min": 0.06,
+            "per_speaking_min": 0.18,
+            "examples": [
+              {
+                "time_label": "21:29",
+                "start": 1289.13,
+                "speaker": "やのしん (MIC1)",
+                "text": "すごくいいよね"
+              },
+              {
+                "time_label": "25:40",
+                "start": 1539.84,
+                "speaker": "やのしん (MIC1)",
+                "text": "すごいささるよね"
+              },
+              {
+                "time_label": "48:22",
+                "start": 2901.62,
+                "speaker": "やのしん (MIC1)",
+                "text": "すごい喜んで"
+              },
+              {
+                "time_label": "53:33",
+                "start": 3212.76,
+                "speaker": "やのしん (MIC1)",
+                "text": "すごいクリアな"
+              }
+            ]
+          },
+          {
+            "label": "あのー / あの",
+            "category": "フィラー",
+            "count": 5,
+            "per_min": 0.06,
+            "per_speaking_min": 0.18,
+            "examples": [
+              {
+                "time_label": "33:46",
+                "start": 2025.68,
+                "speaker": "やのしん (MIC1)",
+                "text": "あの、"
+              },
+              {
+                "time_label": "35:17",
+                "start": 2116.58,
+                "speaker": "やのしん (MIC1)",
+                "text": "あの、"
+              },
+              {
+                "time_label": "44:26",
+                "start": 2666.36,
+                "speaker": "やのしん (MIC1)",
+                "text": "あの、"
+              },
+              {
+                "time_label": "1:04:44",
+                "start": 3883.77,
+                "speaker": "やのしん (MIC1)",
+                "text": "あの、こうしきの石。"
+              }
+            ]
+          },
+          {
+            "label": "確かに",
+            "category": "口癖",
+            "count": 4,
+            "per_min": 0.05,
+            "per_speaking_min": 0.14,
+            "examples": [
+              {
+                "time_label": "09:10",
+                "start": 549.55,
+                "speaker": "やのしん (MIC1)",
+                "text": "確かにね"
+              },
+              {
+                "time_label": "19:53",
+                "start": 1193.19,
+                "speaker": "やのしん (MIC1)",
+                "text": "確かに"
+              },
+              {
+                "time_label": "25:41",
+                "start": 1540.84,
+                "speaker": "やのしん (MIC1)",
+                "text": "確かに"
+              },
+              {
+                "time_label": "1:05:41",
+                "start": 3941.38,
+                "speaker": "やのしん (MIC1)",
+                "text": "掴してた、確かに。"
+              }
+            ]
+          },
+          {
+            "label": "〜的な",
+            "category": "口癖",
+            "count": 3,
+            "per_min": 0.04,
+            "per_speaking_min": 0.11,
+            "examples": [
+              {
+                "time_label": "25:48",
+                "start": 1547.84,
+                "speaker": "やのしん (MIC1)",
+                "text": "家庭的な"
+              },
+              {
+                "time_label": "27:04",
+                "start": 1623.84,
+                "speaker": "やのしん (MIC1)",
+                "text": "ずっと彼女的な"
+              },
+              {
+                "time_label": "34:58",
+                "start": 2097.58,
+                "speaker": "やのしん (MIC1)",
+                "text": "的な感じで、"
+              }
+            ]
+          },
+          {
+            "label": "本当に / ホント",
+            "category": "口癖",
+            "count": 3,
+            "per_min": 0.04,
+            "per_speaking_min": 0.11,
+            "examples": [
+              {
+                "time_label": "33:44",
+                "start": 2023.68,
+                "speaker": "やのしん (MIC1)",
+                "text": "本当に簡単に作りたければ、"
+              },
+              {
+                "time_label": "54:27",
+                "start": 3266.62,
+                "speaker": "やのしん (MIC1)",
+                "text": "本当に"
+              },
+              {
+                "time_label": "1:14:53",
+                "start": 4493.03,
+                "speaker": "やのしん (MIC1)",
+                "text": "で、本当に"
+              }
+            ]
+          },
+          {
+            "label": "めっちゃ",
+            "category": "口癖",
+            "count": 2,
+            "per_min": 0.03,
+            "per_speaking_min": 0.07,
+            "examples": [
+              {
+                "time_label": "01:02",
+                "start": 61.7,
+                "speaker": "やのしん (MIC1)",
+                "text": "めっちゃかっこいや。"
+              },
+              {
+                "time_label": "54:59",
+                "start": 3299.31,
+                "speaker": "やのしん (MIC1)",
+                "text": "めっちゃ商量の"
+              }
+            ]
+          },
+          {
+            "label": "マジで / マジ",
+            "category": "口癖",
+            "count": 2,
+            "per_min": 0.03,
+            "per_speaking_min": 0.07,
+            "examples": [
+              {
+                "time_label": "24:28",
+                "start": 1468.5,
+                "speaker": "やのしん (MIC1)",
+                "text": "いや、マジ"
+              },
+              {
+                "time_label": "57:59",
+                "start": 3478.64,
+                "speaker": "やのしん (MIC1)",
+                "text": "マジアン"
+              }
+            ]
+          },
+          {
+            "label": "そのー / その",
+            "category": "フィラー",
+            "count": 2,
+            "per_min": 0.03,
+            "per_speaking_min": 0.07,
+            "examples": [
+              {
+                "time_label": "34:59",
+                "start": 2098.58,
+                "speaker": "やのしん (MIC1)",
+                "text": "その、"
+              },
+              {
+                "time_label": "35:40",
+                "start": 2139.8,
+                "speaker": "やのしん (MIC1)",
+                "text": "その、"
+              }
+            ]
+          },
+          {
+            "label": "ちなみに",
+            "category": "口癖",
+            "count": 2,
+            "per_min": 0.03,
+            "per_speaking_min": 0.07,
+            "examples": [
+              {
+                "time_label": "53:05",
+                "start": 3184.83,
+                "speaker": "やのしん (MIC1)",
+                "text": "ちなみに作ってるところは"
+              },
+              {
+                "time_label": "1:02:33",
+                "start": 3752.82,
+                "speaker": "やのしん (MIC1)",
+                "text": "ちなみに悪悪悪悪し"
+              }
+            ]
+          },
+          {
+            "label": "えー / えーと",
+            "category": "フィラー",
+            "count": 1,
+            "per_min": 0.01,
+            "per_speaking_min": 0.04,
+            "examples": [
+              {
+                "time_label": "35:02",
+                "start": 2101.58,
+                "speaker": "やのしん (MIC1)",
+                "text": "えー、"
+              }
+            ]
+          },
+          {
+            "label": "なるほど",
+            "category": "口癖",
+            "count": 1,
+            "per_min": 0.01,
+            "per_speaking_min": 0.04,
+            "examples": [
+              {
+                "time_label": "36:04",
+                "start": 2163.54,
+                "speaker": "やのしん (MIC1)",
+                "text": "なるほど。"
+              }
+            ]
+          },
+          {
+            "label": "こう（つなぎ）",
+            "category": "フィラー",
+            "count": 1,
+            "per_min": 0.01,
+            "per_speaking_min": 0.04,
+            "examples": [
+              {
+                "time_label": "38:24",
+                "start": 2303.51,
+                "speaker": "やのしん (MIC1)",
+                "text": "こう、"
+              }
+            ]
+          },
+          {
+            "label": "まあ",
+            "category": "フィラー",
+            "count": 1,
+            "per_min": 0.01,
+            "per_speaking_min": 0.04,
+            "examples": [
+              {
+                "time_label": "1:15:29",
+                "start": 4528.55,
+                "speaker": "やのしん (MIC1)",
+                "text": "そうね、まあ、セミをく"
+              }
+            ]
+          }
+        ]
+      }
+    },
     "pacing_timeline": [
       {
         "label": "00:00〜05:00",

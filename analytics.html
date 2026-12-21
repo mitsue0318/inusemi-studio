@@ -249,6 +249,12 @@
             <button type="button" data-filler-filter="口癖" class="filler-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">口癖</button>
           </div>
         </div>
+        <!-- Speaker Comparison Summary -->
+        <div id="speakerFillerComparison" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+        <!-- Speaker Filter Tabs -->
+        <div id="speakerFilterBar" class="hidden flex flex-wrap gap-1.5" role="group" aria-label="話者別絞り込み"></div>
+
         <div id="fillerList" class="space-y-2"></div>
       </div>
     </section>
@@ -555,20 +561,79 @@
         : `<p class="text-xs text-[var(--muted-foreground)] py-3">✅ 発話中で極端に聞き取りにくい区間は検出されませんでした。</p>`;
     }
 
+    let currentSpeakerFilter = "all";
+
     function renderFillers() {
       const tr = currentData?.transcript;
       const listEl = document.getElementById("fillerList");
+      const compEl = document.getElementById("speakerFillerComparison");
+      const tabBar = document.getElementById("speakerFilterBar");
+
       if (!tr || !tr.available) {
+        compEl.classList.add("hidden");
+        tabBar.classList.add("hidden");
         listEl.innerHTML = `<p class="text-xs text-[var(--muted-foreground)]">文字起こしデータがないため未集計です。</p>`;
         return;
       }
-      const items = (tr.items || []).filter(i => currentFillerFilter === "all" || i.category === currentFillerFilter);
+
+      const bySpeaker = tr.by_speaker || {};
+      const speakers = Object.keys(bySpeaker);
+      if (currentSpeakerFilter !== "all" && !bySpeaker[currentSpeakerFilter]) {
+        currentSpeakerFilter = "all";
+      }
+
+      if (speakers.length >= 2) {
+        compEl.classList.remove("hidden");
+        compEl.innerHTML = speakers.map(spk => {
+          const s = bySpeaker[spk];
+          const top2 = (s.items || []).slice(0, 2).map(x => `「${escapeHtml(x.label)}」(${x.count})`).join("・") || "-";
+          return `<div class="rounded-xl border border-[var(--border)] p-3 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold">🗣️ ${escapeHtml(spk)}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] font-semibold tabular-nums">発話シェア ${s.speech_share_pct}%</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-xs tabular-nums">
+              <div><span class="text-[var(--muted-foreground)] block">フィラー</span><strong>${s.total_fillers}回</strong> <span class="text-[var(--muted-foreground)]">(${s.fillers_per_speaking_min}/分)</span></div>
+              <div><span class="text-[var(--muted-foreground)] block">口癖</span><strong>${s.total_kuchiguse}回</strong></div>
+              <div><span class="text-[var(--muted-foreground)] block">発話速度</span><strong>${s.avg_cpm} 字/分</strong></div>
+            </div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">最多: ${top2}</div>
+          </div>`;
+        }).join("");
+
+        tabBar.classList.remove("hidden");
+        const tabOpts = [{ key: "all", label: "👥 全員" }, ...speakers.map(s => ({ key: s, label: `🗣️ ${s}` }))];
+        tabBar.innerHTML = tabOpts.map(opt => {
+          const active = currentSpeakerFilter === opt.key;
+          return `<button type="button" data-spk-filter="${escapeHtml(opt.key)}" class="spk-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold transition ${
+            active ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--secondary)] text-[var(--secondary-foreground)]"
+          }">${escapeHtml(opt.label)}</button>`;
+        }).join("");
+        tabBar.querySelectorAll(".spk-filter-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            currentSpeakerFilter = btn.dataset.spkFilter;
+            renderFillers();
+          });
+        });
+      } else {
+        compEl.classList.add("hidden");
+        tabBar.classList.add("hidden");
+      }
+
+      const sourceItems = currentSpeakerFilter === "all"
+        ? (tr.items || [])
+        : (bySpeaker[currentSpeakerFilter]?.items || []);
+      const items = sourceItems.filter(i => currentFillerFilter === "all" || i.category === currentFillerFilter);
       if (!items.length) {
         listEl.innerHTML = `<p class="text-xs text-[var(--muted-foreground)]">該当するフィラー・口癖は検出されませんでした。</p>`;
         return;
       }
       const maxCnt = items[0].count || 1;
-      listEl.innerHTML = items.map((item, idx) => `
+      listEl.innerHTML = items.map(item => {
+        const rate = currentSpeakerFilter !== "all" && item.per_speaking_min !== undefined
+          ? `${item.per_speaking_min}/発話分`
+          : `${item.per_min}/分`;
+        return `
         <details class="rounded-xl border border-[var(--border)] p-3 group">
           <summary class="cursor-pointer list-none flex flex-col gap-1.5">
             <div class="flex items-center justify-between gap-2 text-sm font-bold">
@@ -576,7 +641,7 @@
                 <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)]">${escapeHtml(item.category)}</span>
                 <span>${escapeHtml(item.label)}</span>
               </div>
-              <span class="tabular-nums text-xs sm:text-sm">${item.count}回 <span class="text-[var(--muted-foreground)] font-normal">(${item.per_min}/分)</span></span>
+              <span class="tabular-nums text-xs sm:text-sm">${item.count}回 <span class="text-[var(--muted-foreground)] font-normal">(${rate})</span></span>
             </div>
             <div class="h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
               <div class="h-full rounded-full bg-[var(--primary)]" style="width:${Math.max(4, (item.count / maxCnt) * 100)}%"></div>
@@ -584,14 +649,16 @@
           </summary>
           <div class="mt-2.5 pt-2 border-t border-[var(--border)] space-y-1.5">
             ${(item.examples || []).map(ex => `
-              <div class="text-xs text-[var(--muted-foreground)] flex gap-2">
+              <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap gap-1.5">
                 <span class="font-bold tabular-nums shrink-0 text-[var(--foreground)]">[${ex.time_label}]</span>
+                ${ex.speaker ? `<span class="px-1.5 py-0.2 rounded bg-[var(--secondary)] text-[var(--foreground)] text-[11px] font-semibold shrink-0">${escapeHtml(ex.speaker.split(" ")[0])}</span>` : ""}
                 <span>${escapeHtml(ex.text)}</span>
               </div>
             `).join("")}
           </div>
         </details>
-      `).join("");
+      `;
+      }).join("");
     }
 
     function renderPacingAndSilence() {
