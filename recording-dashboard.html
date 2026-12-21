@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>犬蝉 | 収録台本ダッシュボード（ep001・ep002）</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script>
+    (function () {
+      function applyFallbackTheme() {
+        const root = document.documentElement;
+        if (getComputedStyle(root).getPropertyValue("--background").trim()) return;
+        const isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const tokens = isDark ? {
+          "--background": "#0b0f19",
+          "--content": "#111827",
+          "--card": "#161f30",
+          "--card-border": "#263248",
+          "--border": "#263248",
+          "--foreground": "#f1f5f9",
+          "--muted-foreground": "#94a3b8",
+          "--primary": "#3b82f6",
+          "--primary-foreground": "#ffffff",
+          "--secondary": "#1e293b",
+          "--secondary-foreground": "#e2e8f0",
+          "--accent": "#38bdf8",
+          "--success": "#22c55e",
+          "--warning": "#f59e0b",
+          "--error": "#ef4444",
+          "--chart-1": "#38bdf8",
+          "--chart-2": "#a78bfa"
+        } : {
+          "--background": "#f8fafc",
+          "--content": "#f1f5f9",
+          "--card": "#ffffff",
+          "--card-border": "#e2e8f0",
+          "--border": "#e2e8f0",
+          "--foreground": "#0f172a",
+          "--muted-foreground": "#64748b",
+          "--primary": "#2563eb",
+          "--primary-foreground": "#ffffff",
+          "--secondary": "#e2e8f0",
+          "--secondary-foreground": "#1e293b",
+          "--accent": "#0284c7",
+          "--success": "#16a34a",
+          "--warning": "#d97706",
+          "--error": "#dc2626",
+          "--chart-1": "#0284c7",
+          "--chart-2": "#7c3aed"
+        };
+        Object.entries(tokens).forEach(([k, v]) => root.style.setProperty(k, v));
+      }
+      applyFallbackTheme();
+      if (window.matchMedia) {
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyFallbackTheme);
+      }
+    })();
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-xl mx-auto pb-20">
+    <!-- Fixed Header: Title + Tabs + Live Stopwatch -->
+    <header id="fixedHeader" class="fixed top-0 inset-x-0 z-50 bg-[var(--background)] border-b border-[var(--border)] shadow-md" style="background-color: var(--background);">
+      <div class="max-w-xl mx-auto px-3 pt-2.5 pb-2 space-y-2">
+        <!-- Top Row: Brand & Status -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0 flex items-center gap-1.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">🎙️ 犬蝉</span>
+            <h1 class="text-sm font-bold truncate">収録タイムスケジュール</h1>
+          </div>
+          <button id="toggleCompactBtn" type="button" class="shrink-0 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--foreground)] active:scale-95 transition">
+            要点のみ
+          </button>
+        </div>
+
+        <!-- Stopwatch Bar -->
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] px-2.5 py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-baseline gap-2">
+              <span id="timerDisplay" class="font-mono text-2xl font-bold tabular-nums tracking-tight text-[var(--foreground)]">00:00</span>
+              <span id="timerTarget" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">/ 55:00</span>
+            </div>
+            <div id="timerStatus" class="text-xs text-[var(--muted-foreground)] truncate">待機中（冒頭10秒無音ルームトーンから）</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="startPauseBtn" type="button" class="min-h-[38px] px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold active:scale-95 transition">
+              ▶ 開始
+            </button>
+            <button id="resetTimerBtn" type="button" class="min-h-[38px] px-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium text-[var(--muted-foreground)] active:scale-95 transition">
+              ↺
+            </button>
+          </div>
+        </div>
+
+        <!-- Episode Tabs -->
+        <nav class="flex gap-1.5 overflow-x-auto no-scrollbar" aria-label="エピソード切替">
+          <button data-tab="ep001" class="tab-btn flex-1 min-w-[100px] min-h-[36px] px-3 py-1 rounded-lg text-xs font-bold border transition text-center whitespace-nowrap">
+            #1 ep001 (55m)
+          </button>
+          <button data-tab="ep002" class="tab-btn flex-1 min-w-[100px] min-h-[36px] px-3 py-1 rounded-lg text-xs font-bold border transition text-center whitespace-nowrap">
+            #2 ep002 (30m)
+          </button>
+          <button data-tab="rules" class="tab-btn shrink-0 min-h-[36px] px-3 py-1 rounded-lg text-xs font-bold border transition text-center whitespace-nowrap">
+            📋 収録ルール
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent" class="px-3 space-y-3" style="padding-top: 164px;"></main>
+  </div>
+
+  <script>
+    const EPISODES = {
+      ep001: {
+        badge: "第1回 本収録",
+        title: "ep001：3部構成タイムスケジュール",
+        subtitle: "メインテーマ（2人の出会い・キャリア等）＋ おすすめ・教養紹介 ＋ ショートチューン＆お題",
+        targetMinutes: 55,
+        maxMinutes: 60,
+        meta: [
+          { label: "構成", value: "第1部(20〜30m) → 第2部(10〜15m) → 第3部(10〜15m)" },
+          { label: "目安尺", value: "約45〜55分（最大60分以内）" }
+        ],
+        blocks: [
+          {
+            id: "ep1-pre",
+            startSec: 0,
+            endSec: 15,
+            timeLabel: "収録前 10秒",
+            durationLabel: "10秒",
+            phase: "事前ルーティン",
+            title: "ルームトーン（環境音）＆ 拍手テスト",
+            cue: "【無言で10秒キープ】→ パチン！と2回拍手して録音スタート",
+            points: [
+              { speaker: "2人", text: "最初の10秒間は無言で部屋の環境音だけ録る（ノイズ除去用）" },
+              { speaker: "確認", text: "ストップウォッチ開始！60分以内で収める" }
+            ],
+            transition: "10秒経ったら、オープニングへ！"
+          },
+          {
+            id: "ep1-op",
+            startSec: 0,
+            endSec: 180,
+            timeLabel: "00:00 - 03:00",
+            durationLabel: "約3分",
+            phase: "オープニング",
+            title: "タイトルコール・挨拶・導入",
+            cue: "「どうも！『うちの犬が蝉を食った』、略して犬蝉です！第1回、よろしくお願いします！」",
+            points: [
+              { speaker: "2人", text: "番組タイトルコール＆簡単な自己紹介（ミツエ・やのしん）" },
+              { speaker: "2人", text: "今日の第1部メインテーマの予告" }
+            ],
+            transition: "「それでは、第1部のメインテーマいきましょう！」→ 第1部へ"
+          },
+          {
+            id: "ep1-p1",
+            startSec: 180,
+            endSec: 1680,
+            timeLabel: "03:00 - 28:00",
+            durationLabel: "約20〜30分",
+            phase: "第1部",
+            title: "メインテーマ（深掘りトーク）",
+            cue: "「毎回テーマを決めて深掘りトーク。初回は『2人の出会い・キャリア』や時系列・価値観の話から！」",
+            points: [
+              { speaker: "テーマ例", text: "過去の時系列振り返り（小・中・高・大・社会人）" },
+              { speaker: "テーマ例", text: "価値観が変わった経験、仕事への誇り" },
+              { speaker: "テーマ例", text: "「ダサいおじさん」の定義など（1986年生まれ視点）" },
+              { speaker: "運用メモ", text: "※脱線して派生した話題は次回以降のテーマにストック！" }
+            ],
+            transition: "「さて、いい時間になってきたので第2部に移りましょう！」→ 第2部へ"
+          },
+          {
+            id: "ep1-p2",
+            startSec: 1680,
+            endSec: 2400,
+            timeLabel: "28:00 - 40:00",
+            durationLabel: "約10〜15分",
+            phase: "第2部",
+            title: "おすすめ・教養紹介",
+            cue: "「互いに最近ハマっているものや知識を紹介・共有するコーナーです！」",
+            points: [
+              { speaker: "紹介ジャンル", text: "音楽、グルメ・調味料、漫画、アイドル、掃除の豆知識、若者トレンドの解釈など" },
+              { speaker: "運用メモ", text: "※スプレッドシート等でネタを共有・管理（毎回1〜2ネタ持ち寄り）" }
+            ],
+            transition: "「続いては第3部、ショートチューン＆お題コーナーです！」→ 第3部へ"
+          },
+          {
+            id: "ep1-p3",
+            startSec: 2400,
+            endSec: 3120,
+            timeLabel: "40:00 - 52:00",
+            durationLabel: "約10〜15分",
+            phase: "第3部",
+            title: "ショートチューン＆お題",
+            cue: "「毎回出される『お題』をもとにAI楽曲（30〜40秒のショートチューン）を制作・オンエアして、解説や所感をトーク！」",
+            points: [
+              { speaker: "お題例", text: "「お金に汚い人ってどう思う？」など、毎回出されるお題" },
+              { speaker: "流れ", text: "お題発表 → 制作したAI楽曲（30〜40秒）をオンエア → 曲の解説・お題に対する所感をトーク" },
+              { speaker: "次回お題", text: "次回（または次々回）のお題もここで決めておく" }
+            ],
+            transition: "「それではそろそろエンディングです！」→ エンディングへ"
+          },
+          {
+            id: "ep1-ed",
+            startSec: 3120,
+            endSec: 3300,
+            timeLabel: "52:00 - 55:00",
+            durationLabel: "約3分",
+            phase: "エンディング",
+            title: "振り返り＆次回予告",
+            cue: "「第1回を録ってみてどうでした？この後すぐ2本目も録ります！」",
+            points: [
+              { speaker: "2人", text: "今日の収録の感想・一言まとめ" },
+              { speaker: "告知", text: "公式X（@inusemi86）・ハッシュタグ `#犬蝉` の案内" }
+            ],
+            transition: "「お相手はミツエと、やのしんでした！また次回！」"
+          }
+        ]
+      },
+      ep002: {
+        badge: "第2回 本収録（本日2本目）",
+        title: "ep002：3部構成タイムスケジュール（30分版）",
+        subtitle: "メインテーマ（湯元温泉・国王プリン等）＋ おすすめ・教養紹介 ＋ ショートチューン＆お題",
+        targetMinutes: 30,
+        maxMinutes: 35,
+        meta: [
+          { label: "構成", value: "第1部(13m) → 第2部(7m) → 第3部(6m)" },
+          { label: "目安尺", value: "約30分（コンパクト版）" }
+        ],
+        blocks: [
+          {
+            id: "ep2-pre",
+            startSec: 0,
+            endSec: 15,
+            timeLabel: "収録前 10秒",
+            durationLabel: "10秒",
+            phase: "事前ルーティン",
+            title: "ルームトーン（環境音）＆ タイマー再セット",
+            cue: "【無言で10秒キープ】→ パチン！と2回拍手で2本目スタート",
+            points: [
+              { speaker: "2人", text: "タイマーをリセットしてから2本目の10秒無音を録音" },
+              { speaker: "水分", text: "喉を潤してスタート！" }
+            ],
+            transition: "「さあ、本日2本目いきましょう！」→ オープニングへ"
+          },
+          {
+            id: "ep2-op",
+            startSec: 0,
+            endSec: 120,
+            timeLabel: "00:00 - 02:00",
+            durationLabel: "約2分",
+            phase: "オープニング",
+            title: "2本目の挨拶＆テーマ導入",
+            cue: "「どうも！『うちの犬が蝉を食った』第2回です！今回はサクッと30分でお届けします」",
+            points: [
+              { speaker: "2人", text: "1本目からの流れで軽く挨拶" },
+              { speaker: "2人", text: "第2回の第1部メインテーマを紹介" }
+            ],
+            transition: "「では第1部のメインテーマに入りましょう！」→ 第1部へ"
+          },
+          {
+            id: "ep2-p1",
+            startSec: 120,
+            endSec: 900,
+            timeLabel: "02:00 - 15:00",
+            durationLabel: "約13分",
+            phase: "第1部",
+            title: "メインテーマ（深掘りトーク）",
+            cue: "「毎回テーマを決めて深掘りトーク。2本目は北海道・湯元温泉＆国王プリンの話や仕事観を深掘り！」",
+            points: [
+              { speaker: "テーマ例", text: "過去の時系列振り返り（小・中・高・大・社会人）" },
+              { speaker: "テーマ例", text: "価値観が変わった経験、仕事への誇り（湯元温泉・福祉連携など）" },
+              { speaker: "テーマ例", text: "「ダサいおじさん」の定義など" },
+              { speaker: "運用メモ", text: "※脱線して派生した話題は次回以降のテーマにストック！" }
+            ],
+            transition: "「では続いて第2部に移りましょう！」→ 第2部へ"
+          },
+          {
+            id: "ep2-p2",
+            startSec: 900,
+            endSec: 1320,
+            timeLabel: "15:00 - 22:00",
+            durationLabel: "約7分",
+            phase: "第2部",
+            title: "おすすめ・教養紹介",
+            cue: "「互いに最近ハマっているものや知識を紹介・共有するコーナーです！」",
+            points: [
+              { speaker: "紹介ジャンル", text: "音楽、グルメ・調味料、漫画、アイドル、掃除の豆知識、若者トレンドの解釈など" },
+              { speaker: "運用メモ", text: "※スプレッドシート等でネタを共有・管理（テンポよく1人1ネタ）" }
+            ],
+            transition: "「さあ、第3部ショートチューン＆お題にいきましょう！」→ 第3部へ"
+          },
+          {
+            id: "ep2-p3",
+            startSec: 1320,
+            endSec: 1680,
+            timeLabel: "22:00 - 28:00",
+            durationLabel: "約6分",
+            phase: "第3部",
+            title: "ショートチューン＆お題",
+            cue: "「毎回出される『お題』をもとにAI楽曲（30〜40秒のショートチューン）を制作・オンエアして、解説や所感をトーク！」",
+            points: [
+              { speaker: "お題例", text: "「お金に汚い人ってどう思う？」など、毎回出されるお題" },
+              { speaker: "流れ", text: "お題発表 → AI楽曲（30〜40秒）をオンエア → 解説や所感をトーク" },
+              { speaker: "次回お題", text: "次回のお題を決定して締める" }
+            ],
+            transition: "「それではエンディングです！」→ エンディングへ"
+          },
+          {
+            id: "ep2-ed",
+            startSec: 1680,
+            endSec: 1800,
+            timeLabel: "28:00 - 30:00",
+            durationLabel: "約2分",
+            phase: "エンディング",
+            title: "2本まとめ録りの振り返り＆お知らせ",
+            cue: "「本日2本分、お疲れさまでした！これからもよろしくお願いします！」",
+            points: [
+              { speaker: "2人", text: "2本録り終えての感想・今後の展開" },
+              { speaker: "告知", text: "公式X `@inusemi86` / `#犬蝉` のフォロー案内" }
+            ],
+            transition: "「最後までお聴きいただきありがとうございました！」"
+          }
+        ]
+      }
+    };
+
+    const RECORDING_RULES = [
+      {
+        title: "1. 冒頭10秒「無音ルームトーン」",
+        badge: "必須",
+        desc: "録音ボタンを押したら、最初の10秒間は2人とも無言で部屋の環境音だけを録る（後編集のノイズプロファイル取得用）。"
+      },
+      {
+        title: "2. NG・言い直しは「2秒黙ってクラップ2回」",
+        badge: "編集時短",
+        desc: "噛んだり言い直したい時は、2秒無音を作ってから「パチン、パチン！」と拍手。編集時に波形を見て一発でカット箇所が分かる。"
+      },
+      {
+        title: "3. ストップウォッチで「45分目標・60分絶対上限」",
+        badge: "時間管理",
+        desc: "Xスペース会議で無自覚に2時間喋った反省から、上部のタイマーを必ずONにして収録。45分でエンディングに入る意識を持つ。"
+      },
+      {
+        title: "4. 喋りすぎ防止・脱線ガード",
+        badge: "トーク術",
+        desc: "「ヤバいおじさんのうんちく長話」になりそうなら、各カードの「次の繋ぎ一言」を読んで次のトピックへ強制移動する。"
+      },
+      {
+        title: "5. 収録後のファイル格納ルール",
+        badge: "運用",
+        desc: "ep001 → `episodes/ep001/raw/ep001_raw.wav`（別録り時は `_mitsue.wav` / `_yanoshin.wav`）。ep002も同様に格納。"
+      }
+    ];
+
+    // State
+    let currentTab = localStorage.getItem("inusemi_tab") || "ep001";
+    let compactMode = localStorage.getItem("inusemi_compact") === "true";
+    let checkedIds = new Set(JSON.parse(localStorage.getItem("inusemi_checked") || "[]"));
+
+    // Timer state
+    let elapsedSec = parseInt(localStorage.getItem("inusemi_elapsed") || "0", 10);
+    let timerRunning = false;
+    let timerInterval = null;
+
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerTarget = document.getElementById("timerTarget");
+    const timerStatus = document.getElementById("timerStatus");
+    const startPauseBtn = document.getElementById("startPauseBtn");
+    const resetTimerBtn = document.getElementById("resetTimerBtn");
+    const toggleCompactBtn = document.getElementById("toggleCompactBtn");
+    const mainContent = document.getElementById("mainContent");
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatMMSS(elapsedSec);
+      const ep = EPISODES[currentTab] || EPISODES.ep001;
+      timerTarget.textContent = `/ ${ep.targetMinutes}:00`;
+
+      const targetSec = ep.targetMinutes * 60;
+      const warnSec = Math.max(0, targetSec - 300);
+
+      // Color & Status feedback
+      timerDisplay.classList.remove("text-[var(--foreground)]", "text-[var(--warning)]", "text-[var(--error)]", "text-[var(--success)]");
+      if (elapsedSec >= targetSec) {
+        timerDisplay.classList.add("text-[var(--error)]");
+        timerStatus.textContent = `⚠️ ${ep.targetMinutes}分到達！すぐエンディングへ`;
+      } else if (elapsedSec >= warnSec) {
+        timerDisplay.classList.add("text-[var(--warning)]");
+        timerStatus.textContent = "⏰ 残り5分（締めモード推奨）";
+      } else if (timerRunning) {
+        timerDisplay.classList.add("text-[var(--success)]");
+        const activeBlock = ep.blocks.find(b => b.id !== "ep1-pre" && b.id !== "ep2-pre" && elapsedSec >= b.startSec && elapsedSec < b.endSec);
+        timerStatus.textContent = activeBlock ? `進行中: ${activeBlock.phase}` : "収録中...";
+      } else {
+        timerDisplay.classList.add("text-[var(--foreground)]");
+        timerStatus.textContent = elapsedSec === 0 ? "待機中（冒頭10秒無音ルームトーンから）" : "一時停止中";
+      }
+
+      startPauseBtn.textContent = timerRunning ? "⏸ 一時停止" : (elapsedSec > 0 ? "▶ 再開" : "▶ 開始");
+      highlightActiveBlock();
+    }
+
+    function highlightActiveBlock() {
+      if (currentTab === "rules") return;
+      const ep = EPISODES[currentTab];
+      document.querySelectorAll("[data-block-id]").forEach(el => {
+        const id = el.getAttribute("data-block-id");
+        const block = ep.blocks.find(b => b.id === id);
+        if (!block) return;
+        const isPre = id.endsWith("-pre");
+        const isActive = timerRunning && !isPre && elapsedSec >= block.startSec && elapsedSec < block.endSec;
+        el.classList.toggle("ring-2", isActive);
+        el.classList.toggle("ring-[var(--primary)]", isActive);
+        el.classList.toggle("border-[var(--primary)]", isActive);
+        el.classList.toggle("shadow-md", isActive);
+        const activePill = el.querySelector(".active-pill");
+        if (activePill) {
+          activePill.classList.toggle("hidden", !isActive);
+        }
+      });
+    }
+
+    startPauseBtn.addEventListener("click", () => {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+      } else {
+        timerRunning = true;
+        timerInterval = setInterval(() => {
+          elapsedSec += 1;
+          localStorage.setItem("inusemi_elapsed", String(elapsedSec));
+          updateTimerUI();
+        }, 1000);
+      }
+      updateTimerUI();
+    });
+
+    resetTimerBtn.addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      elapsedSec = 0;
+      localStorage.setItem("inusemi_elapsed", "0");
+      updateTimerUI();
+    });
+
+    toggleCompactBtn.addEventListener("click", () => {
+      compactMode = !compactMode;
+      localStorage.setItem("inusemi_compact", String(compactMode));
+      toggleCompactBtn.textContent = compactMode ? "台本も表示" : "要点のみ";
+      render();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentTab = btn.getAttribute("data-tab");
+        localStorage.setItem("inusemi_tab", currentTab);
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    function toggleCheck(id) {
+      if (checkedIds.has(id)) {
+        checkedIds.delete(id);
+      } else {
+        checkedIds.add(id);
+      }
+      localStorage.setItem("inusemi_checked", JSON.stringify([...checkedIds]));
+      render();
+    }
+
+    function speakerBadgeClass(speaker) {
+      if (speaker === "ミツエ") return "bg-[var(--chart-1)]/15 text-[var(--chart-1)] border-[var(--chart-1)]/30";
+      if (speaker === "やのしん") return "bg-[var(--chart-2)]/15 text-[var(--chart-2)] border-[var(--chart-2)]/30";
+      return "bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]";
+    }
+
+    function render() {
+      // Update tab styles
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.getAttribute("data-tab") === currentTab;
+        btn.className = active
+          ? "tab-btn flex-1 min-w-[96px] min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition text-center whitespace-nowrap"
+          : "tab-btn flex-1 min-w-[96px] min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] transition text-center whitespace-nowrap";
+      });
+      toggleCompactBtn.textContent = compactMode ? "台本も表示" : "要点のみ";
+
+      if (currentTab === "rules") {
+        mainContent.innerHTML = `
+          <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-2">
+            <h2 class="text-sm font-bold">📋 本収録の共通ルール（12/14〜15決定事項）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">2本まとめ録り（ep001・ep002）で迷わないための収録ガイドです。</p>
+          </section>
+          <div class="space-y-2.5">
+            ${RECORDING_RULES.map(r => `
+              <article class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-sm font-bold text-[var(--foreground)]">${r.title}</h3>
+                  <span class="shrink-0 px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${r.badge}</span>
+                </div>
+                <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">${r.desc}</p>
+              </article>
+            `).join("")}
+          </div>
+        `;
+        updateTimerUI();
+        return;
+      }
+
+      const ep = EPISODES[currentTab];
+      const doneCount = ep.blocks.filter(b => checkedIds.has(b.id)).length;
+      const progressPct = Math.round((doneCount / ep.blocks.length) * 100);
+
+      mainContent.innerHTML = `
+        <!-- Episode Overview Card -->
+        <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${ep.badge}</span>
+            <span class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">進捗 ${doneCount}/${ep.blocks.length} (${progressPct}%)</span>
+          </div>
+          <div>
+            <h2 class="text-base font-bold leading-snug text-[var(--foreground)]">${ep.title}</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">${ep.subtitle}</p>
+          </div>
+          <div class="grid grid-cols-1 gap-1.5 pt-1 border-t border-[var(--border)]">
+            ${ep.meta.map(m => `
+              <div class="flex items-start gap-2 text-xs">
+                <span class="shrink-0 font-semibold text-[var(--muted-foreground)]">${m.label}:</span>
+                <span class="text-[var(--foreground)]">${m.value}</span>
+              </div>
+            `).join("")}
+          </div>
+          <!-- Progress bar -->
+          <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+            <div class="h-full bg-[var(--primary)] transition-all duration-300" style="width: ${progressPct}%"></div>
+          </div>
+        </section>
+
+        <!-- Timeline / Script Cards -->
+        <div class="space-y-3">
+          ${ep.blocks.map(b => {
+            const isDone = checkedIds.has(b.id);
+            return `
+              <article data-block-id="${b.id}" class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-2.5 transition ${isDone ? "opacity-65" : ""}">
+                <!-- Card Header -->
+                <div class="flex items-start justify-between gap-2">
+                  <div class="space-y-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-mono tabular-nums px-2 py-0.5 rounded-md text-xs font-bold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">${b.timeLabel}</span>
+                      <span class="text-xs font-semibold text-[var(--primary)]">${b.phase}</span>
+                      <span class="active-pill hidden px-2 py-0.5 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">NOW</span>
+                    </div>
+                    <h3 class="text-sm font-bold leading-snug text-[var(--foreground)] ${isDone ? "line-through" : ""}">${b.title}</h3>
+                  </div>
+                  <button type="button" onclick="toggleCheck('${b.id}')" class="shrink-0 min-h-[36px] min-w-[36px] px-2.5 rounded-lg border text-xs font-bold active:scale-95 transition ${isDone ? "bg-[var(--success)]/15 border-[var(--success)] text-[var(--success)]" : "bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]"}">
+                    ${isDone ? "✓ 済" : "完了"}
+                  </button>
+                </div>
+
+                <!-- Spoken Cue (Script line) -->
+                ${!compactMode ? `
+                  <div class="rounded-lg bg-[var(--content)] border-l-4 border-[var(--primary)] p-2.5">
+                    <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-0.5">💬 話し出しキュー</div>
+                    <p class="text-xs leading-relaxed font-medium text-[var(--foreground)]">${b.cue}</p>
+                  </div>
+                ` : ""}
+
+                <!-- Talking Points -->
+                <ul class="space-y-2">
+                  ${b.points.map(p => `
+                    <li class="flex items-start gap-2 text-xs leading-relaxed">
+                      <span class="shrink-0 px-1.5 py-0.5 rounded border text-xs font-semibold ${speakerBadgeClass(p.speaker)}">${p.speaker}</span>
+                      <span class="text-[var(--foreground)]">${p.text}</span>
+                    </li>
+                  `).join("")}
+                </ul>
+
+                <!-- Transition Cue -->
+                ${!compactMode ? `
+                  <div class="pt-2 border-t border-[var(--border)] flex items-start gap-1.5 text-xs text-[var(--muted-foreground)]">
+                    <span class="shrink-0 font-bold text-[var(--accent)]">↪ 次へ:</span>
+                    <span>${b.transition}</span>
+                  </div>
+                ` : ""}
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+      updateTimerUI();
+    }
+
+    const fixedHeader = document.getElementById("fixedHeader");
+    function syncHeaderOffset() {
+      if (fixedHeader && mainContent) {
+        mainContent.style.paddingTop = `${fixedHeader.offsetHeight + 12}px`;
+      }
+    }
+    if (typeof ResizeObserver !== "undefined" && fixedHeader) {
+      new ResizeObserver(syncHeaderOffset).observe(fixedHeader);
+    }
+    window.addEventListener("resize", syncHeaderOffset);
+
+    // Initial render
+    render();
+    syncHeaderOffset();
+  </script>
+</body>
+</html>

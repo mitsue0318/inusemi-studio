@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>犬蝉 Studio | 収録・編集ツールポータル</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script>
+    (function () {
+      function applyTheme() {
+        const root = document.documentElement;
+        const isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const tokens = isDark ? {
+          "--background": "#0b0f19", "--card": "#161f30", "--border": "#263248",
+          "--foreground": "#f1f5f9", "--muted-foreground": "#94a3b8",
+          "--primary": "#3b82f6", "--primary-foreground": "#ffffff",
+          "--secondary": "#1e293b", "--secondary-foreground": "#e2e8f0"
+        } : {
+          "--background": "#f8fafc", "--card": "#ffffff", "--border": "#e2e8f0",
+          "--foreground": "#0f172a", "--muted-foreground": "#64748b",
+          "--primary": "#2563eb", "--primary-foreground": "#ffffff",
+          "--secondary": "#e2e8f0", "--secondary-foreground": "#1e293b"
+        };
+        Object.entries(tokens).forEach(([k, v]) => root.style.setProperty(k, v));
+      }
+      applyTheme();
+      if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+    })();
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen p-4">
+  <main class="max-w-lg mx-auto space-y-4 pt-4">
+    <header class="space-y-1.5">
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+        🎙️ 『うちの犬が蝉を食った』
+      </span>
+      <h1 class="text-xl font-bold tracking-tight">犬蝉 Studio ツール一覧</h1>
+      <p class="text-xs text-[var(--muted-foreground)]">
+        ミツエ・やのしん共有用（収録タイムスケジュール＆音声チェック）
+      </p>
+    </header>
+
+    <section class="space-y-3">
+      <a href="./recording-dashboard.html" class="block rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 hover:border-[var(--primary)] transition active:scale-[0.99]">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base font-bold">⏱️ 収録タイムスケジュール（ep001 / ep002）</h2>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)]">スマホ特化</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1.5 leading-relaxed">
+          上部固定ストップウォッチ付き。3部構成（メインテーマ・おすすめ紹介・ショートチューン＆お題）と収録ルールを掲載。
+        </p>
+      </a>
+
+      <a href="./review-tool.html" class="block rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 hover:border-[var(--primary)] transition active:scale-[0.99]">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base font-bold">🎧 ep001 統合音声レビューツール（全4パート）</h2>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)]">15分刻みチェック</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1.5 leading-relaxed">
+          Part 1〜4 をタブ切替で再生・速度変更・メモ＆一括コピーできる編集チェック用ツール。
+        </p>
+      </a>
+    </section>
+
+    <footer class="pt-2 text-xs text-[var(--muted-foreground)]">
+      <p>リポジトリ: <a href="https://github.com/mitsue0318/inusemi-studio" class="underline">mitsue0318/inusemi-studio</a></p>
+    </footer>
+  </main>
+</body>
+</html>
