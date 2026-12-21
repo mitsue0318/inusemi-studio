@@ -106,6 +106,13 @@
 
       <div class="flex flex-col gap-2">
         <div class="flex flex-col sm:flex-row gap-2">
+          <select id="episodeSelect" class="sm:w-28 px-2.5 py-2 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono font-semibold">
+            <option value="ep001">ep001</option>
+            <option value="ep002">ep002</option>
+            <option value="ep003">ep003</option>
+            <option value="ep004">ep004</option>
+            <option value="ep005">ep005</option>
+          </select>
           <select id="authorSelect" class="sm:w-32 px-2.5 py-2 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
             <option value="みつえ">みつえ</option>
             <option value="やのしん">やのしん</option>
@@ -142,6 +149,14 @@
           <span id="syncStatusBadge" class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">ローカル保存</span>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
+          <select id="episodeFilter" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono">
+            <option value="all">全エピソード</option>
+            <option value="ep001">ep001</option>
+            <option value="ep002">ep002</option>
+            <option value="ep003">ep003</option>
+            <option value="ep004">ep004</option>
+            <option value="ep005">ep005</option>
+          </select>
           <div id="statusFilterGroup" class="inline-flex rounded-lg border border-[var(--border)] overflow-hidden">
             <button data-filter="all" class="filter-btn px-2.5 py-1 bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">すべて</button>
             <button data-filter="pending" class="filter-btn px-2.5 py-1 bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer">未対応</button>
@@ -363,8 +378,10 @@
       }
       if (!raw) { showToast('修整内容を入力してください'); noteInput.focus(); return; }
 
+      const episode = document.getElementById('episodeSelect').value || 'ep001';
       const item = {
         id: 's-' + Date.now(),
+        episode,
         partId: part.id,
         startFull,
         endFull: (endFull !== null && endFull > startFull) ? endFull : null,
@@ -380,7 +397,7 @@
       postToSheet({ action: 'upsert', item });
 
       const tsText = `${fmt(item.startFull)}${item.endFull !== null ? '〜' + fmt(item.endFull) : ''}`;
-      lastDispatch = `【ep001 ${part.label}（${part.range}）修整指示】\n- [${tsText}] 【${item.category}】（${item.author}）${item.note}`;
+      lastDispatch = `【${item.episode} ${part.label}（${part.range}）修整指示】\n- [${tsText}] 【${item.category}】（${item.author}）${item.note}`;
       document.getElementById('lastDispatchText').textContent = lastDispatch;
       document.getElementById('lastDispatchBox').classList.remove('hidden');
       noteInput.value = '';
@@ -442,8 +459,8 @@
     const SHEET_URL_KEY = "inusemi_ep001_sheet_url";
     const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbxXWZRtO_Ut-poeXiqzKOIfl-3zBmyYEp2Go_bIe3q6KpxvhMUZSg4aoVKVD34qEzTb/exec";
     let statusFilter = 'all';
-    const GAS_CODE = `const SHEET_NAME = "ep001_review";
-const HEADERS = ["id", "partId", "startFull", "endFull", "時刻", "category", "author", "ステータス", "done", "note", "updatedAt"];
+    const GAS_CODE = `const SHEET_NAME = "reviews";
+const HEADERS = ["id", "episode", "partId", "startFull", "endFull", "時刻", "category", "author", "ステータス", "done", "note", "updatedAt"];
 
 function getSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -463,30 +480,34 @@ function fmt_(sec) {
   return String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(Math.floor(n % 60)).padStart(2, "0");
 }
 
-function readAll_(sh) {
+function readAll_(sh, episodeFilter) {
   const rows = sh.getDataRange().getValues();
   const items = [];
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
     if (!r[0]) continue;
+    const ep = String(r[1] || "ep001");
+    if (episodeFilter && episodeFilter !== "all" && ep !== episodeFilter) continue;
     items.push({
       id: String(r[0]),
-      partId: String(r[1] || "part1"),
-      startFull: r[2] === "" ? null : Number(r[2]),
-      endFull: r[3] === "" ? null : Number(r[3]),
-      category: String(r[5] || "メモ"),
-      author: String(r[6] || "共通"),
-      done: r[8] === true || r[8] === "TRUE" || r[7] === "対応済み",
-      note: String(r[9] || ""),
-      updatedAt: String(r[10] || "")
+      episode: ep,
+      partId: String(r[2] || "part1"),
+      startFull: r[3] === "" ? null : Number(r[3]),
+      endFull: r[4] === "" ? null : Number(r[4]),
+      category: String(r[6] || "メモ"),
+      author: String(r[7] || "共通"),
+      done: r[9] === true || r[9] === "TRUE" || r[8] === "対応済み",
+      note: String(r[10] || ""),
+      updatedAt: String(r[11] || "")
     });
   }
   return items;
 }
 
-function doGet() {
+function doGet(e) {
   const sh = getSheet_();
-  return ContentService.createTextOutput(JSON.stringify({ ok: true, items: readAll_(sh) }))
+  const ep = e && e.parameter ? e.parameter.episode : null;
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, items: readAll_(sh, ep) }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -498,8 +519,9 @@ function doPost(e) {
 
   if (data.action === "upsert" && data.item) {
     const it = data.item;
+    const ep = String(it.episode || "ep001");
     const ts = it.startFull !== null ? fmt_(it.startFull) + (it.endFull ? "〜" + fmt_(it.endFull) : "") : "時刻未指定";
-    const rowVals = [it.id, it.partId, it.startFull ?? "", it.endFull ?? "", ts, it.category, it.author, it.done ? "対応済み" : "未対応", !!it.done, it.note, now];
+    const rowVals = [it.id, ep, it.partId, it.startFull ?? "", it.endFull ?? "", ts, it.category, it.author, it.done ? "対応済み" : "未対応", !!it.done, it.note, now];
     let found = -1;
     for (let i = 1; i < rows.length; i++) {
       if (String(rows[i][0]) === String(it.id)) { found = i + 1; break; }
@@ -514,12 +536,13 @@ function doPost(e) {
     const existingIds = new Set(rows.slice(1).map(r => String(r[0])));
     data.items.forEach(it => {
       if (!existingIds.has(String(it.id))) {
+        const ep = String(it.episode || "ep001");
         const ts = it.startFull !== null ? fmt_(it.startFull) + (it.endFull ? "〜" + fmt_(it.endFull) : "") : "時刻未指定";
-        sh.appendRow([it.id, it.partId, it.startFull ?? "", it.endFull ?? "", ts, it.category, it.author, it.done ? "対応済み" : "未対応", !!it.done, it.note, now]);
+        sh.appendRow([it.id, ep, it.partId, it.startFull ?? "", it.endFull ?? "", ts, it.category, it.author, it.done ? "対応済み" : "未対応", !!it.done, it.note, now]);
       }
     });
   }
-  return ContentService.createTextOutput(JSON.stringify({ ok: true, items: readAll_(sh) }))
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, items: readAll_(sh, data.episode) }))
     .setMimeType(ContentService.MimeType.JSON);
 }`;
 
@@ -593,8 +616,14 @@ function doPost(e) {
 
     function renderStamps() {
       const showAll = document.getElementById('showAllParts').checked;
+      const epFilter = document.getElementById('episodeFilter').value;
       const list = document.getElementById('stampList');
-      const base = stamps.filter(s => showAll || s.partId === activePartId);
+      const base = stamps.filter(s => {
+        const sEp = s.episode || 'ep001';
+        const matchEp = (epFilter === 'all') || (sEp === epFilter);
+        const matchPart = showAll || (s.partId === activePartId);
+        return matchEp && matchPart;
+      });
       const pendingCount = base.filter(s => !s.done).length;
       const doneCount = base.filter(s => s.done).length;
 
@@ -659,7 +688,10 @@ function doPost(e) {
         const who = document.createElement('span');
         who.className = 'text-[var(--muted-foreground)]';
         who.textContent = `${part.label} / ${s.author}`;
-        meta.append(statusBadge, tsBtn, catBadge, who);
+        const epBadge = document.createElement('span');
+        epBadge.className = 'font-mono px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)] font-semibold';
+        epBadge.textContent = s.episode || 'ep001';
+        meta.append(statusBadge, epBadge, tsBtn, catBadge, who);
 
         const noteEl = document.createElement('div');
         noteEl.className = `text-sm break-words ${s.done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}`;
@@ -702,6 +734,7 @@ function doPost(e) {
       copyText(lines.join('\n').trim(), '全パートの修整指示をコピーしました！');
     };
 
+    document.getElementById('episodeFilter').onchange = renderStamps;
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.onclick = () => { statusFilter = btn.dataset.filter; renderStamps(); };
     });
