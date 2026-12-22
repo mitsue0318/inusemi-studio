@@ -145,12 +145,7 @@
               <span class="px-2 py-0.5 rounded-md bg-[var(--secondary)] text-xs font-extrabold tabular-nums">#${ep.num}</span>
               <span class="text-xs font-mono tabular-nums font-semibold text-[var(--muted-foreground)]">${esc(ep.date)} (${esc(ep.day)})</span>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" data-edited-idx="${idx}" aria-pressed="${isEdited ? "true" : "false"}" class="edited-btn min-h-[44px] px-2.5 rounded-lg text-xs font-bold border transition active:scale-95 ${
-                isEdited ? "bg-[var(--success)] text-white border-[var(--success)]" : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"
-              }">
-                ${isEdited ? "✅ 編集済み" : "編集済にする"}
-              </button>
+            <div>
               <label for="st-${idx}" class="sr-only">ステータス</label>
               <select id="st-${idx}" data-idx="${idx}" class="status-sel min-h-[44px] px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-bold">
                 ${STATUS_OPTIONS.map(s => `<option value="${s}" ${ep.status === s ? "selected" : ""}>${s}</option>`).join("")}
@@ -177,15 +172,6 @@
           </div>
         </article>`;
       }).join("");
-
-      document.querySelectorAll(".edited-btn").forEach(btn => {
-        btn.addEventListener("click", e => {
-          const i = Number(e.currentTarget.dataset.editedIdx);
-          episodes[i].status = episodes[i].status === "✅ 編集済" ? "🟡 試聴待ち" : "✅ 編集済";
-          save();
-          render();
-        });
-      });
 
       document.querySelectorAll(".status-sel").forEach(sel => {
         sel.addEventListener("change", e => {
