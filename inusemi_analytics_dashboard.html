@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>うちの犬が蝉を食った｜分析・コメント・改善ダッシュボード</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #0f172a;
+      --link: #60a5fa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #38bdf8;
+      --chart-2: #818cf8;
+      --chart-3: #34d399;
+      --chart-4: #fbbf24;
+      --chart-5: #f472b6;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --background: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --foreground: #0f172a;
+        --muted-foreground: #64748b;
+        --primary: #0284c7;
+        --primary-foreground: #ffffff;
+        --link: #2563eb;
+        --success: #059669;
+        --warning: #d97706;
+        --error: #dc2626;
+        --chart-1: #0284c7;
+        --chart-2: #6366f1;
+        --chart-3: #059669;
+        --chart-4: #d97706;
+        --chart-5: #db2777;
+      }
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; }
+    * { box-sizing: border-box; }
+    .tab-btn[aria-selected="true"] {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      font-weight: 600;
+    }
+    .tab-btn[aria-selected="false"] {
+      color: var(--muted-foreground);
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn:hover { color: var(--foreground); }
+    .pill-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .pill-idle {
+      background: transparent;
+      color: var(--muted-foreground);
+      border: 1px solid var(--border);
+    }
+    .pill-idle:hover { color: var(--foreground); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">うちの犬が蝉を食った</h1>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">Spotify 分析＆改善</span>
+        </div>
+        <p id="header-meta" class="text-xs text-[var(--muted-foreground)]">対象期間: 2026/12/15〜12/22（#0 公開7日間データ読込済み）｜配信予定: 年内水曜 / 年明け金曜</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="./index.html" class="min-h-[44px] inline-flex items-center text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:opacity-90 transition">
+          ← 一覧
+        </a>
+        <button id="btn-go-import" class="min-h-[44px] text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:opacity-90 transition">
+          CSVを追加取込
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex gap-1 sm:gap-4 border-b border-[var(--border)] overflow-x-auto whitespace-nowrap text-xs sm:text-sm" role="tablist">
+      <button class="tab-btn px-2 sm:px-3 py-2.5 transition" role="tab" data-tab="overview" aria-selected="true">概要・推移</button>
+      <button class="tab-btn px-2 sm:px-3 py-2.5 transition" role="tab" data-tab="improvements" aria-selected="false">改善点＆監査 <span id="badge-imp" class="ml-1 text-xs opacity-75"></span></button>
+      <button class="tab-btn px-2 sm:px-3 py-2.5 transition" role="tab" data-tab="comments" aria-selected="false">コメント管理 <span id="badge-cmt" class="ml-1 text-xs opacity-75"></span></button>
+      <button class="tab-btn px-2 sm:px-3 py-2.5 transition" role="tab" data-tab="import" aria-selected="false">CSV取込・設定</button>
+    </nav>
+
+    <!-- TAB 1: Overview -->
+    <section id="tab-overview" class="space-y-5">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">総再生数 / DL</div>
+          <div id="kpi-plays" class="text-2xl font-bold tabular-nums">8</div>
+          <div id="kpi-plays-sub" class="text-xs text-[var(--muted-foreground)]">Spotify 100%</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">総視聴時間</div>
+          <div id="kpi-hours" class="text-2xl font-bold tabular-nums">1.86<span class="text-sm font-normal ml-0.5">h</span></div>
+          <div id="kpi-hours-sub" class="text-xs text-[var(--muted-foreground)]">111.6分</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">1再生あたり平均</div>
+          <div id="kpi-avg" class="text-2xl font-bold tabular-nums">13.9<span class="text-sm font-normal ml-0.5">分</span></div>
+          <div id="kpi-avg-sub" class="text-xs text-[var(--success)]">完走率目安 48.5%</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">フォロワー数</div>
+          <div id="kpi-followers" class="text-2xl font-bold tabular-nums">4</div>
+          <div id="kpi-followers-sub" class="text-xs text-[var(--muted-foreground)]">初日3 → +1（遅延あり）</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1 col-span-2 lg:col-span-1">
+          <div class="text-xs text-[var(--muted-foreground)]">Spotifyコメント</div>
+          <div id="kpi-comments" class="text-2xl font-bold tabular-nums">0</div>
+          <div class="text-xs text-[var(--warning)]">問いかけ導線の追加推奨</div>
+        </div>
+      </div>
+
+      <!-- Chart Card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">日次推移チャート</h2>
+            <p id="chart-caption" class="text-xs text-[var(--muted-foreground)]">12/15〜12/22（公開初日から7日間の動き）</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button data-metric="plays" class="metric-btn pill-active px-2.5 py-1 rounded-full transition">再生数</button>
+            <button data-metric="minutes" class="metric-btn pill-idle px-2.5 py-1 rounded-full transition">視聴時間（分）</button>
+            <button data-metric="followers" class="metric-btn pill-idle px-2.5 py-1 rounded-full transition">フォロワー</button>
+          </div>
+        </div>
+        <div id="main-chart" class="w-full overflow-x-auto"></div>
+        <div id="chart-legend" class="flex flex-wrap items-center gap-4 text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]"></div>
+      </div>
+
+      <!-- Two Column Insights -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-sm font-semibold">エピソード別パフォーマンス</h2>
+          <div id="episode-list" class="space-y-2"></div>
+          <div class="pt-2 border-t border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">配信プラットフォーム比率</span>
+              <span id="platform-ratio-text" class="tabular-nums font-medium">Spotify 100% / その他 0%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full overflow-hidden bg-[var(--background)] border border-[var(--border)] flex">
+              <div id="platform-bar-spotify" style="width:100%; background: var(--chart-1);"></div>
+              <div id="platform-bar-other" style="width:0%; background: var(--chart-2);"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <h2 class="text-sm font-semibold">今回のデータから読めるポイント</h2>
+          <div class="space-y-2 text-xs leading-relaxed">
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <span class="font-semibold text-[var(--success)]">良い点：</span>
+              聴き始めた人の粘り強さが高い。12/18は <strong>28.8分（ほぼ完走）</strong>、12/21は <strong>22.2分</strong>、12/15は <strong>19.2分</strong> と、刺さったリスナーは20分以上聴いている。
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <span class="font-semibold text-[var(--warning)]">課題：</span>
+              流入が <strong>Spotify単体のみ（8/8）</strong> かつ12/19〜20に再生が停止。SNS・Spotify Clips・他プラットフォーム（RSS）の入口づくりが最優先。
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <span class="font-semibold text-[var(--link)]">データ注記：</span>
+              12/20〜12/22のフォロワー空欄・12/22の0はSpotify集計遅延。母数8再生のため、ep001・ep002公開後の比較基準値として扱う。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+          <h2 class="text-sm font-semibold">日次詳細テーブル</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">ep000 v6尺: 約28分44秒</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left whitespace-nowrap">
+            <thead class="bg-[var(--background)] text-[var(--muted-foreground)] border-b border-[var(--border)]">
+              <tr>
+                <th class="px-4 py-2 font-medium">日付</th>
+                <th class="px-3 py-2 font-medium text-right">再生数</th>
+                <th class="px-3 py-2 font-medium text-right">オーディエンス</th>
+                <th class="px-3 py-2 font-medium text-right">視聴時間</th>
+                <th class="px-3 py-2 font-medium text-right">1人平均</th>
+                <th class="px-3 py-2 font-medium text-right">フォロワー</th>
+                <th class="px-3 py-2 font-medium text-right">コメント</th>
+              </tr>
+            </thead>
+            <tbody id="daily-tbody" class="divide-y divide-[var(--border)] tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Improvements & Hero/Villain Audit -->
+    <section id="tab-improvements" class="hidden space-y-5">
+      <!-- Villain & Hero Review Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold">【ロキ】初見視点・ズレ監査</span>
+            <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--warning)]">Red Team</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            中身は悪くないようだが「そもそも辿り着かれていない」。100% Spotify内・コメント0だ。SNSと切り抜きで入口を作らなければ誰にも気づかれないぞ？
+          </p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold">【サノス】削減・優先度監査</span>
+            <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--error)]">Red Team</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            ep002は1テーマ35分超えで他コーナーが消滅している。1テーマ15〜20分で容赦なく区切れ。メタ会話も1分以内に削り、均衡を取り戻せ。
+          </p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold">【ウルトロン】論理・数値監査</span>
+            <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--link)]">Red Team</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            母数8再生で過度な推測をするな。12/20以降のフォロワー欠損は集計遅延だ。まず2トラック文字起こし辞書とRSS横展開で測定基盤を固めろ。
+          </p>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button data-imp-filter="all" class="imp-filter-btn pill-active px-2.5 py-1 rounded-full">すべて</button>
+          <button data-imp-filter="データ・集客" class="imp-filter-btn pill-idle px-2.5 py-1 rounded-full">データ・集客</button>
+          <button data-imp-filter="収録・構成" class="imp-filter-btn pill-idle px-2.5 py-1 rounded-full">収録・構成</button>
+          <button data-imp-filter="音声・編集" class="imp-filter-btn pill-idle px-2.5 py-1 rounded-full">音声・編集</button>
+        </div>
+        <span id="imp-progress" class="text-xs text-[var(--muted-foreground)] tabular-nums"></span>
+      </div>
+
+      <!-- Improvement Cards -->
+      <div id="imp-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB 3: Comments Inbox -->
+    <section id="tab-comments" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">リスナーコメント・反応メモ帳</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Spotify公式コメントは現在 <strong>0件</strong>。X・Threads・友人からの感想や改善指摘をここに集約できます（ブラウザ保存）。</p>
+          </div>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">localStorage保存</span>
+        </div>
+
+        <form id="comment-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-2 border-t border-[var(--border)]">
+          <select id="cmt-ep" class="sm:col-span-2 text-xs px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <option value="#0">#0</option>
+            <option value="#1" selected>#1</option>
+            <option value="#2">#2</option>
+            <option value="全体">全体</option>
+          </select>
+          <select id="cmt-cat" class="sm:col-span-2 text-xs px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <option value="感想">感想</option>
+            <option value="改善指摘">改善指摘</option>
+            <option value="ネタ提案">ネタ提案</option>
+            <option value="質問">質問</option>
+          </select>
+          <input id="cmt-author" type="text" placeholder="投稿者・媒体（例: X / やのしん知人）" class="sm:col-span-3 text-xs px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+          <input id="cmt-text" type="text" placeholder="コメント内容を入力..." required class="sm:col-span-4 text-xs px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+          <button type="submit" class="sm:col-span-1 text-xs font-medium px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">追加</button>
+        </form>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button data-cmt-filter="all" class="cmt-filter-btn pill-active px-2.5 py-1 rounded-full">すべて</button>
+        <button data-cmt-filter="感想" class="cmt-filter-btn pill-idle px-2.5 py-1 rounded-full">感想</button>
+        <button data-cmt-filter="改善指摘" class="cmt-filter-btn pill-idle px-2.5 py-1 rounded-full">改善指摘</button>
+        <button data-cmt-filter="ネタ提案" class="cmt-filter-btn pill-idle px-2.5 py-1 rounded-full">ネタ提案</button>
+        <button data-cmt-filter="質問" class="cmt-filter-btn pill-idle px-2.5 py-1 rounded-full">質問</button>
+      </div>
+
+      <div id="comment-list" class="space-y-2"></div>
+    </section>
+
+    <!-- TAB 4: CSV Import & Data Controls -->
+    <section id="tab-import" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div>
+          <h2 class="text-sm font-semibold">新しい Spotify for Creators CSV を読み込む</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">
+            <code>Performance</code> / <code>Engagement</code> / <code>TrendsChart</code> のCSVを複数まとめて選択・ドロップすると、この画面のグラフとKPIが即座に更新されます（外部送信なし・ブラウザ内処理）。
+          </p>
+        </div>
+
+        <label id="drop-zone" class="block border-2 border-dashed border-[var(--border)] rounded-xl p-6 text-center cursor-pointer hover:border-[var(--primary)] transition space-y-2">
+          <div class="text-sm font-medium">ここに CSV ファイルをドロップ、またはクリックして選択</div>
+          <div class="text-xs text-[var(--muted-foreground)]">対応ファイル：*_Performance_*.csv / *_Engagement_*.csv / *_TrendsChart_*.csv</div>
+          <input id="csv-file-input" type="file" accept=".csv,text/csv" multiple class="hidden" />
+        </label>
+
+        <div id="import-status" class="text-xs text-[var(--muted-foreground)]"></div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="space-y-0.5">
+          <div class="text-sm font-semibold">保存データの管理</div>
+          <div class="text-xs text-[var(--muted-foreground)]">改善タスクの進捗・コメントメモ・取り込んだCSVデータをJSON保存／初期化できます。</div>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button id="btn-export-json" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:opacity-90">JSON書き出し</button>
+          <button id="btn-reset-data" class="px-3 py-1.5 rounded-lg border border-[var(--error)] text-[var(--error)] hover:opacity-90">初期データへ戻す</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ===== Initial real data from 2026-12-22 CSV exports =====
+    const DEFAULT_DAILY = [
+      { date: "2026/12/15", plays: 1, spotifyPlays: 1, otherPlays: 0, audience: 1, watchHours: 0.32, avgHours: 0.32, comments: 0, followers: 3 },
+      { date: "2026/12/16", plays: 3, spotifyPlays: 3, otherPlays: 0, audience: 2, watchHours: 0.36, avgHours: 0.18, comments: 0, followers: 4 },
+      { date: "2026/12/17", plays: 2, spotifyPlays: 2, otherPlays: 0, audience: 2, watchHours: 0.33, avgHours: 0.165, comments: 0, followers: 4 },
+      { date: "2026/12/18", plays: 1, spotifyPlays: 1, otherPlays: 0, audience: 1, watchHours: 0.48, avgHours: 0.48, comments: 0, followers: 4 },
+      { date: "2026/12/19", plays: 0, spotifyPlays: 0, otherPlays: 0, audience: 0, watchHours: 0, avgHours: 0, comments: 0, followers: 4 },
+      { date: "2026/12/20", plays: 0, spotifyPlays: 0, otherPlays: 0, audience: 0, watchHours: 0, avgHours: 0, comments: 0, followers: null },
+      { date: "2026/12/21", plays: 1, spotifyPlays: 1, otherPlays: 0, audience: 1, watchHours: 0.37, avgHours: 0.37, comments: 0, followers: null },
+      { date: "2026/12/22", plays: 0, spotifyPlays: 0, otherPlays: 0, audience: 0, watchHours: 0, avgHours: 0, comments: 0, followers: null }
+    ];
+
+    const DEFAULT_EPISODES = [
+      { title: "#0【公開作戦会議】ヤバいおじさんにならないためのPodcast、番組名が『犬蝉』に決まるまで", pubDate: "2026/12/15", plays: 8, lengthMin: 28.73 }
+    ];
+
+    const DEFAULT_IMPROVEMENTS = [
+      { id: "imp-1", cat: "データ・集客", priority: "高", owner: "スパイダーマン / アントマン", title: "ep001・ep002 公開に合わせてGTAハイライト動画を投下", detail: "公開3日目（12/19〜20）の失速を防ぐため、X・Threads・Spotify Clips へ1本版ショート動画を連動投下する。", status: "未着手" },
+      { id: "imp-2", cat: "データ・集客", priority: "高", owner: "スパイダーマン / ストレンジ", title: "コメント0対策：Spotify Q&A / 投票＋Show Notes末尾の1行問いかけ", detail: "「ヤバいおじさん回避ルールは？」など一言で返せるお題を毎回設置し、初回の反応を作る。", status: "未着手" },
+      { id: "imp-3", cat: "データ・集客", priority: "中", owner: "トニー / キャプテン", title: "RSS経由で Apple Podcasts / Amazon Music へ横展開検討", detail: "現在Spotify 100%（その他0）。配信面を増やすことでSpotify以外のリスナー流入を確保する。", status: "未着手" },
+      { id: "imp-4", cat: "収録・構成", priority: "高", owner: "やのしん / ミツエ", title: "OP・EDの定型文だけカンペを見て噛まずに言い切る", detail: "ep002の冒頭・締めの言い直しを解消し、最初と最後の15秒でプロ感を出す。", status: "未着手" },
+      { id: "imp-5", cat: "収録・構成", priority: "高", owner: "やのしん / ミツエ", title: "深掘りトークは「最大15〜20分」タイマーで区切る", detail: "ep002で1テーマ35分超え→後半コーナー消滅したため、20分で強制ブリッジする運用へ。", status: "未着手" },
+      { id: "imp-6", cat: "収録・構成", priority: "中", owner: "やのしん / ミツエ", title: "番組運営のメタ会話は1分以内＆身内名には一言ラベル", detail: "「共通の友人の〇〇」と添えるだけで初見の置き去り感を防ぐ（ロキ監査指摘）。", status: "未着手" },
+      { id: "imp-7", cat: "音声・編集", priority: "高", owner: "スター・ロード / ロケット", title: "ep002のフィラー削減（バランス強め / レベル2.5）", detail: "「なんか」「あの」「えー」の単独フィラーを50ms無音谷基準で丁寧に削減（v5 A+B基準）。", status: "完了" },
+      { id: "imp-8", cat: "音声・編集", priority: "高", owner: "スター・ロード / ガモーラ", title: "2トラック個別文字起こし＋initial_prompt辞書・自動置換の標準化", detail: "MIC1（やのしん）/ MIC2（ミツエ）を別認識し、「国宝プリン→国王プリン」等を自動置換。", status: "進行中" }
+    ];
+
+    const DEFAULT_COMMENTS = [
+      { id: "cmt-seed-1", ep: "#2", cat: "改善指摘", author: "内部レビュー（Gemini）", text: "掛け合いのテンポと笑い声の自然さは抜群。OP・EDの名乗り／締めをカンペで決め、1テーマ20分タイマーを入れるとさらに聴きやすくなる。", date: "2026/12/21" },
+      { id: "cmt-seed-2", ep: "#1", cat: "改善指摘", author: "内部レビュー（やのしん・みつえ）", text: "OPジングルは最後までかけきって約0.65秒あけてカットイン。コーナー転換は『犬蝉bridge.wav』に正式統一。", date: "2026/12/20" }
+    ];
+
+    const STORAGE_KEY = "inusemi_analytics_dashboard_v1";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        daily: DEFAULT_DAILY,
+        episodes: DEFAULT_EPISODES,
+        improvements: DEFAULT_IMPROVEMENTS,
+        comments: DEFAULT_COMMENTS,
+        sourceNote: "2026/12/15〜12/22（#0 公開7日間データ読込済み）"
+      };
+    }
+
+    let state = loadState();
+    let activeMetric = "plays";
+    let activeImpFilter = "all";
+    let activeCmtFilter = "all";
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    // ===== Helpers =====
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+    }
+    function shortDate(d) {
+      const parts = String(d).split("/");
+      return parts.length === 3 ? `${Number(parts[1])}/${Number(parts[2])}` : d;
+    }
+
+    // ===== Tabs =====
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.setAttribute("aria-selected", btn.dataset.tab === tabName ? "true" : "false");
+      });
+      ["overview", "improvements", "comments", "import"].forEach(id => {
+        document.getElementById("tab-" + id).classList.toggle("hidden", id !== tabName);
+      });
+      if (tabName === "overview") renderChart();
+    }
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById("btn-go-import").addEventListener("click", () => switchTab("import"));
+
+    // ===== KPI & Overview Render =====
+    function renderOverview() {
+      const d = state.daily;
+      const totalPlays = d.reduce((s, r) => s + (r.plays || 0), 0);
+      const spotifyPlays = d.reduce((s, r) => s + (r.spotifyPlays || 0), 0);
+      const otherPlays = d.reduce((s, r) => s + (r.otherPlays || 0), 0);
+      const totalHours = d.reduce((s, r) => s + (r.watchHours || 0), 0);
+      const totalMin = totalHours * 60;
+      const avgMin = totalPlays > 0 ? totalMin / totalPlays : 0;
+      const totalComments = d.reduce((s, r) => s + (r.comments || 0), 0);
+      const validFollowers = d.filter(r => r.followers !== null && r.followers !== undefined && r.followers !== "");
+      const latestFollower = validFollowers.length ? validFollowers[validFollowers.length - 1].followers : 0;
+      const firstFollower = validFollowers.length ? validFollowers[0].followers : 0;
+      const diffFollower = latestFollower - firstFollower;
+      const epLen = state.episodes[0]?.lengthMin || 28.73;
+      const completion = epLen > 0 ? (avgMin / epLen) * 100 : 0;
+
+      document.getElementById("header-meta").textContent = `対象期間: ${state.sourceNote}｜配信予定: 年内水曜 / 年明け金曜`;
+      document.getElementById("kpi-plays").textContent = totalPlays;
+      const spPct = totalPlays > 0 ? Math.round((spotifyPlays / totalPlays) * 100) : 0;
+      document.getElementById("kpi-plays-sub").textContent = `Spotify ${spPct}% / その他 ${100 - spPct}%`;
+      document.getElementById("kpi-hours").innerHTML = `${totalHours.toFixed(2)}<span class="text-sm font-normal ml-0.5">h</span>`;
+      document.getElementById("kpi-hours-sub").textContent = `${totalMin.toFixed(1)}分`;
+      document.getElementById("kpi-avg").innerHTML = `${avgMin.toFixed(1)}<span class="text-sm font-normal ml-0.5">分</span>`;
+      document.getElementById("kpi-avg-sub").textContent = `完走率目安 ${completion.toFixed(1)}%`;
+      document.getElementById("kpi-followers").textContent = latestFollower;
+      document.getElementById("kpi-followers-sub").textContent = `初日${firstFollower} → ${diffFollower >= 0 ? "+" : ""}${diffFollower}（遅延あり）`;
+      document.getElementById("kpi-comments").textContent = totalComments;
+
+      // Platform bar
+      document.getElementById("platform-ratio-text").textContent = `Spotify ${spPct}% / その他 ${100 - spPct}%`;
+      document.getElementById("platform-bar-spotify").style.width = `${spPct}%`;
+      document.getElementById("platform-bar-other").style.width = `${100 - spPct}%`;
+
+      // Episodes
+      const epEl = document.getElementById("episode-list");
+      epEl.innerHTML = state.episodes.map(ep => `
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-start justify-between gap-3">
+          <div class="min-w-0 space-y-1">
+            <div class="text-xs font-medium leading-snug">${esc(ep.title)}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">公開日: ${esc(ep.pubDate)}</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-lg font-bold tabular-nums">${ep.plays}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">再生/DL</div>
+          </div>
+        </div>
+      `).join("");
+
+      // Daily table (reverse chronological or chronological)
+      const tbody = document.getElementById("daily-tbody");
+      tbody.innerHTML = d.map(r => {
+        const wMin = (r.watchHours || 0) * 60;
+        const perAud = r.audience > 0 ? `${(wMin / r.audience).toFixed(1)}分` : "—";
+        const fol = (r.followers === null || r.followers === undefined || r.followers === "") ? "遅延中" : r.followers;
+        return `
+          <tr class="hover:bg-[var(--background)] transition">
+            <td class="px-4 py-2 font-medium">${esc(r.date)}</td>
+            <td class="px-3 py-2 text-right">${r.plays}</td>
+            <td class="px-3 py-2 text-right">${r.audience}</td>
+            <td class="px-3 py-2 text-right">${wMin.toFixed(1)}分</td>
+            <td class="px-3 py-2 text-right ${r.audience > 0 && (wMin / r.audience) >= 20 ? "text-[var(--success)] font-semibold" : ""}">${perAud}</td>
+            <td class="px-3 py-2 text-right text-[var(--muted-foreground)]">${fol}</td>
+            <td class="px-3 py-2 text-right">${r.comments}</td>
+          </tr>
+        `;
+      }).join("");
+
+      renderChart();
+    }
+
+    function renderChart() {
+      const container = document.getElementById("main-chart");
+      const legend = document.getElementById("chart-legend");
+      const data = state.daily;
+      if (!data.length) return;
+
+      const W = Math.max(540, data.length * 64);
+      const H = 220;
+      const pad = { top: 22, right: 20, bottom: 34, left: 42 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      let maxVal = 1;
+      let series1 = [];
+      let series2 = null;
+      let unit = "";
+      let legendHtml = "";
+
+      if (activeMetric === "plays") {
+        series1 = data.map(r => r.plays || 0);
+        series2 = data.map(r => r.audience || 0);
+        maxVal = Math.max(4, ...series1, ...series2);
+        unit = "回";
+        legendHtml = `
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--chart-1)"></span>再生数</span>
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--chart-2)"></span>オーディエンス</span>
+        `;
+      } else if (activeMetric === "minutes") {
+        series1 = data.map(r => Number(((r.watchHours || 0) * 60).toFixed(1)));
+        series2 = data.map(r => r.audience > 0 ? Number((((r.watchHours || 0) * 60) / r.audience).toFixed(1)) : 0);
+        maxVal = Math.max(30, Math.ceil(Math.max(...series1, ...series2) / 5) * 5);
+        unit = "分";
+        legendHtml = `
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--chart-3)"></span>総視聴時間（分）</span>
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-full" style="background:var(--chart-4)"></span>1人あたり平均（分）</span>
+        `;
+      } else {
+        series1 = data.map(r => r.followers === null || r.followers === undefined ? null : Number(r.followers));
+        maxVal = Math.max(5, ...series1.filter(v => v !== null));
+        unit = "人";
+        legendHtml = `
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-full" style="background:var(--chart-5)"></span>フォロワー数（空白は集計遅延）</span>
+        `;
+      }
+
+      const stepX = plotW / data.length;
+      const yOf = v => pad.top + plotH - (v / maxVal) * plotH;
+
+      let grid = "";
+      const ticks = 4;
+      for (let i = 0; i <= ticks; i++) {
+        const v = (maxVal / ticks) * i;
+        const y = yOf(v);
+        grid += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" />`;
+        grid += `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">${Number.isInteger(v) ? v : v.toFixed(0)}</text>`;
+      }
+
+      let marks = "";
+      if (activeMetric === "plays") {
+        const bw = Math.min(20, stepX * 0.3);
+        data.forEach((r, i) => {
+          const cx = pad.left + stepX * i + stepX / 2;
+          const v1 = series1[i], v2 = series2[i];
+          marks += `<rect x="${cx - bw - 1}" y="${yOf(v1)}" width="${bw}" height="${Math.max(0, pad.top + plotH - yOf(v1))}" rx="3" fill="var(--chart-1)"><title>${r.date}: 再生 ${v1}</title></rect>`;
+          marks += `<rect x="${cx + 1}" y="${yOf(v2)}" width="${bw}" height="${Math.max(0, pad.top + plotH - yOf(v2))}" rx="3" fill="var(--chart-2)"><title>${r.date}: オーディエンス ${v2}</title></rect>`;
+          if (v1 > 0) marks += `<text x="${cx - bw / 2 - 1}" y="${yOf(v1) - 5}" text-anchor="middle" fill="var(--foreground)" font-size="12">${v1}</text>`;
+          marks += `<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${shortDate(r.date)}</text>`;
+        });
+      } else if (activeMetric === "minutes") {
+        const bw = Math.min(28, stepX * 0.45);
+        const pts = [];
+        data.forEach((r, i) => {
+          const cx = pad.left + stepX * i + stepX / 2;
+          const v1 = series1[i], v2 = series2[i];
+          marks += `<rect x="${cx - bw / 2}" y="${yOf(v1)}" width="${bw}" height="${Math.max(0, pad.top + plotH - yOf(v1))}" rx="4" fill="var(--chart-3)" opacity="0.85"><title>${r.date}: 総視聴 ${v1}分</title></rect>`;
+          if (v1 > 0) marks += `<text x="${cx}" y="${yOf(v1) - 5}" text-anchor="middle" fill="var(--foreground)" font-size="12">${v1}</text>`;
+          if (v2 > 0) pts.push({ cx, y: yOf(v2), v: v2, d: r.date });
+          marks += `<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${shortDate(r.date)}</text>`;
+        });
+        if (pts.length > 1) {
+          marks += `<polyline fill="none" stroke="var(--chart-4)" stroke-width="2.5" points="${pts.map(p => `${p.cx},${p.y}`).join(" ")}" />`;
+        }
+        pts.forEach(p => {
+          marks += `<circle cx="${p.cx}" cy="${p.y}" r="4" fill="var(--chart-4)"><title>${p.d}: 1人平均 ${p.v}分</title></circle>`;
+        });
+      } else {
+        const pts = [];
+        data.forEach((r, i) => {
+          const cx = pad.left + stepX * i + stepX / 2;
+          const v = series1[i];
+          if (v !== null) pts.push({ cx, y: yOf(v), v, d: r.date });
+          marks += `<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${shortDate(r.date)}</text>`;
+        });
+        if (pts.length > 1) {
+          marks += `<polyline fill="none" stroke="var(--chart-5)" stroke-width="2.5" points="${pts.map(p => `${p.cx},${p.y}`).join(" ")}" />`;
+        }
+        pts.forEach(p => {
+          marks += `<circle cx="${p.cx}" cy="${p.y}" r="4.5" fill="var(--chart-5)"><title>${p.d}: フォロワー ${p.v}人</title></circle>`;
+          marks += `<text x="${p.cx}" y="${p.y - 9}" text-anchor="middle" fill="var(--foreground)" font-size="12">${p.v}</text>`;
+        });
+      }
+
+      container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" style="min-width:${Math.min(W, 480)}px;">${grid}${marks}</svg>`;
+      legend.innerHTML = legendHtml;
+    }
+
+    document.querySelectorAll(".metric-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeMetric = btn.dataset.metric;
+        document.querySelectorAll(".metric-btn").forEach(b => {
+          b.className = "metric-btn px-2.5 py-1 rounded-full transition " + (b === btn ? "pill-active" : "pill-idle");
+        });
+        renderChart();
+      });
+    });
+
+    // ===== Improvements =====
+    function cycleStatus(st) {
+      return st === "未着手" ? "進行中" : st === "進行中" ? "完了" : "未着手";
+    }
+    function statusBadgeClass(st) {
+      if (st === "完了") return "text-[var(--success)] border-[var(--success)]";
+      if (st === "進行中") return "text-[var(--warning)] border-[var(--warning)]";
+      return "text-[var(--muted-foreground)] border-[var(--border)]";
+    }
+    function renderImprovements() {
+      const done = state.improvements.filter(i => i.status === "完了").length;
+      document.getElementById("badge-imp").textContent = `${done}/${state.improvements.length}`;
+      document.getElementById("imp-progress").textContent = `完了 ${done} / 全 ${state.improvements.length} 件`;
+
+      const list = activeImpFilter === "all"
+        ? state.improvements
+        : state.improvements.filter(i => i.cat === activeImpFilter);
+
+      document.getElementById("imp-list").innerHTML = list.map(i => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">${esc(i.cat)}</span>
+              <span class="px-2 py-0.5 rounded border ${i.priority === "高" ? "text-[var(--error)] border-[var(--error)]" : "text-[var(--muted-foreground)] border-[var(--border)]"}">優先: ${esc(i.priority)}</span>
+              <span class="text-[var(--muted-foreground)]">担当: ${esc(i.owner)}</span>
+            </div>
+            <div class="text-sm font-semibold ${i.status === "完了" ? "line-through opacity-70" : ""}">${esc(i.title)}</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(i.detail)}</p>
+          </div>
+          <button data-imp-id="${esc(i.id)}" class="imp-status-btn shrink-0 text-xs font-medium px-3 py-1.5 rounded-lg border bg-[var(--background)] hover:opacity-85 transition ${statusBadgeClass(i.status)}">
+            ${esc(i.status)} ↻
+          </button>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".imp-status-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = state.improvements.find(x => x.id === btn.dataset.impId);
+          if (item) {
+            item.status = cycleStatus(item.status);
+            saveState();
+            renderImprovements();
+          }
+        });
+      });
+    }
+    document.querySelectorAll(".imp-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeImpFilter = btn.dataset.impFilter;
+        document.querySelectorAll(".imp-filter-btn").forEach(b => {
+          b.className = "imp-filter-btn px-2.5 py-1 rounded-full " + (b === btn ? "pill-active" : "pill-idle");
+        });
+        renderImprovements();
+      });
+    });
+
+    // ===== Comments =====
+    function renderComments() {
+      document.getElementById("badge-cmt").textContent = state.comments.length;
+      const list = activeCmtFilter === "all"
+        ? state.comments
+        : state.comments.filter(c => c.cat === activeCmtFilter);
+
+      const el = document.getElementById("comment-list");
+      if (!list.length) {
+        el.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">該当するコメントはまだありません。上のフォームから追加できます。</div>`;
+        return;
+      }
+      el.innerHTML = list.map(c => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-start justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="font-semibold px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">${esc(c.ep)}</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">${esc(c.cat)}</span>
+              <span class="text-[var(--muted-foreground)]">${esc(c.author || "匿名")}・${esc(c.date || "")}</span>
+            </div>
+            <p class="text-xs leading-relaxed">${esc(c.text)}</p>
+          </div>
+          <button data-del-cmt="${esc(c.id)}" class="del-cmt-btn shrink-0 text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-2 py-1">削除</button>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".del-cmt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.comments = state.comments.filter(c => c.id !== btn.dataset.delCmt);
+          saveState();
+          renderComments();
+        });
+      });
+    }
+
+    document.getElementById("comment-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const text = document.getElementById("cmt-text").value.trim();
+      if (!text) return;
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}/${now.getMonth() + 1}/${now.getDate()}`;
+      state.comments.unshift({
+        id: "cmt-" + Date.now(),
+        ep: document.getElementById("cmt-ep").value,
+        cat: document.getElementById("cmt-cat").value,
+        author: document.getElementById("cmt-author").value.trim() || "メモ",
+        text,
+        date: dateStr
+      });
+      document.getElementById("cmt-text").value = "";
+      saveState();
+      renderComments();
+    });
+
+    document.querySelectorAll(".cmt-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCmtFilter = btn.dataset.cmtFilter;
+        document.querySelectorAll(".cmt-filter-btn").forEach(b => {
+          b.className = "cmt-filter-btn px-2.5 py-1 rounded-full " + (b === btn ? "pill-active" : "pill-idle");
+        });
+        renderComments();
+      });
+    });
+
+    // ===== CSV Parsing & Import =====
+    function parseCSV(text) {
+      const clean = text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      const rows = [];
+      let row = [], field = "", inQ = false;
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i], nx = clean[i + 1];
+        if (inQ) {
+          if (ch === '"' && nx === '"') { field += '"'; i++; }
+          else if (ch === '"') inQ = false;
+          else field += ch;
+        } else {
+          if (ch === '"') inQ = true;
+          else if (ch === ",") { row.push(field); field = ""; }
+          else if (ch === "\n") { row.push(field); if (row.some(c => c !== "")) rows.push(row); row = []; field = ""; }
+          else field += ch;
+        }
+      }
+      if (field !== "" || row.length) { row.push(field); if (row.some(c => c !== "")) rows.push(row); }
+      return rows;
+    }
+
+    async function handleFiles(files) {
+      const statusEl = document.getElementById("import-status");
+      const map = new Map(state.daily.map(r => [r.date, { ...r }]));
+      const loaded = [];
+      let newEpisodes = null;
+
+      for (const file of files) {
+        const text = await file.text();
+        const rows = parseCSV(text);
+        if (rows.length < 2) continue;
+        const header = rows[0].join(",");
+
+        if (header.includes("再生数 (Spotify)")) {
+          // Performance CSV
+          for (const r of rows.slice(1)) {
+            const date = r[0];
+            if (!date) continue;
+            const cur = map.get(date) || { date, plays: 0, spotifyPlays: 0, otherPlays: 0, audience: 0, watchHours: 0, avgHours: 0, comments: 0, followers: null };
+            cur.plays = Number(r[1] || 0);
+            cur.spotifyPlays = Number(r[2] || 0);
+            cur.otherPlays = Number(r[3] || 0);
+            cur.audience = Number(r[4] || 0);
+            map.set(date, cur);
+          }
+          loaded.push(`Performance: ${file.name}`);
+        } else if (header.includes("視聴時間 (時間)")) {
+          // Engagement CSV
+          for (const r of rows.slice(1)) {
+            const date = r[0];
+            if (!date) continue;
+            const cur = map.get(date) || { date, plays: 0, spotifyPlays: 0, otherPlays: 0, audience: 0, watchHours: 0, avgHours: 0, comments: 0, followers: null };
+            cur.watchHours = Number(r[1] || 0);
+            cur.avgHours = Number(r[2] || 0);
+            cur.comments = Number(r[3] || 0);
+            cur.followers = (r[4] === undefined || r[4] === "") ? null : Number(r[4]);
+            map.set(date, cur);
+          }
+          loaded.push(`Engagement: ${file.name}`);
+        } else if (header.includes("エピソード名")) {
+          newEpisodes = rows.slice(1).map(r => ({
+            title: r[0] || "",
+            pubDate: r[1] || "",
+            plays: Number(r[3] || 0),
+            lengthMin: 28.73
+          }));
+          loaded.push(`TrendsChart: ${file.name}`);
+        }
+      }
+
+      if (loaded.length) {
+        const sorted = Array.from(map.values())
+          .sort((a, b) => new Date(a.date) - new Date(b.date));
+        // Trim leading all-zero days before first active day
+        const firstActiveIdx = sorted.findIndex(r => r.plays > 0 || r.watchHours > 0 || (r.followers && r.followers > 0));
+        state.daily = firstActiveIdx >= 0 ? sorted.slice(firstActiveIdx) : sorted;
+        if (newEpisodes && newEpisodes.length) state.episodes = newEpisodes;
+        const dates = state.daily;
+        state.sourceNote = `${dates[0]?.date || ""}〜${dates[dates.length - 1]?.date || ""}（CSV取込更新）`;
+        saveState();
+        renderOverview();
+        statusEl.innerHTML = `<span class="text-[var(--success)] font-medium">読み込み完了：</span>${loaded.map(esc).join(" / ")}`;
+      } else {
+        statusEl.innerHTML = `<span class="text-[var(--warning)]">対応するSpotify CSVヘッダーが見つかりませんでした。</span>`;
+      }
+    }
+
+    const fileInput = document.getElementById("csv-file-input");
+    fileInput.addEventListener("change", e => handleFiles(e.target.files));
+    const dz = document.getElementById("drop-zone");
+    dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("border-[var(--primary)]"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("border-[var(--primary)]"));
+    dz.addEventListener("drop", e => {
+      e.preventDefault();
+      dz.classList.remove("border-[var(--primary)]");
+      handleFiles(e.dataTransfer.files);
+    });
+
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "inusemi_dashboard_backup.json";
+      a.click();
+    });
+
+    document.getElementById("btn-reset-data").addEventListener("click", () => {
+      if (!confirm("保存したコメントや進捗を初期データへ戻しますか？")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      renderOverview();
+      renderImprovements();
+      renderComments();
+      document.getElementById("import-status").textContent = "初期データへ戻しました。";
+    });
+
+    // Live theme redraw
+    window.addEventListener("themechange", () => renderChart());
+
+    // Initial Render
+    renderOverview();
+    renderImprovements();
+    renderComments();
+  </script>
+</body>
+</html>
