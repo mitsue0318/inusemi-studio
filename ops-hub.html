@@ -114,7 +114,6 @@
             <h2 class="text-base sm:text-lg font-bold">⏱️ ライブ収録台本（タイマー連動）</h2>
             <p class="text-xs text-[var(--muted-foreground)]">「💡 ネタ帳＆台本」でチェックしたネタが第1〜3部に自動反映されます。経過時間に合わせて <span class="font-bold text-[var(--primary)]">NOW</span> が移動します。</p>
           </div>
-          <a href="./recording-dashboard.html" class="min-h-[44px] px-3 inline-flex items-center rounded-lg border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)]">ep001/002詳細台本 ↗</a>
         </div>
       </div>
       <div id="liveScriptBlocks" class="space-y-3"></div>
@@ -333,9 +332,11 @@
     const STAGES = ["企画中", "収録済", "編集中", "試聴待ち", "予約済", "🟢 公開済"];
     const DEFAULT_PIPELINE = [
       { id: "ep000", title: "#0 パイロット版（Xスペース）", date: "2026-12-14 (済)", stage: "🟢 公開済" },
-      { id: "ep001", title: "#1 第1回本収録（v13）", date: "2026-12-23 (水)", stage: "試聴待ち" },
-      { id: "ep002", title: "#2 第2回本収録（v8）", date: "2026-12-30 (水)", stage: "試聴待ち" },
-      { id: "ep003", title: "#3 年明け初回（金曜固定開始）", date: "2027-01-08 (金)", stage: "企画中" }
+      { id: "ep001", title: "#1 第1回本収録（v13・86世代＆カネタのラー油）", date: "2026-12-23 (水)", stage: "試聴待ち" },
+      { id: "ep002", title: "#2 第2回本収録（v8・こどおじ＆本命チョコ）", date: "2026-12-30 (水)", stage: "試聴待ち" },
+      { id: "ep003", title: "#3 年明け初回（金曜固定スタート）", date: "2027-01-08 (金)", stage: "企画中" },
+      { id: "ep004", title: "#4 本収録（予定）", date: "2027-01-15 (金)", stage: "企画中" },
+      { id: "ep005", title: "#5 本収録（予定）", date: "2027-01-22 (金)", stage: "企画中" }
     ];
     let pipeline = JSON.parse(localStorage.getItem(PIPE_KEY) || "null") || DEFAULT_PIPELINE;
 
