@@ -64,6 +64,7 @@
       <!-- Filter Pills -->
       <div class="flex items-center gap-1.5 overflow-x-auto">
         <button type="button" data-filter="all" class="sched-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)]">すべて (<span id="cntAll">0</span>)</button>
+        <button type="button" data-filter="edited" class="sched-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">✅ 編集済</button>
         <button type="button" data-filter="upcoming" class="sched-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">未公開のみ</button>
         <button type="button" data-filter="published" class="sched-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">公開済</button>
       </div>
@@ -87,7 +88,7 @@
     if (window.ResizeObserver) new ResizeObserver(syncHeader).observe(headerEl);
 
     const STORAGE_KEY = "inusemi_schedule_part1_v1";
-    const STATUS_OPTIONS = ["🟢 公開済", "🟡 試聴待ち", "🔵 編集中", "🎙️ 収録済", "⚪ 仮案"];
+    const STATUS_OPTIONS = ["🟢 公開済", "✅ 編集済", "🟡 試聴待ち", "🔵 編集中", "🎙️ 収録済", "⚪ 仮案"];
 
     // episodes/README.md (ep000〜ep010) 準拠の第1部テーマ＋放送予定日
     const DEFAULT_EPISODES = [
@@ -129,12 +130,14 @@
       document.getElementById("cntAll").textContent = episodes.length;
       const list = episodes.filter(ep => {
         if (currentFilter === "published") return ep.status.includes("公開済");
+        if (currentFilter === "edited") return ep.status.includes("編集済");
         if (currentFilter === "upcoming") return !ep.status.includes("公開済");
         return true;
       });
 
       document.getElementById("scheduleList").innerHTML = list.map(ep => {
         const idx = episodes.findIndex(x => x.num === ep.num);
+        const isEdited = ep.status === "✅ 編集済";
         return `
         <article class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 sm:p-4 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -142,7 +145,12 @@
               <span class="px-2 py-0.5 rounded-md bg-[var(--secondary)] text-xs font-extrabold tabular-nums">#${ep.num}</span>
               <span class="text-xs font-mono tabular-nums font-semibold text-[var(--muted-foreground)]">${esc(ep.date)} (${esc(ep.day)})</span>
             </div>
-            <div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-edited-idx="${idx}" aria-pressed="${isEdited ? "true" : "false"}" class="edited-btn min-h-[44px] px-2.5 rounded-lg text-xs font-bold border transition active:scale-95 ${
+                isEdited ? "bg-[var(--success)] text-white border-[var(--success)]" : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"
+              }">
+                ${isEdited ? "✅ 編集済み" : "編集済にする"}
+              </button>
               <label for="st-${idx}" class="sr-only">ステータス</label>
               <select id="st-${idx}" data-idx="${idx}" class="status-sel min-h-[44px] px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-bold">
                 ${STATUS_OPTIONS.map(s => `<option value="${s}" ${ep.status === s ? "selected" : ""}>${s}</option>`).join("")}
@@ -156,10 +164,20 @@
         </article>`;
       }).join("");
 
+      document.querySelectorAll(".edited-btn").forEach(btn => {
+        btn.addEventListener("click", e => {
+          const i = Number(e.currentTarget.dataset.editedIdx);
+          episodes[i].status = episodes[i].status === "✅ 編集済" ? "🟡 試聴待ち" : "✅ 編集済";
+          save();
+          render();
+        });
+      });
+
       document.querySelectorAll(".status-sel").forEach(sel => {
         sel.addEventListener("change", e => {
           episodes[Number(e.target.dataset.idx)].status = e.target.value;
           save();
+          render();
         });
       });
 
