@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>犬蝉 Studio | 公開逆算・進捗ガントチャート</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script>
+    (function () {
+      function applyTheme() {
+        const root = document.documentElement;
+        const isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const tokens = isDark ? {
+          "--background": "#0b0f19",
+          "--card": "#161f30",
+          "--border": "#334155",
+          "--foreground": "#f8fafc",
+          "--muted-foreground": "#94a3b8",
+          "--primary": "#3b82f6",
+          "--primary-foreground": "#ffffff",
+          "--secondary": "#1e293b",
+          "--secondary-foreground": "#f1f5f9",
+          "--success": "#22c55e",
+          "--warning": "#f59e0b",
+          "--error": "#ef4444"
+        } : {
+          "--background": "#f8fafc",
+          "--card": "#ffffff",
+          "--border": "#cbd5e1",
+          "--foreground": "#0f172a",
+          "--muted-foreground": "#475569",
+          "--primary": "#0052cc",
+          "--primary-foreground": "#ffffff",
+          "--secondary": "#e2e8f0",
+          "--secondary-foreground": "#0f172a",
+          "--success": "#15803d",
+          "--warning": "#b45309",
+          "--error": "#b91c1c"
+        };
+        Object.entries(tokens).forEach(([k, v]) => root.style.setProperty(k, v));
+      }
+      applyTheme();
+      if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+    })();
+  </script>
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <header id="fixedHeader" class="fixed top-0 inset-x-0 z-50 border-b border-[var(--border)] shadow-sm" style="background-color: var(--background);">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 py-2.5 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0 flex items-center gap-2">
+          <a href="./index.html" class="min-h-[44px] px-2.5 inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[var(--primary)] shrink-0">
+            ← 一覧
+          </a>
+          <div class="min-w-0 flex items-center gap-1.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">📊 GANTT</span>
+            <h1 class="text-sm sm:text-base font-bold truncate">公開逆算・進捗管理</h1>
+          </div>
+        </div>
+        <button id="resetBtn" type="button" class="min-h-[44px] px-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold shrink-0">↺ 初期化</button>
+      </div>
+
+      <!-- Episode Pills -->
+      <div id="epTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="max-w-3xl mx-auto px-3 sm:px-5 pb-20 space-y-5">
+    <!-- Selected Episode Summary -->
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div id="epDateLine" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">-</div>
+          <h2 id="epTitle" class="text-base sm:text-lg font-bold">-</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="countdownBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--secondary)] tabular-nums">-</span>
+          <span id="progressBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] tabular-nums">0/6</span>
+        </div>
+      </div>
+
+      <!-- Gantt Header Axis (D-7 to D-0) -->
+      <div class="pt-1">
+        <div class="grid grid-cols-8 gap-1 text-center text-[10px] font-mono tabular-nums text-[var(--muted-foreground)] pb-1 border-b border-[var(--border)]" id="ganttAxis"></div>
+      </div>
+
+      <!-- Gantt Rows -->
+      <div id="ganttRows" class="space-y-2.5"></div>
+    </section>
+
+    <!-- All Episodes Cross Overview -->
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+      <h2 class="text-sm sm:text-base font-bold">🗂️ 全エピソード進捗サマリー</h2>
+      <div id="allSummaryList" class="space-y-2"></div>
+    </section>
+  </main>
+
+  <script>
+    const headerEl = document.getElementById("fixedHeader");
+    const mainEl = document.getElementById("mainContent");
+    function syncHeader() { mainEl.style.paddingTop = (headerEl.offsetHeight + 14) + "px"; }
+    syncHeader();
+    if (window.ResizeObserver) new ResizeObserver(syncHeader).observe(headerEl);
+
+    const STORAGE_KEY = "inusemi_progress_gantt_v1";
+    const STATES = ["⚪ 未着手", "🔵 進行中", "🟡 確認待ち", "✅ 完了"];
+
+    // 公開日(D-0)から7日前(D-7)までの逆算テンプレート
+    const TASK_DEFS = [
+      { key: "plan",   room: "総合戦略室",     label: "企画・テーマ確定",       startOffset: -7, endOffset: -5 },
+      { key: "rec",    room: "収録",           label: "本収録（音声素材）",     startOffset: -5, endOffset: -4 },
+      { key: "edit",   room: "音声編集室",     label: "音声編集・ShowNotes",    startOffset: -4, endOffset: -2 },
+      { key: "short",  room: "クリエイティブ室", label: "ショート動画・サムネ",   startOffset: -3, endOffset: -1 },
+      { key: "sns",    room: "SNS投稿室",      label: "告知文・予約準備",       startOffset: -1, endOffset: -1 },
+      { key: "pub",    room: "総合・SNS",      label: "Spotify公開・告知投稿",  startOffset:  0, endOffset:  0 }
+    ];
+
+    const DEFAULT_DATA = [
+      {
+        id: "ep001",
+        label: "#1 (12/23 水)",
+        title: "#1 第1回本収録（86世代・ダサいおじさん予防）",
+        releaseDate: "2026-12-23",
+        tasks: {
+          plan: "✅ 完了",
+          rec: "✅ 完了",
+          edit: "🟡 確認待ち",
+          short: "🟡 確認待ち",
+          sns: "✅ 完了",
+          pub: "⚪ 未着手"
+        }
+      },
+      {
+        id: "ep002",
+        label: "#2 (12/30 水)",
+        title: "#2 第2回本収録（同窓会・本命チョコ・終活）",
+        releaseDate: "2026-12-30",
+        tasks: {
+          plan: "✅ 完了",
+          rec: "✅ 完了",
+          edit: "🟡 確認待ち",
+          short: "✅ 完了",
+          sns: "⚪ 未着手",
+          pub: "⚪ 未着手"
+        }
+      },
+      {
+        id: "ep003",
+        label: "#3 (1/8 金)",
+        title: "#3 年明け初回（AIはどこまで使える？）",
+        releaseDate: "2027-01-08",
+        tasks: {
+          plan: "🔵 進行中",
+          rec: "⚪ 未着手",
+          edit: "⚪ 未着手",
+          short: "⚪ 未着手",
+          sns: "⚪ 未着手",
+          pub: "⚪ 未着手"
+        }
+      },
+      {
+        id: "ep004",
+        label: "#4 (1/15 金)",
+        title: "#4 1986年生まれという世代の生きづらさと強み",
+        releaseDate: "2027-01-15",
+        tasks: {
+          plan: "⚪ 未着手",
+          rec: "⚪ 未着手",
+          edit: "⚪ 未着手",
+          short: "⚪ 未着手",
+          sns: "⚪ 未着手",
+          pub: "⚪ 未着手"
+        }
+      }
+    ];
+
+    let episodes = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_DATA;
+    let selectedIdx = 0;
+
+    function esc(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(episodes));
+    }
+
+    function addDays(dateStr, offset) {
+      const d = new Date(dateStr + "T00:00:00");
+      d.setDate(d.getDate() + offset);
+      return `${d.getMonth() + 1}/${d.getDate()}`;
+    }
+
+    function daysUntil(dateStr) {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const target = new Date(dateStr + "T00:00:00");
+      return Math.round((target - today) / 86400000);
+    }
+
+    function barColor(status) {
+      if (status.includes("完了")) return "var(--success)";
+      if (status.includes("確認待ち")) return "var(--warning)";
+      if (status.includes("進行中")) return "var(--primary)";
+      return "var(--border)";
+    }
+
+    function render() {
+      // Tabs
+      document.getElementById("epTabs").innerHTML = episodes.map((ep, i) => {
+        const active = i === selectedIdx;
+        return `<button type="button" data-ep-idx="${i}" class="min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap transition ${
+          active ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--secondary)] text-[var(--secondary-foreground)]"
+        }">${esc(ep.label)}</button>`;
+      }).join("");
+      document.querySelectorAll("[data-ep-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedIdx = Number(btn.dataset.epIdx);
+          render();
+        });
+      });
+
+      const ep = episodes[selectedIdx];
+      const diff = daysUntil(ep.releaseDate);
+      const doneCnt = TASK_DEFS.filter(t => (ep.tasks[t.key] || "").includes("完了")).length;
+
+      document.getElementById("epDateLine").textContent = `公開予定日: ${ep.releaseDate}（公開日から7日前〜当日の逆算スケジュール）`;
+      document.getElementById("epTitle").textContent = ep.title;
+      document.getElementById("countdownBadge").textContent =
+        diff > 0 ? `公開まであと ${diff}日` : diff === 0 ? "🔥 本日公開" : `${-diff}日経過`;
+      document.getElementById("progressBadge").textContent = `${doneCnt} / ${TASK_DEFS.length} 完了`;
+
+      // Axis (-7 to 0)
+      const offsets = [-7, -6, -5, -4, -3, -2, -1, 0];
+      document.getElementById("ganttAxis").innerHTML = offsets.map(off => {
+        const isToday = daysUntil(ep.releaseDate) === -off;
+        return `<div class="${isToday ? "font-black text-[var(--primary)]" : ""}">
+          <div>${off === 0 ? "公開" : `D${off}`}</div>
+          <div>${addDays(ep.releaseDate, off)}</div>
+        </div>`;
+      }).join("");
+
+      // Rows
+      document.getElementById("ganttRows").innerHTML = TASK_DEFS.map(t => {
+        const st = ep.tasks[t.key] || "⚪ 未着手";
+        const color = barColor(st);
+        const cells = offsets.map(off => {
+          const inSpan = off >= t.startOffset && off <= t.endOffset;
+          const isStart = off === t.startOffset;
+          const isEnd = off === t.endOffset;
+          const rad = `${isStart ? "rounded-l-md" : ""} ${isEnd ? "rounded-r-md" : ""}`;
+          return `<div class="h-3.5 ${inSpan ? rad : "bg-[var(--secondary)]/40 rounded-sm"}" style="${inSpan ? `background:${color}` : ""}"></div>`;
+        }).join("");
+
+        return `<div class="rounded-xl border border-[var(--border)] p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[var(--secondary)] shrink-0">${esc(t.room)}</span>
+                <span class="text-xs sm:text-sm font-bold truncate">${esc(t.label)}</span>
+              </div>
+            </div>
+            <button type="button" data-task-key="${t.key}" class="task-cycle-btn min-h-[36px] px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-bold whitespace-nowrap active:scale-95 transition">
+              ${esc(st)}
+            </button>
+          </div>
+          <div class="grid grid-cols-8 gap-1 items-center">${cells}</div>
+        </div>`;
+      }).join("");
+
+      document.querySelectorAll(".task-cycle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.taskKey;
+          const cur = ep.tasks[key] || STATES[0];
+          const next = STATES[(STATES.indexOf(cur) + 1) % STATES.length];
+          ep.tasks[key] = next;
+          save();
+          render();
+        });
+      });
+
+      // Cross-episode summary
+      document.getElementById("allSummaryList").innerHTML = episodes.map((item, idx) => {
+        const dCnt = TASK_DEFS.filter(t => (item.tasks[t.key] || "").includes("完了")).length;
+        const dots = TASK_DEFS.map(t => `<span class="flex-1 h-2 rounded-full" style="background:${barColor(item.tasks[t.key] || "")}"></span>`).join("");
+        return `<button type="button" data-jump-idx="${idx}" class="w-full text-left rounded-xl border border-[var(--border)] p-3 space-y-1.5 hover:border-[var(--primary)] transition">
+          <div class="flex items-center justify-between gap-2 text-xs font-bold">
+            <span class="truncate">${esc(item.title)}</span>
+            <span class="shrink-0 tabular-nums text-[var(--muted-foreground)]">${esc(item.releaseDate)} (${dCnt}/${TASK_DEFS.length})</span>
+          </div>
+          <div class="flex gap-1">${dots}</div>
+        </button>`;
+      }).join("");
+
+      document.querySelectorAll("[data-jump-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedIdx = Number(btn.dataset.jumpIdx);
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      episodes = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      save();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
