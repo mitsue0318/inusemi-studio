@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>犬蝉 Studio | 番組運営スタジオ（配信・ネタ帳・SNS・収録チェック）</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script>
+    (function () {
+      function applyTheme() {
+        const root = document.documentElement;
+        const isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const tokens = isDark ? {
+          "--background": "#0b0f19",
+          "--content": "#111827",
+          "--card": "#161f30",
+          "--border": "#334155",
+          "--foreground": "#f8fafc",
+          "--muted-foreground": "#94a3b8",
+          "--primary": "#3b82f6",
+          "--primary-foreground": "#ffffff",
+          "--secondary": "#1e293b",
+          "--secondary-foreground": "#f1f5f9",
+          "--success": "#22c55e",
+          "--warning": "#f59e0b",
+          "--error": "#ef4444"
+        } : {
+          "--background": "#f8fafc",
+          "--content": "#f1f5f9",
+          "--card": "#ffffff",
+          "--border": "#cbd5e1",
+          "--foreground": "#0f172a",
+          "--muted-foreground": "#475569",
+          "--primary": "#0052cc",
+          "--primary-foreground": "#ffffff",
+          "--secondary": "#e2e8f0",
+          "--secondary-foreground": "#0f172a",
+          "--success": "#15803d",
+          "--warning": "#b45309",
+          "--error": "#b91c1c"
+        };
+        Object.entries(tokens).forEach(([k, v]) => root.style.setProperty(k, v));
+      }
+      applyTheme();
+      if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+    })();
+  </script>
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Fixed Header -->
+  <header id="fixedHeader" class="fixed top-0 inset-x-0 z-50 border-b border-[var(--border)] shadow-sm" style="background-color: var(--background);">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 py-2.5 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0 flex items-center gap-2">
+          <a href="./index.html" class="min-h-[44px] px-2.5 inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[var(--primary)] shrink-0">
+            ← 一覧
+          </a>
+          <div class="min-w-0 flex items-center gap-1.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">🛠️ OPS HUB</span>
+            <h1 class="text-sm sm:text-base font-bold truncate">番組運営スタジオ</h1>
+          </div>
+        </div>
+        <span id="toastMsg" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--success)] text-white shrink-0">コピーしました</span>
+      </div>
+
+      <!-- Tabs -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label="運営ツールタブ">
+        <button type="button" role="tab" data-tab="schedule" aria-selected="true" class="ops-tab-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)]">🗓️ 配信＆進捗</button>
+        <button type="button" role="tab" data-tab="topics" aria-selected="false" class="ops-tab-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">💡 ネタ帳＆台本</button>
+        <button type="button" role="tab" data-tab="sns" aria-selected="false" class="ops-tab-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">📣 ShowNotes＆SNS</button>
+        <button type="button" role="tab" data-tab="preflight" aria-selected="false" class="ops-tab-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">🎙️ 収録前チェック</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent" class="max-w-3xl mx-auto px-3 sm:px-5 pb-20 space-y-5">
+
+    <!-- TAB 1: Release Schedule & Pipeline -->
+    <section id="panel-schedule" class="ops-panel space-y-4">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">🗓️ 配信カレンダー＆制作パイプライン</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">年内（2026年12月）は<strong>水曜</strong>、年明け（2027年1月〜）は<strong>金曜</strong>固定。状態は端末に自動保存。</p>
+          </div>
+          <button id="addEpisodeBtn" type="button" class="min-h-[44px] px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">＋ 次回エピソード追加</button>
+        </div>
+        <div id="episodePipelineList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Pre-Release QA Checklist -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-bold">✅ 公開前 最終QAチェックリスト</h3>
+          <button id="resetReleaseQaBtn" type="button" class="min-h-[44px] px-3 rounded-lg border border-[var(--border)] text-xs font-semibold">リセット</button>
+        </div>
+        <div id="releaseQaList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Topic Backlog & Agenda Builder -->
+    <section id="panel-topics" class="hidden ops-panel space-y-4">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+        <h2 class="text-base sm:text-lg font-bold">💡 ネタ帳（トピックバックログ）</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">思いついたネタをスマホで即ストック。チェックしたネタから「次回収録アジェンダ」を自動生成できます。</p>
+
+        <form id="addTopicForm" class="space-y-2.5 pt-1">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label for="topicPart" class="block text-xs font-bold mb-1">コーナー区分</label>
+              <select id="topicPart" class="w-full min-h-[44px] px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold">
+                <option value="第1部：メイン">第1部：メインテーマ</option>
+                <option value="第2部：おすすめ">第2部：おすすめ紹介</option>
+                <option value="第3部：AI楽曲お題">第3部：ショートチューンお題</option>
+              </select>
+            </div>
+            <div>
+              <label for="topicCategory" class="block text-xs font-bold mb-1">ジャンル</label>
+              <select id="topicCategory" class="w-full min-h-[44px] px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold">
+                <option value="86世代・生き方">86世代・生き方</option>
+                <option value="サウナ・温浴">サウナ・温浴</option>
+                <option value="AI・テック">AI・テック</option>
+                <option value="食・グルメ">食・グルメ</option>
+                <option value="音楽・カルチャー">音楽・カルチャー</option>
+                <option value="人間関係・心理">人間関係・心理</option>
+              </select>
+            </div>
+            <div>
+              <label for="topicOwner" class="block text-xs font-bold mb-1">提案者</label>
+              <select id="topicOwner" class="w-full min-h-[44px] px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold">
+                <option value="共通">共通</option>
+                <option value="やのしん">やのしん</option>
+                <option value="ミツエ">ミツエ</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <div class="flex-1">
+              <label for="topicText" class="sr-only">ネタ内容</label>
+              <input id="topicText" type="text" required placeholder="例：40代から始める新しい趣味、サバゲー行ってみたい話" class="w-full min-h-[44px] px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm" />
+            </div>
+            <button type="submit" class="min-h-[44px] px-4 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shrink-0">追加</button>
+          </div>
+        </form>
+
+        <!-- Filter -->
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <button type="button" data-topic-filter="all" class="topic-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">未消化すべて</button>
+          <button type="button" data-topic-filter="第1部：メイン" class="topic-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">第1部</button>
+          <button type="button" data-topic-filter="第2部：おすすめ" class="topic-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">第2部</button>
+          <button type="button" data-topic-filter="第3部：AI楽曲お題" class="topic-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">第3部</button>
+          <button type="button" data-topic-filter="done" class="topic-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">収録済み</button>
+        </div>
+
+        <div id="topicList" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Agenda Builder -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-bold">📝 選択ネタから収録台本（Markdown）を生成</h3>
+          <button id="copyAgendaBtn" type="button" class="min-h-[44px] px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">コピー</button>
+        </div>
+        <textarea id="agendaOutput" rows="8" readonly class="w-full p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-mono leading-relaxed"></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 3: Show Notes & SNS Post Generator -->
+    <section id="panel-sns" class="hidden ops-panel space-y-4">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+        <h2 class="text-base sm:text-lg font-bold">📣 Show Notes ＆ SNS告知ビルダー</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">エピソード番号・タイトル・見どころ・チャプターを入れると、Spotify概要欄・X（140字チェック付き）・Threads/Instagram告知を一括生成します。</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label for="snsEpNum" class="block text-xs font-bold mb-1">エピソード番号</label>
+            <input id="snsEpNum" type="text" value="#1" class="w-full min-h-[44px] px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-semibold" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="snsTitle" class="block text-xs font-bold mb-1">エピソードタイトル</label>
+            <input id="snsTitle" type="text" value="86世代おじさんの「ダサいおじさん予防論」と浜松カネタのラー油" class="w-full min-h-[44px] px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label for="snsHook" class="block text-xs font-bold mb-1">今回の聴きどころ（フック・1〜2行）</label>
+          <textarea id="snsHook" rows="2" class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm">「ダサいおじさん」にならないための境界線とは？浜松・カネタの絶品ラー油＆番組テーマ曲の裏話も！</textarea>
+        </div>
+
+        <div>
+          <label for="snsChapters" class="block text-xs font-bold mb-1">チャプター目次（1行1チャプター）</label>
+          <textarea id="snsChapters" rows="4" class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-mono">00:00 オープニング
+00:13 第1部：86世代の「ダサいおじさん」予防論
+29:15 第2部：おすすめ紹介（浜松・カネタのラー油）
+47:32 第3部：ショートチューン紹介</textarea>
+        </div>
+
+        <div>
+          <label for="snsSpotifyUrl" class="block text-xs font-bold mb-1">Spotify URL（公開後に貼り付け）</label>
+          <input id="snsSpotifyUrl" type="url" placeholder="https://open.spotify.com/episode/..." class="w-full min-h-[44px] px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm" />
+        </div>
+      </div>
+
+      <!-- Generated Outputs -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">
+        <!-- X -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold">𝕏 (Twitter) 告知文 <span id="xCharCount" class="ml-1 tabular-nums px-2 py-0.5 rounded bg-[var(--secondary)]">0 / 140</span></span>
+            <button type="button" data-copy-target="outX" class="copy-btn min-h-[44px] px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">X用をコピー</button>
+          </div>
+          <textarea id="outX" rows="5" class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs leading-relaxed"></textarea>
+        </div>
+
+        <!-- Threads / Instagram -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold">📱 Threads / Instagram 告知文</span>
+            <button type="button" data-copy-target="outIg" class="copy-btn min-h-[44px] px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">IG/Threads用をコピー</button>
+          </div>
+          <textarea id="outIg" rows="6" class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs leading-relaxed"></textarea>
+        </div>
+
+        <!-- Spotify Show Notes -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold">🎙️ Spotify 概要欄（Show Notes）</span>
+            <button type="button" data-copy-target="outSpotify" class="copy-btn min-h-[44px] px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">概要欄をコピー</button>
+          </div>
+          <textarea id="outSpotify" rows="8" class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs leading-relaxed"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Pre-flight Recording Checklist -->
+    <section id="panel-preflight" class="hidden ops-panel space-y-4">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">🎙️ 収録直前プリフライトチェック</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">`ep001`・`ep002` の分析教訓（ミツエMIC2ピーク音割れ等）を反映した必須ルーティン。</p>
+          </div>
+          <button id="resetPreflightBtn" type="button" class="min-h-[44px] px-3 rounded-lg border border-[var(--border)] text-xs font-semibold">リセット</button>
+        </div>
+        <div id="preflightList" class="space-y-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Fixed Header Padding
+    const headerEl = document.getElementById("fixedHeader");
+    const mainEl = document.getElementById("mainContent");
+    function syncHeader() { mainEl.style.paddingTop = (headerEl.offsetHeight + 16) + "px"; }
+    syncHeader();
+    if (window.ResizeObserver) new ResizeObserver(syncHeader).observe(headerEl);
+
+    function showToast(msg = "コピーしました") {
+      const t = document.getElementById("toastMsg");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 1800);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // Tab switching
+    document.querySelectorAll(".ops-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".ops-tab-btn").forEach(b => {
+          const active = b.dataset.tab === target;
+          b.setAttribute("aria-selected", active ? "true" : "false");
+          b.className = `ops-tab-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap ${
+            active ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--secondary)] text-[var(--secondary-foreground)]"
+          }`;
+        });
+        document.querySelectorAll(".ops-panel").forEach(p => {
+          p.classList.toggle("hidden", p.id !== "panel-" + target);
+        });
+      });
+    });
+
+    // --- TAB 1: Schedule & Pipeline ---
+    const PIPE_KEY = "inusemi_ops_pipeline_v1";
+    const STAGES = ["企画中", "収録済", "編集中", "試聴待ち", "予約済", "🟢 公開済"];
+    const DEFAULT_PIPELINE = [
+      { id: "ep000", title: "#0 パイロット版（Xスペース）", date: "2026-12-14 (済)", stage: "🟢 公開済" },
+      { id: "ep001", title: "#1 第1回本収録（v13）", date: "2026-12-23 (水)", stage: "試聴待ち" },
+      { id: "ep002", title: "#2 第2回本収録（v8）", date: "2026-12-30 (水)", stage: "試聴待ち" },
+      { id: "ep003", title: "#3 年明け初回（金曜固定開始）", date: "2027-01-08 (金)", stage: "企画中" }
+    ];
+    let pipeline = JSON.parse(localStorage.getItem(PIPE_KEY) || "null") || DEFAULT_PIPELINE;
+
+    function renderPipeline() {
+      localStorage.setItem(PIPE_KEY, JSON.stringify(pipeline));
+      document.getElementById("episodePipelineList").innerHTML = pipeline.map((ep, idx) => `
+        <div class="rounded-xl border border-[var(--border)] p-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${escapeHtml(ep.date)}</div>
+            <div class="text-sm font-bold truncate">${escapeHtml(ep.title)}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="stage-${idx}" class="sr-only">ステータス</label>
+            <select id="stage-${idx}" data-idx="${idx}" class="pipe-stage-sel min-h-[44px] px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-bold">
+              ${STAGES.map(st => `<option value="${st}" ${ep.stage === st ? "selected" : ""}>${st}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      `).join("");
+      document.querySelectorAll(".pipe-stage-sel").forEach(sel => {
+        sel.addEventListener("change", e => {
+          pipeline[Number(e.target.dataset.idx)].stage = e.target.value;
+          localStorage.setItem(PIPE_KEY, JSON.stringify(pipeline));
+          showToast("ステータス更新");
+        });
+      });
+    }
+
+    document.getElementById("addEpisodeBtn").addEventListener("click", () => {
+      const nextNum = pipeline.length;
+      const code = "ep" + String(nextNum).padStart(3, "0");
+      pipeline.push({ id: code, title: `#${nextNum} 本収録`, date: "金曜 18:00予定", stage: "企画中" });
+      renderPipeline();
+      showToast(`${code} を追加`);
+    });
+
+    // Release QA Checklist
+    const RQA_KEY = "inusemi_ops_release_qa_v1";
+    const RQA_ITEMS = [
+      "完成音声が -16.0 LUFS / -1.5 dBTP 準拠で書き出されている",
+      "Show Notes（チャプター時刻・固有名詞『国王プリン』『カネタ』等）が最終版と一致",
+      "Spotify Clips（1本版GTAハイライト動画・9:16）を添付した",
+      "Spotify予約公開は配信時刻の30〜60分前にセット済み（反映ラグ対策）",
+      "X・Threads・Instagram 告知文に #犬蝉 と Spotify URL を設定"
+    ];
+    let rqaState = JSON.parse(localStorage.getItem(RQA_KEY) || "{}");
+    function renderReleaseQa() {
+      document.getElementById("releaseQaList").innerHTML = RQA_ITEMS.map((txt, i) => `
+        <label class="min-h-[44px] flex items-center gap-3 p-2.5 rounded-xl border border-[var(--border)] cursor-pointer">
+          <input type="checkbox" data-rqa="${i}" ${rqaState[i] ? "checked" : ""} class="w-5 h-5 accent-[var(--primary)] shrink-0" />
+          <span class="text-xs sm:text-sm ${rqaState[i] ? "line-through opacity-60" : ""}">${escapeHtml(txt)}</span>
+        </label>
+      `).join("");
+      document.querySelectorAll("input[data-rqa]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          rqaState[cb.dataset.rqa] = cb.checked;
+          localStorage.setItem(RQA_KEY, JSON.stringify(rqaState));
+          renderReleaseQa();
+        });
+      });
+    }
+    document.getElementById("resetReleaseQaBtn").addEventListener("click", () => {
+      rqaState = {};
+      localStorage.setItem(RQA_KEY, "{}");
+      renderReleaseQa();
+    });
+
+    // --- TAB 2: Topic Backlog & Agenda Builder ---
+    const TOPIC_KEY = "inusemi_ops_topics_v1";
+    const DEFAULT_TOPICS = [
+      { id: 1, part: "第1部：メイン", cat: "86世代・生き方", owner: "共通", text: "氷河期とゆとりの狭間「1986年生まれ（プレッシャー世代）」特有の感覚", done: false, picked: false },
+      { id: 2, part: "第1部：メイン", cat: "86世代・生き方", owner: "共通", text: "40代から新しい趣味・カルチャーに手を出すコツ（サバゲー行ってみたい話）", done: false, picked: false },
+      { id: 3, part: "第1部：メイン", cat: "人間関係・心理", owner: "共通", text: "ブレインフォグと「脳のキャッシュクリア」（瞑想・SNSデトックス）", done: false, picked: false },
+      { id: 4, part: "第1部：メイン", cat: "人間関係・心理", owner: "共通", text: "初対面の直感センサー「懐に入れる人」と「防弾チョッキ着てる人」", done: false, picked: false },
+      { id: 5, part: "第2部：おすすめ", cat: "サウナ・温浴", owner: "共通", text: "元サウナ店長×温泉旅館集客担当が見ている「温浴施設・業界のリアル」", done: false, picked: false },
+      { id: 6, part: "第2部：おすすめ", cat: "食・グルメ", owner: "共通", text: "隣の奥さんにおすすめできるスーパーの名品・簡単レシピ", done: false, picked: false },
+      { id: 7, part: "第2部：おすすめ", cat: "AI・テック", owner: "共通", text: "温泉旅館・国王プリン販売の現場業務をAIでどう効率化できるか", done: false, picked: false },
+      { id: 8, part: "第3部：AI楽曲お題", cat: "音楽・カルチャー", owner: "共通", text: "AI宿題コーナー：答えの出ないテーマをお題に30〜40秒のAI楽曲を披露", done: false, picked: false }
+    ];
+    let topics = JSON.parse(localStorage.getItem(TOPIC_KEY) || "null") || DEFAULT_TOPICS;
+    let topicFilter = "all";
+
+    function renderTopics() {
+      localStorage.setItem(TOPIC_KEY, JSON.stringify(topics));
+      const list = topics.filter(t => {
+        if (topicFilter === "done") return t.done;
+        if (topicFilter === "all") return !t.done;
+        return !t.done && t.part === topicFilter;
+      });
+      document.getElementById("topicList").innerHTML = list.length ? list.map(t => `
+        <div class="rounded-xl border border-[var(--border)] p-3 flex items-start gap-2.5">
+          <input type="checkbox" data-pick="${t.id}" ${t.picked ? "checked" : ""} aria-label="台本に選ぶ" class="w-5 h-5 mt-0.5 accent-[var(--primary)] shrink-0" />
+          <div class="flex-1 min-w-0 space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-[var(--secondary)] font-bold">${escapeHtml(t.part)}</span>
+              <span class="px-2 py-0.5 rounded border border-[var(--border)]">${escapeHtml(t.cat)}</span>
+              <span class="text-[var(--muted-foreground)]">${escapeHtml(t.owner)}</span>
+            </div>
+            <p class="text-sm leading-snug ${t.done ? "line-through opacity-60" : ""}">${escapeHtml(t.text)}</p>
+          </div>
+          <button type="button" data-done="${t.id}" class="min-h-[44px] px-2.5 rounded-lg border border-[var(--border)] text-xs font-semibold shrink-0">${t.done ? "戻す" : "収録済"}</button>
+        </div>
+      `).join("") : `<p class="text-xs text-[var(--muted-foreground)] py-2">該当するネタはありません。</p>`;
+
+      document.querySelectorAll("input[data-pick]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const item = topics.find(x => x.id === Number(cb.dataset.pick));
+          if (item) item.picked = cb.checked;
+          localStorage.setItem(TOPIC_KEY, JSON.stringify(topics));
+          updateAgendaText();
+        });
+      });
+      document.querySelectorAll("button[data-done]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = topics.find(x => x.id === Number(btn.dataset.done));
+          if (item) { item.done = !item.done; if (item.done) item.picked = false; }
+          renderTopics();
+          updateAgendaText();
+        });
+      });
+      updateAgendaText();
+    }
+
+    function updateAgendaText() {
+      const picked = topics.filter(t => t.picked && !t.done);
+      const p1 = picked.filter(t => t.part.includes("第1部")).map(t => `- ${t.text}`).join("\n") || "- （未選択）";
+      const p2 = picked.filter(t => t.part.includes("第2部")).map(t => `- ${t.text}`).join("\n") || "- （未選択）";
+      const p3 = picked.filter(t => t.part.includes("第3部")).map(t => `- ${t.text}`).join("\n") || "- （未選択）";
+      document.getElementById("agendaOutput").value =
+`# 次回収録アジェンダ（目安：45〜55分）
+
+## 0. 収録開始ルーティン
+- 冒頭10秒ルームトーン録音 →「せーの＋手拍子2回」でスタート
+
+## 1. 第1部：メインテーマ（20〜30分）
+${p1}
+
+## 2. 第2部：おすすめ・教養紹介（10〜15分）
+${p2}
+
+## 3. 第3部：ショートチューン＆お題（10〜15分）
+${p3}`;
+    }
+
+    document.getElementById("addTopicForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const text = document.getElementById("topicText").value.trim();
+      if (!text) return;
+      topics.unshift({
+        id: Date.now(),
+        part: document.getElementById("topicPart").value,
+        cat: document.getElementById("topicCategory").value,
+        owner: document.getElementById("topicOwner").value,
+        text,
+        done: false,
+        picked: false
+      });
+      document.getElementById("topicText").value = "";
+      renderTopics();
+      showToast("ネタを追加");
+    });
+
+    document.querySelectorAll(".topic-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        topicFilter = btn.dataset.topicFilter;
+        document.querySelectorAll(".topic-filter-btn").forEach(b => {
+          const active = b.dataset.topicFilter === topicFilter;
+          b.className = `topic-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold ${
+            active ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--secondary)] text-[var(--secondary-foreground)]"
+          }`;
+        });
+        renderTopics();
+      });
+    });
+
+    document.getElementById("copyAgendaBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(document.getElementById("agendaOutput").value);
+      showToast("台本をコピー");
+    });
+
+    // --- TAB 3: Show Notes & SNS Generator ---
+    function updateSnsOutputs() {
+      const ep = document.getElementById("snsEpNum").value.trim();
+      const title = document.getElementById("snsTitle").value.trim();
+      const hook = document.getElementById("snsHook").value.trim();
+      const chaps = document.getElementById("snsChapters").value.trim();
+      const url = document.getElementById("snsSpotifyUrl").value.trim() || "https://open.spotify.com/...";
+
+      const xText = `🎙️『うちの犬が蝉を食った』${ep} 配信開始！\n「${title}」\n\n${hook}\n\n🎧 Spotifyで聴く\n${url}\n#犬蝉 #ポッドキャスト`;
+      document.getElementById("outX").value = xText;
+      const xLen = xText.length;
+      const cntEl = document.getElementById("xCharCount");
+      cntEl.textContent = `${xLen} / 140`;
+      cntEl.style.color = xLen > 140 ? "var(--error)" : "var(--success)";
+
+      document.getElementById("outIg").value =
+`🎙️ 新着エピソード ${ep} 公開しました！
+『うちの犬が蝉を食った』
+タイトル：${title}
+
+${hook}
+
+📌 今回の目次
+${chaps}
+
+プロフィールリンクまたはSpotifyで「うちの犬が蝉を食った」で検索🎧
+#犬蝉 #うちの犬が蝉を食った #ポッドキャスト #86世代 #雑談ラジオ`;
+
+      document.getElementById("outSpotify").value =
+`${hook}
+
+■ チャプター目次
+${chaps}
+
+■ 番組について
+1986年生まれ（86世代）のやのしん＆ミツエが「ヤバいおじさん」にならないよう互いに確認し合うアラフォー教養・雑談ポッドキャスト『うちの犬が蝉を食った（略称：犬蝉）』。
+
+■ 感想・お便り・お題リクエスト
+Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストしてください！`;
+    }
+    ["snsEpNum", "snsTitle", "snsHook", "snsChapters", "snsSpotifyUrl"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateSnsOutputs);
+    });
+    document.getElementById("outX").addEventListener("input", e => {
+      const len = e.target.value.length;
+      const cntEl = document.getElementById("xCharCount");
+      cntEl.textContent = `${len} / 140`;
+      cntEl.style.color = len > 140 ? "var(--error)" : "var(--success)";
+    });
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const el = document.getElementById(btn.dataset.copyTarget);
+        await navigator.clipboard.writeText(el.value);
+        showToast("コピーしました");
+      });
+    });
+
+    // --- TAB 4: Pre-flight Recording Checklist ---
+    const PRE_KEY = "inusemi_ops_preflight_v1";
+    const PRE_ITEMS = [
+      "【最優先】ミツエ（MIC2）の入力ゲインを前回より 2〜3dB 下げて、笑い声でも -3dBFS 以内に収まるかテスト",
+      "やのしん（MIC1）とミツエ（MIC2）のマイク距離を揃える（音圧差 ±1.5dB 以内目安）",
+      "エアコン・換気扇・PCファンなど定常ノイズ源を確認",
+      "冒頭10秒の「無言ルームトーン（環境音）」を録音する",
+      "収録開始＆コーナー境界は「せーの＋手拍子2回」で編集点マーカーを入れる",
+      "NG・言い直し時は「2秒黙ってクラップ1回」でカット合図を入れる",
+      "収録ダッシュボード（recording-dashboard.html）のストップウォッチをスタート！"
+    ];
+    let preState = JSON.parse(localStorage.getItem(PRE_KEY) || "{}");
+    function renderPreflight() {
+      document.getElementById("preflightList").innerHTML = PRE_ITEMS.map((txt, i) => `
+        <label class="min-h-[44px] flex items-center gap-3 p-2.5 rounded-xl border border-[var(--border)] cursor-pointer">
+          <input type="checkbox" data-pre="${i}" ${preState[i] ? "checked" : ""} class="w-5 h-5 accent-[var(--primary)] shrink-0" />
+          <span class="text-xs sm:text-sm ${preState[i] ? "line-through opacity-60" : ""}">${escapeHtml(txt)}</span>
+        </label>
+      `).join("");
+      document.querySelectorAll("input[data-pre]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          preState[cb.dataset.pre] = cb.checked;
+          localStorage.setItem(PRE_KEY, JSON.stringify(preState));
+          renderPreflight();
+        });
+      });
+    }
+    document.getElementById("resetPreflightBtn").addEventListener("click", () => {
+      preState = {};
+      localStorage.setItem(PRE_KEY, "{}");
+      renderPreflight();
+    });
+
+    // Init
+    renderPipeline();
+    renderReleaseQa();
+    renderTopics();
+    updateSnsOutputs();
+    renderPreflight();
+  </script>
+</body>
+</html>
