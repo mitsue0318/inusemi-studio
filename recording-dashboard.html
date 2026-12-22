@@ -107,6 +107,9 @@
           <button data-tab="rules" class="tab-btn shrink-0 min-h-[44px] px-3 py-1 rounded-lg text-xs font-bold border transition text-center whitespace-nowrap">
             📋 収録ルール
           </button>
+          <button data-tab="templates" class="tab-btn shrink-0 min-h-[44px] px-3 py-1 rounded-lg text-xs font-bold border transition text-center whitespace-nowrap">
+            🎤 定型カンペ
+          </button>
         </nav>
       </div>
     </header>
@@ -364,6 +367,129 @@
       }
     ];
 
+    const TEMPLATE_PHRASES = [
+      {
+        id: "tpl-op",
+        badge: "公式OPジングル後",
+        title: "🎬 オープニング挨拶（タイトルコール後の第一声）",
+        note: "※OPジングル（録音済み）がかかりきった後、約0.65秒の間のあとカットインで入ります。",
+        lines: [
+          {
+            speaker: "ミツエ",
+            tag: "A. 定番・噛みにくい版（おすすめ）",
+            text: "「改めまして、どうも！『うちの犬が蝉を食った』、略して犬蝉！パーソナリティのミツエと、」"
+          },
+          {
+            speaker: "やのしん",
+            tag: "名乗り",
+            text: "「やのしんです！第◯回、よろしくお願いします！」"
+          },
+          {
+            speaker: "2人",
+            tag: "B. キャッチフレーズ入り版",
+            text: "ミツエ「何にも染まらない、ミツエです」／ やのしん「（一言ツッコミ）やのしんです！今日もヤバいおじさんにならないよう喋っていきましょう！」"
+          },
+          {
+            speaker: "確認",
+            tag: "本題への入り（メタ会話は1分以内）",
+            text: "「さて、今日のラインナップは①メイン雑談『（テーマ）』、②おすすめ紹介、③AI音楽コーナーの3本立てです。さっそくいきましょう！」"
+          }
+        ]
+      },
+      {
+        id: "tpl-c1",
+        badge: "コーナー①・15〜20分",
+        title: "🔥 メイン雑談（深掘りトーク）",
+        note: "※タイマー20分で強制的に次のコーナーへ（第3者名には「共通の友人の〇〇」とラベルを添える）。",
+        lines: [
+          {
+            speaker: "やのしん",
+            tag: "入りフレーズ",
+            text: "「それでは第1部、メイン雑談のコーナー！今回のテーマは『（テーマ名）』です！」"
+          },
+          {
+            speaker: "ミツエ",
+            tag: "導入パス",
+            text: "「これ、最近ちょっと気になっててさ……（具体エピソードへ）」"
+          },
+          {
+            speaker: "2人",
+            tag: "20分経過・締め一言",
+            text: "「さて、いい時間になってきたので次のコーナーにいきましょう！せーの（パチン×2）」"
+          }
+        ]
+      },
+      {
+        id: "tpl-c2",
+        badge: "コーナー②・10〜15分",
+        title: "🎁 おすすめ・お取り寄せ紹介",
+        note: "※「せーの＋手拍子2回」の直後に転換ジングル『犬蝉bridge.wav』が入ります。繋ぎセリフは残します。",
+        lines: [
+          {
+            speaker: "ミツエ",
+            tag: "ジングル明けタイトルコール",
+            text: "「さあ、続いてのコーナーは『おすすめ・お取り寄せ紹介』！最近ハマってるモノやグルメを1つ持ち寄って紹介するコーナーです！」"
+          },
+          {
+            speaker: "やのしん",
+            tag: "紹介スタート",
+            text: "「今回僕が持ってきたのは……『（商品名・作品名）』です！どこで買えるか・何がヤバいかというと……」"
+          },
+          {
+            speaker: "2人",
+            tag: "次コーナーへの繋ぎ",
+            text: "「気になった方はぜひ試してみてください！それでは最後のコーナーへいきましょう、せーの（パチン×2）」"
+          }
+        ]
+      },
+      {
+        id: "tpl-c3",
+        badge: "コーナー③・10〜15分",
+        title: "🎵 AI音楽・創作宿題（ショートチューン＆お題）",
+        note: "※お題発表 → AI楽曲（30〜40秒）再生 → 感想＆次回のお題決め。",
+        lines: [
+          {
+            speaker: "やのしん",
+            tag: "ジングル明けタイトルコール",
+            text: "「続いては第3部、『AI音楽・創作宿題』のコーナー！毎回のお題から作ったオリジナル楽曲を聴いていきます！」"
+          },
+          {
+            speaker: "ミツエ",
+            tag: "お題発表〜曲振り",
+            text: "「今回のお題は『（お題）』！それじゃあ聴いてもらいましょう、タイトルは『（曲名）』、どうぞ！」"
+          },
+          {
+            speaker: "2人",
+            tag: "曲明け＆次回お題",
+            text: "「（曲の感想トーク）……というわけで、次回のお題は『（次回お題）』に決定！」"
+          }
+        ]
+      },
+      {
+        id: "tpl-ed",
+        badge: "エンディング・約3分",
+        title: "🌙 エンディング（お別れの挨拶）",
+        note: "※最後の「ありがとうございました！」の直後からBGMがスウェル（-24dB→-6dB）→フェードアウトします。",
+        lines: [
+          {
+            speaker: "ミツエ",
+            tag: "締め入り",
+            text: "「はい、というわけで『うちの犬が蝉を食った』第◯回、そろそろお別れの時間です！」"
+          },
+          {
+            speaker: "やのしん",
+            tag: "SNS・コメント導線",
+            text: "「番組の感想や取り上げてほしいお題は、ハッシュタグ『#犬蝉』、または Spotify のコメント欄までお寄せください！」"
+          },
+          {
+            speaker: "2人",
+            tag: "ラスト定型（トリガー）",
+            text: "「お相手は、ミツエと、やのしんでした！また次回お会いしましょう。ありがとうございました！（※ここで止めずに一呼吸置く）」"
+          }
+        ]
+      }
+    ];
+
     // State
     let currentTab = localStorage.getItem("inusemi_tab") || "ep001";
     let compactMode = localStorage.getItem("inusemi_compact") === "true";
@@ -418,7 +544,7 @@
     }
 
     function highlightActiveBlock() {
-      if (currentTab === "rules") return;
+      if (currentTab === "rules" || currentTab === "templates") return;
       const ep = EPISODES[currentTab];
       document.querySelectorAll("[data-block-id]").forEach(el => {
         const id = el.getAttribute("data-block-id");
@@ -501,6 +627,41 @@
           : "tab-btn flex-1 min-w-[96px] min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] transition text-center whitespace-nowrap";
       });
       toggleCompactBtn.textContent = compactMode ? "台本も表示" : "要点のみ";
+
+      if (currentTab === "templates") {
+        mainContent.innerHTML = `
+          <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-2">
+            <h2 class="text-sm font-bold">🎤 挨拶・コーナー定型カンペ（噛まずに読む用）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              録音済みOPジングルの直後と、各コーナーの入り・締めでそのまま読める定型フレーズです。
+            </p>
+          </section>
+          <div class="space-y-3">
+            ${TEMPLATE_PHRASES.map(t => `
+              <article class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-sm font-bold leading-snug text-[var(--foreground)]">${t.title}</h3>
+                  <span class="shrink-0 px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${t.badge}</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]">${t.note}</p>
+                <div class="space-y-2">
+                  ${t.lines.map(l => `
+                    <div class="rounded-lg bg-[var(--content)] border border-[var(--border)] p-2.5 space-y-1">
+                      <div class="flex items-center gap-1.5">
+                        <span class="px-1.5 py-0.5 rounded border text-xs font-semibold ${speakerBadgeClass(l.speaker)}">${l.speaker}</span>
+                        <span class="text-xs font-semibold text-[var(--muted-foreground)]">${l.tag}</span>
+                      </div>
+                      <p class="text-xs leading-relaxed font-medium text-[var(--foreground)]">${l.text}</p>
+                    </div>
+                  `).join("")}
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        `;
+        updateTimerUI();
+        return;
+      }
 
       if (currentTab === "rules") {
         mainContent.innerHTML = `
