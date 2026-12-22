@@ -79,6 +79,7 @@
               <option value="45">/ 45:00</option>
               <option value="55" selected>/ 55:00</option>
             </select>
+            <span id="wakeLockBadge" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--success)]">🔆 スリープ防止ON</span>
           </div>
           <div id="timerStatus" class="text-[11px] text-[var(--muted-foreground)] truncate">待機中（冒頭10秒無音ルームトーンから）</div>
         </div>
@@ -683,6 +684,53 @@ Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストし�
       }).join("");
     }
 
+    // --- Screen Wake Lock (スリープ防止) ---
+    let wakeLockSentinel = null;
+    let currentOpsTab = "schedule";
+
+    function shouldKeepAwake() {
+      return timerRunning || currentOpsTab === "live";
+    }
+
+    async function syncWakeLock() {
+      const badge = document.getElementById("wakeLockBadge");
+      if (!("wakeLock" in navigator)) {
+        badge.classList.add("hidden");
+        return;
+      }
+      if (shouldKeepAwake() && document.visibilityState === "visible") {
+        if (!wakeLockSentinel) {
+          try {
+            wakeLockSentinel = await navigator.wakeLock.request("screen");
+            wakeLockSentinel.addEventListener("release", () => {
+              wakeLockSentinel = null;
+              badge.classList.add("hidden");
+            });
+            badge.classList.remove("hidden");
+          } catch (_) {
+            badge.classList.add("hidden");
+          }
+        } else {
+          badge.classList.remove("hidden");
+        }
+      } else if (wakeLockSentinel) {
+        try { await wakeLockSentinel.release(); } catch (_) {}
+        wakeLockSentinel = null;
+        badge.classList.add("hidden");
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") syncWakeLock();
+    });
+
+    document.querySelectorAll(".ops-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentOpsTab = btn.dataset.tab;
+        syncWakeLock();
+      });
+    });
+
     document.getElementById("startPauseBtn").addEventListener("click", () => {
       const btn = document.getElementById("startPauseBtn");
       if (timerRunning) {
@@ -695,6 +743,7 @@ Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストし�
         timerInterval = setInterval(() => { elapsedSec += 1; updateTimerUI(); }, 1000);
       }
       updateTimerUI();
+      syncWakeLock();
     });
 
     document.getElementById("resetTimerBtn").addEventListener("click", () => {
@@ -703,6 +752,7 @@ Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストし�
       elapsedSec = 0;
       document.getElementById("startPauseBtn").textContent = "▶ 開始";
       updateTimerUI();
+      syncWakeLock();
     });
 
     document.getElementById("timerTargetSelect").addEventListener("change", e => {
@@ -717,6 +767,7 @@ Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストし�
     updateSnsOutputs();
     renderPreflight();
     updateTimerUI();
+    syncWakeLock();
   </script>
 </body>
 </html>
