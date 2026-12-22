@@ -390,6 +390,9 @@ def detect_quiet_speech_zones(
     return quiet_zones[:25]
 
 
+SPEAKER_PREFIX_RE = re.compile(r"^\[([^\]]+)\]\s*(.*)$")
+
+
 def parse_transcript(transcript_path: Path) -> list[dict[str, Any]]:
     segments: list[dict[str, Any]] = []
     for line in transcript_path.read_text(encoding="utf-8", errors="ignore").splitlines():
@@ -399,8 +402,16 @@ def parse_transcript(transcript_path: Path) -> list[dict[str, Any]]:
         start = float(m.group(1))
         end = float(m.group(2))
         text = m.group(3).strip()
+        speaker = ""
+        sm = SPEAKER_PREFIX_RE.match(text)
+        if sm:
+            speaker = sm.group(1).strip()
+            text = sm.group(2).strip()
         if text:
-            segments.append({"start": start, "end": end, "text": text})
+            seg: dict[str, Any] = {"start": start, "end": end, "text": text}
+            if speaker:
+                seg["speaker"] = speaker
+            segments.append(seg)
     return segments
 
 
