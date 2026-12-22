@@ -68,8 +68,33 @@
         <span id="toastMsg" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--success)] text-white shrink-0">コピーしました</span>
       </div>
 
+      <!-- Live Recording Stopwatch Bar -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] px-2.5 py-1.5 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-baseline gap-1.5">
+            <span id="timerDisplay" class="font-mono text-xl sm:text-2xl font-bold tabular-nums tracking-tight">00:00</span>
+            <label for="timerTargetSelect" class="sr-only">目標収録時間</label>
+            <select id="timerTargetSelect" class="text-xs font-mono tabular-nums bg-transparent text-[var(--muted-foreground)] border-none focus:outline-none cursor-pointer">
+              <option value="30">/ 30:00</option>
+              <option value="45">/ 45:00</option>
+              <option value="55" selected>/ 55:00</option>
+            </select>
+          </div>
+          <div id="timerStatus" class="text-[11px] text-[var(--muted-foreground)] truncate">待機中（冒頭10秒無音ルームトーンから）</div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="startPauseBtn" type="button" class="min-h-[44px] px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold active:scale-95 transition">
+            ▶ 開始
+          </button>
+          <button id="resetTimerBtn" type="button" aria-label="タイマーリセット" class="min-h-[44px] min-w-[44px] rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-bold text-[var(--muted-foreground)] active:scale-95 transition">
+            ↺
+          </button>
+        </div>
+      </div>
+
       <!-- Tabs -->
       <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label="運営ツールタブ">
+        <button type="button" role="tab" data-tab="live" aria-selected="false" class="ops-tab-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">⏱️ 収録台本</button>
         <button type="button" role="tab" data-tab="schedule" aria-selected="true" class="ops-tab-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)]">🗓️ 配信＆進捗</button>
         <button type="button" role="tab" data-tab="topics" aria-selected="false" class="ops-tab-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">💡 ネタ帳＆台本</button>
         <button type="button" role="tab" data-tab="sns" aria-selected="false" class="ops-tab-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">📣 ShowNotes＆SNS</button>
@@ -79,6 +104,20 @@
   </header>
 
   <main id="mainContent" class="max-w-3xl mx-auto px-3 sm:px-5 pb-20 space-y-5">
+
+    <!-- TAB 0: Live Recording Script -->
+    <section id="panel-live" class="hidden ops-panel space-y-3">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">⏱️ ライブ収録台本（タイマー連動）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">「💡 ネタ帳＆台本」でチェックしたネタが第1〜3部に自動反映されます。経過時間に合わせて <span class="font-bold text-[var(--primary)]">NOW</span> が移動します。</p>
+          </div>
+          <a href="./recording-dashboard.html" class="min-h-[44px] px-3 inline-flex items-center rounded-lg border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)]">ep001/002詳細台本 ↗</a>
+        </div>
+      </div>
+      <div id="liveScriptBlocks" class="space-y-3"></div>
+    </section>
 
     <!-- TAB 1: Release Schedule & Pipeline -->
     <section id="panel-schedule" class="ops-panel space-y-4">
@@ -438,6 +477,7 @@ ${p2}
 
 ## 3. 第3部：ショートチューン＆お題（10〜15分）
 ${p3}`;
+      if (typeof renderLiveScript === "function") renderLiveScript();
     }
 
     document.getElementById("addTopicForm").addEventListener("submit", e => {
@@ -542,7 +582,7 @@ Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストし�
       "冒頭10秒の「無言ルームトーン（環境音）」を録音する",
       "収録開始＆コーナー境界は「せーの＋手拍子2回」で編集点マーカーを入れる",
       "NG・言い直し時は「2秒黙ってクラップ1回」でカット合図を入れる",
-      "収録ダッシュボード（recording-dashboard.html）のストップウォッチをスタート！"
+      "上部のストップウォッチ（▶ 開始）をスタートして収録開始！"
     ];
     let preState = JSON.parse(localStorage.getItem(PRE_KEY) || "{}");
     function renderPreflight() {
@@ -566,12 +606,117 @@ Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストし�
       renderPreflight();
     });
 
+    // --- Stopwatch & Live Script ---
+    let elapsedSec = 0;
+    let timerRunning = false;
+    let timerInterval = null;
+    let targetMinutes = Number(document.getElementById("timerTargetSelect").value || 55);
+
+    function fmtClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      const disp = document.getElementById("timerDisplay");
+      const status = document.getElementById("timerStatus");
+      disp.textContent = fmtClock(elapsedSec);
+      const targetSec = targetMinutes * 60;
+      const rem = targetSec - elapsedSec;
+
+      if (!timerRunning && elapsedSec === 0) {
+        disp.style.color = "var(--foreground)";
+        status.textContent = "待機中（冒頭10秒無音ルームトーンから）";
+      } else if (rem < 0) {
+        disp.style.color = "var(--error)";
+        status.textContent = `🔴 目標 ${targetMinutes}分を超過（+${fmtClock(-rem)}）エンディングへ！`;
+      } else if (rem <= 300) {
+        disp.style.color = "var(--warning)";
+        status.textContent = `🟡 残り ${Math.ceil(rem / 60)}分以内 — 締めの準備`;
+      } else {
+        disp.style.color = timerRunning ? "var(--primary)" : "var(--foreground)";
+        status.textContent = timerRunning ? "🟢 収録進行中（1時間以内目安）" : "⏸ 一時停止中";
+      }
+      renderLiveScript();
+    }
+
+    function renderLiveScript() {
+      const picked = topics.filter(t => t.picked && !t.done);
+      const p1 = picked.filter(t => t.part.includes("第1部")).map(t => t.text);
+      const p2 = picked.filter(t => t.part.includes("第2部")).map(t => t.text);
+      const p3 = picked.filter(t => t.part.includes("第3部")).map(t => t.text);
+
+      const scale = targetMinutes / 55;
+      const tOp = Math.round(180 * scale);
+      const tP1 = Math.round(1680 * scale);
+      const tP2 = Math.round(2460 * scale);
+      const tP3 = Math.round(3120 * scale);
+
+      const blocks = [
+        { phase: "事前ルーティン", time: "収録前 10秒", start: -1, end: 0, title: "無言ルームトーン＆拍手合図", cue: "【無言で10秒キープ】→「せーの！」＋パチン！と2回拍手", items: ["10秒間の無音環境音を録音", "ミツエ(MIC2)はピーク -3dBFS 以内を確認"] },
+        { phase: "オープニング", time: `00:00 - ${fmtClock(tOp)}`, start: 0, end: tOp, title: "タイトルコール・近況・テーマ予告", cue: "「どうも！『うちの犬が蝉を食った』、略して犬蝉です！」", items: ["タイトルコール＆自己紹介（やのしん・ミツエ）", "今日の第1部テーマを軽く予告"] },
+        { phase: "第1部", time: `${fmtClock(tOp)} - ${fmtClock(tP1)}`, start: tOp, end: tP1, title: "メインテーマ（深掘りトーク）", cue: "コーナー開始時は「せーの＋手拍子2回」で編集点マーカー", items: p1.length ? p1 : ["（「💡 ネタ帳＆台本」で第1部のネタをチェックするとここに自動表示されます）"] },
+        { phase: "第2部", time: `${fmtClock(tP1)} - ${fmtClock(tP2)}`, start: tP1, end: tP2, title: "おすすめ・教養紹介", cue: "「せーの＋手拍子2回」→「第2部、おすすめ紹介！」", items: p2.length ? p2 : ["（「💡 ネタ帳＆台本」で第2部のネタをチェックするとここに自動表示されます）"] },
+        { phase: "第3部", time: `${fmtClock(tP2)} - ${fmtClock(tP3)}`, start: tP2, end: tP3, title: "ショートチューン＆お題", cue: "「せーの＋手拍子2回」→ AI楽曲紹介・感想トーク", items: p3.length ? p3 : ["（「💡 ネタ帳＆台本」で第3部のネタをチェックするとここに自動表示されます）"] },
+        { phase: "エンディング", time: `${fmtClock(tP3)} - ${fmtClock(targetMinutes * 60)}`, start: tP3, end: 99999, title: "締めの挨拶＆お便り募集", cue: "「ありがとうございました！また次回お会いしましょう！」（BGMスウェル起点）", items: ["ハッシュタグ #犬蝉・Spotifyコメント募集の告知", "最後の挨拶後、余韻を残して録音停止"] }
+      ];
+
+      document.getElementById("liveScriptBlocks").innerHTML = blocks.map(b => {
+        const isNow = (timerRunning || elapsedSec > 0) && elapsedSec >= b.start && elapsedSec < b.end;
+        return `<div class="rounded-2xl border p-4 space-y-2 transition ${
+          isNow ? "border-[var(--primary)] bg-[var(--primary)]/10 shadow-sm" : "border-[var(--border)] bg-[var(--card)]"
+        }">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              ${isNow ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-black bg-[var(--primary)] text-[var(--primary-foreground)]">NOW</span>` : ""}
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--secondary)]">${escapeHtml(b.phase)}</span>
+              <span class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">${b.time}</span>
+            </div>
+          </div>
+          <h3 class="text-sm sm:text-base font-bold">${escapeHtml(b.title)}</h3>
+          <p class="text-xs font-semibold text-[var(--primary)] bg-[var(--background)] rounded-lg px-2.5 py-1.5 border border-[var(--border)]">${escapeHtml(b.cue)}</p>
+          <ul class="space-y-1 text-xs sm:text-sm text-[var(--muted-foreground)] list-disc pl-4">
+            ${b.items.map(it => `<li>${escapeHtml(it)}</li>`).join("")}
+          </ul>
+        </div>`;
+      }).join("");
+    }
+
+    document.getElementById("startPauseBtn").addEventListener("click", () => {
+      const btn = document.getElementById("startPauseBtn");
+      if (timerRunning) {
+        timerRunning = false;
+        clearInterval(timerInterval);
+        btn.textContent = "▶ 再開";
+      } else {
+        timerRunning = true;
+        btn.textContent = "⏸ 一時停止";
+        timerInterval = setInterval(() => { elapsedSec += 1; updateTimerUI(); }, 1000);
+      }
+      updateTimerUI();
+    });
+
+    document.getElementById("resetTimerBtn").addEventListener("click", () => {
+      timerRunning = false;
+      clearInterval(timerInterval);
+      elapsedSec = 0;
+      document.getElementById("startPauseBtn").textContent = "▶ 開始";
+      updateTimerUI();
+    });
+
+    document.getElementById("timerTargetSelect").addEventListener("change", e => {
+      targetMinutes = Number(e.target.value);
+      updateTimerUI();
+    });
+
     // Init
     renderPipeline();
     renderReleaseQa();
     renderTopics();
     updateSnsOutputs();
     renderPreflight();
+    updateTimerUI();
   </script>
 </body>
 </html>
