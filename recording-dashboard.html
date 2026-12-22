@@ -356,6 +356,11 @@
         title: "5. 収録後のファイル格納ルール",
         badge: "運用",
         desc: "ep001 → `episodes/ep001/raw/ep001_raw.wav`（別録り時は `_mitsue.wav` / `_yanoshin.wav`）。ep002も同様に格納。"
+      },
+      {
+        title: "6. PodTrak P2 ゲイン＆マイク距離（クリアな声）",
+        badge: "音質",
+        desc: "ゲインを少し下げて口元から10〜15cm・少し斜めから話す（吹かれ防止）。メーターは普段「-21〜-15 dBFS（上から3〜4本目）」、大笑いで「-9 dBFS（2本目）」まで。一番上の赤（0）は絶対につけない。24-bit WAVなので少し小さめ（-27付近）でも安全。"
       }
     ];
 
@@ -502,6 +507,18 @@
           <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-2">
             <h2 class="text-sm font-bold">📋 本収録の共通ルール（12/14〜15決定事項）</h2>
             <p class="text-xs text-[var(--muted-foreground)]">2本まとめ録り（ep001・ep002）で迷わないための収録ガイドです。</p>
+          </section>
+          <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-[var(--foreground)]">🎚️ PodTrak P2 録音レベル目安</h3>
+              <a href="assets/podtrak_p2_level_guide.jpg" target="_blank" rel="noopener" class="shrink-0 px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">拡大表示 ↗</a>
+            </div>
+            <a href="assets/podtrak_p2_level_guide.jpg" target="_blank" rel="noopener" class="block overflow-hidden rounded-lg border border-[var(--border)]">
+              <img src="assets/podtrak_p2_level_guide.jpg" alt="ZOOM PodTrak P2 録音レベル目安ガイド（普段 -21〜-15 dBFS、大笑い -9 dBFS、赤 0 dBFS はNG）" class="w-full h-auto block" loading="lazy" />
+            </a>
+            <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">
+              ※左側の数値ラインが実機6本と正確に対応しています。<strong>普段は上から3〜4本目（-21〜-15 dBFS）</strong>、<strong>大笑いで2本目（-9 dBFS）</strong>まで。一番上の赤（0）は点けない！
+            </p>
           </section>
           <div class="space-y-2.5">
             ${RECORDING_RULES.map(r => `
