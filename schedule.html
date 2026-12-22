@@ -87,22 +87,22 @@
     syncHeader();
     if (window.ResizeObserver) new ResizeObserver(syncHeader).observe(headerEl);
 
-    const STORAGE_KEY = "inusemi_schedule_part1_v1";
+    const STORAGE_KEY = "inusemi_schedule_part1_v2";
     const STATUS_OPTIONS = ["🟢 公開済", "✅ 編集済", "🟡 試聴待ち", "🔵 編集中", "🎙️ 収録済", "⚪ 仮案"];
 
-    // episodes/README.md (ep000〜ep010) 準拠の第1部テーマ＋放送予定日
+    // 第1部メインテーマ（問いかけ＋今/昔/未来の構成）
     const DEFAULT_EPISODES = [
-      { num: 0, date: "2026-12-14", day: "月・済", theme: "番組名が『犬蝉』に決まるまで（公開作戦会議パイロット版）", status: "🟢 公開済" },
-      { num: 1, date: "2026-12-23", day: "水", theme: "2人の出会い・ダサいおじさん予防論（喫茶店で4時間話す2人）", status: "🟡 試聴待ち" },
-      { num: 2, date: "2026-12-30", day: "水", theme: "アラフォーで小学校の同窓会・本命チョコ7個・大病からの「終活」【年末回】", status: "🟡 試聴待ち" },
-      { num: 3, date: "2027-01-08", day: "金", theme: "正直、AIって仕事や生活でどこまで使えるの？個人開発オタクと現場目線の本音", status: "⚪ 仮案" },
-      { num: 4, date: "2027-01-15", day: "金", theme: "1986年生まれという「名前のない世代」の生きづらさと強み", status: "⚪ 仮案" },
-      { num: 5, date: "2027-01-22", day: "金", theme: "元店長とサウナ活動家が語る「本当に『ととのう』瞬間」の正体", status: "⚪ 仮案" },
-      { num: 6, date: "2027-01-29", day: "金", theme: "なぜ僕らはRIZINや格闘技の人間ドラマに心を揺さぶられるのか", status: "⚪ 仮案" },
-      { num: 7, date: "2027-02-05", day: "金", theme: "温泉旅館×福祉施設×AIで何ができる？本気の新規事業ブレスト回", status: "⚪ 仮案" },
-      { num: 8, date: "2027-02-12", day: "金", theme: "シーシャ、葉巻、コーヒー…大人の「煙と香り」のリラックス沼", status: "⚪ 仮案" },
-      { num: 9, date: "2027-02-19", day: "金", theme: "MD・mixi・前略プロフから生成AIへ。僕らの青春とデジタル史", status: "⚪ 仮案" },
-      { num: 10, date: "2027-02-26", day: "金", theme: "もし2人で「理想の温浴施設」をゼロからプロデュースするなら？", status: "⚪ 仮案" }
+      { num: 0, date: "2026-12-14", day: "月・済", theme: "番組名が『犬蝉』に決まるまで（公開作戦会議パイロット版）", now: "番組立ち上げ", past: "喫茶店トーク", future: "ヤバいおじさん回避ラジオへ", status: "🟢 公開済" },
+      { num: 1, date: "2026-12-23", day: "水", theme: "2人の出会い・ダサいおじさん予防論（喫茶店で4時間話す2人）", now: "アラフォーの本音", past: "2人の出会い", future: "いい年の取り方", status: "🟡 試聴待ち" },
+      { num: 2, date: "2026-12-30", day: "水", theme: "アラフォーで小学校の同窓会・本命チョコ7個・大病からの「終活」【年末回】", now: "同窓会企画・終活", past: "小学校・チョコ伝説", future: "親孝行・今後の生き方", status: "🟡 試聴待ち" },
+      { num: 3, date: "2027-01-08", day: "金", theme: "最近、ちゃんと音楽聴いてる？", now: "サブスク", past: "CDやMD", future: "音楽ってどうなる？", status: "⚪ 仮案" },
+      { num: 4, date: "2027-01-15", day: "金", theme: "正直、最近のサウナって行きにくくない？", now: "予約制・高級化・黙浴", past: "地元の銭湯・罰ゲームの水風呂", future: "ブーム後どう付き合う？", status: "⚪ 仮案" },
+      { num: 5, date: "2027-01-22", day: "金", theme: "もうAIなしで、仕事とか考えごとできる？", now: "まずAIに聞くのが普通", past: "辞書・雑誌・自力の失敗", future: "自分の頭で残したいライン", status: "⚪ 仮案" },
+      { num: 6, date: "2027-01-29", day: "金", theme: "最近、新しく友達ってできた？", now: "SNS繋がり・会う人は少数", past: "家電・mixiで地元全員", future: "40〜50代で残したい関係", status: "⚪ 仮案" },
+      { num: 7, date: "2027-02-05", day: "金", theme: "最近、若い子の流行りってわかる？", now: "乗ると痛い？知らないとダサい？", past: "昔見た遠い40代像", future: "50代でも面白がり続けるには", status: "⚪ 仮案" },
+      { num: 8, date: "2027-02-12", day: "金", theme: "親のこと、最近ちゃんと見てる？", now: "ふと老いを感じる瞬間", past: "いつまでも元気な親", future: "あと何回会えるかで何を選ぶ？", status: "⚪ 仮案" },
+      { num: 9, date: "2027-02-19", day: "金", theme: "温泉旅館×福祉×AIで何ができる？", now: "現場の人手不足とPR", past: "アナログ集客", future: "本気で仕掛けるとしたら？", status: "⚪ 仮案" },
+      { num: 10, date: "2027-02-26", day: "金", theme: "シーシャ・葉巻・コーヒー…大人の息抜きって今どうしてる？", now: "大人のリラックス沼", past: "昔の息抜き・タバコ文化", future: "心地よい休み方の理想", status: "⚪ 仮案" }
     ];
 
     let episodes = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_EPISODES;
@@ -158,8 +158,22 @@
             </div>
           </div>
           <div>
-            <label for="th-${idx}" class="block text-[11px] font-bold text-[var(--muted-foreground)] mb-1">第1部メインテーマ</label>
+            <label for="th-${idx}" class="block text-[11px] font-bold text-[var(--muted-foreground)] mb-1">第1部メインテーマ（問いかけ）</label>
             <input id="th-${idx}" data-idx="${idx}" type="text" value="${esc(ep.theme)}" class="theme-input w-full min-h-[44px] px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+            <div>
+              <label for="now-${idx}" class="block text-[11px] font-bold text-[var(--primary)] mb-1">今</label>
+              <input id="now-${idx}" data-idx="${idx}" data-field="now" type="text" value="${esc(ep.now || "")}" placeholder="例: サブスク" class="axis-input w-full min-h-[40px] px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]" />
+            </div>
+            <div>
+              <label for="past-${idx}" class="block text-[11px] font-bold text-[var(--muted-foreground)] mb-1">昔</label>
+              <input id="past-${idx}" data-idx="${idx}" data-field="past" type="text" value="${esc(ep.past || "")}" placeholder="例: CDやMD" class="axis-input w-full min-h-[40px] px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]" />
+            </div>
+            <div>
+              <label for="fut-${idx}" class="block text-[11px] font-bold text-[var(--success)] mb-1">未来</label>
+              <input id="fut-${idx}" data-idx="${idx}" data-field="future" type="text" value="${esc(ep.future || "")}" placeholder="例: 音楽ってどうなる？" class="axis-input w-full min-h-[40px] px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]" />
+            </div>
           </div>
         </article>`;
       }).join("");
@@ -187,6 +201,15 @@
           save();
         });
       });
+
+      document.querySelectorAll(".axis-input").forEach(inp => {
+        inp.addEventListener("change", e => {
+          const i = Number(e.target.dataset.idx);
+          const field = e.target.dataset.field;
+          episodes[i][field] = e.target.value.trim();
+          save();
+        });
+      });
     }
 
     document.querySelectorAll(".sched-filter-btn").forEach(btn => {
@@ -206,7 +229,7 @@
       const last = episodes[episodes.length - 1];
       const nextNum = last ? last.num + 1 : 0;
       const nextDate = last ? nextFridayDate(last.date) : "2027-01-08";
-      episodes.push({ num: nextNum, date: nextDate, day: "金", theme: "（第1部テーマ未定）", status: "⚪ 仮案" });
+      episodes.push({ num: nextNum, date: nextDate, day: "金", theme: "（問いかけテーマ未定）", now: "", past: "", future: "", status: "⚪ 仮案" });
       save();
       render();
       window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
