@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>犬蝉 Studio | 各話 放送予定＆第1部テーマリスト</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script>
+    (function () {
+      function applyTheme() {
+        const root = document.documentElement;
+        const isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const tokens = isDark ? {
+          "--background": "#0b0f19",
+          "--card": "#161f30",
+          "--border": "#334155",
+          "--foreground": "#f8fafc",
+          "--muted-foreground": "#94a3b8",
+          "--primary": "#3b82f6",
+          "--primary-foreground": "#ffffff",
+          "--secondary": "#1e293b",
+          "--secondary-foreground": "#f1f5f9",
+          "--success": "#22c55e"
+        } : {
+          "--background": "#f8fafc",
+          "--card": "#ffffff",
+          "--border": "#cbd5e1",
+          "--foreground": "#0f172a",
+          "--muted-foreground": "#475569",
+          "--primary": "#0052cc",
+          "--primary-foreground": "#ffffff",
+          "--secondary": "#e2e8f0",
+          "--secondary-foreground": "#0f172a",
+          "--success": "#15803d"
+        };
+        Object.entries(tokens).forEach(([k, v]) => root.style.setProperty(k, v));
+      }
+      applyTheme();
+      if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+    })();
+  </script>
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <header id="fixedHeader" class="fixed top-0 inset-x-0 z-50 border-b border-[var(--border)] shadow-sm" style="background-color: var(--background);">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 py-2.5 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0 flex items-center gap-2">
+          <a href="./index.html" class="min-h-[44px] px-2.5 inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[var(--primary)] shrink-0">
+            ← 一覧
+          </a>
+          <div class="min-w-0 flex items-center gap-1.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">📅 SCHEDULE</span>
+            <h1 class="text-sm sm:text-base font-bold truncate">放送予定＆第1部テーマ</h1>
+          </div>
+        </div>
+        <button id="addFridayBtn" type="button" class="min-h-[44px] px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shrink-0">
+          ＋ 次の金曜
+        </button>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto">
+        <button type="button" data-filter="all" class="sched-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)]">すべて (<span id="cntAll">0</span>)</button>
+        <button type="button" data-filter="upcoming" class="sched-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">未公開のみ</button>
+        <button type="button" data-filter="published" class="sched-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">公開済</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="max-w-3xl mx-auto px-3 sm:px-5 pb-20 space-y-4">
+    <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
+      <span>📌 年内（2026年12月）は<strong>水曜</strong>、年明け（2027/1/8〜）から<strong>毎週金曜</strong>放送。第1部テーマとステータスはタップで編集できます。</span>
+      <button id="resetBtn" type="button" class="min-h-[36px] px-2.5 rounded-lg border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)]">↺ 初期リストに戻す</button>
+    </div>
+
+    <div id="scheduleList" class="space-y-2.5"></div>
+  </main>
+
+  <script>
+    const headerEl = document.getElementById("fixedHeader");
+    const mainEl = document.getElementById("mainContent");
+    function syncHeader() { mainEl.style.paddingTop = (headerEl.offsetHeight + 14) + "px"; }
+    syncHeader();
+    if (window.ResizeObserver) new ResizeObserver(syncHeader).observe(headerEl);
+
+    const STORAGE_KEY = "inusemi_schedule_part1_v1";
+    const STATUS_OPTIONS = ["🟢 公開済", "🟡 試聴待ち", "🔵 編集中", "🎙️ 収録済", "⚪ 仮案"];
+
+    // episodes/README.md (ep000〜ep010) 準拠の第1部テーマ＋放送予定日
+    const DEFAULT_EPISODES = [
+      { num: 0, date: "2026-12-14", day: "月・済", theme: "番組名が『犬蝉』に決まるまで（公開作戦会議パイロット版）", status: "🟢 公開済" },
+      { num: 1, date: "2026-12-23", day: "水", theme: "2人の出会い・ダサいおじさん予防論（喫茶店で4時間話す2人）", status: "🟡 試聴待ち" },
+      { num: 2, date: "2026-12-30", day: "水", theme: "アラフォーで小学校の同窓会・本命チョコ7個・大病からの「終活」【年末回】", status: "🟡 試聴待ち" },
+      { num: 3, date: "2027-01-08", day: "金", theme: "正直、AIって仕事や生活でどこまで使えるの？個人開発オタクと現場目線の本音", status: "⚪ 仮案" },
+      { num: 4, date: "2027-01-15", day: "金", theme: "1986年生まれという「名前のない世代」の生きづらさと強み", status: "⚪ 仮案" },
+      { num: 5, date: "2027-01-22", day: "金", theme: "元店長とサウナ活動家が語る「本当に『ととのう』瞬間」の正体", status: "⚪ 仮案" },
+      { num: 6, date: "2027-01-29", day: "金", theme: "なぜ僕らはRIZINや格闘技の人間ドラマに心を揺さぶられるのか", status: "⚪ 仮案" },
+      { num: 7, date: "2027-02-05", day: "金", theme: "温泉旅館×福祉施設×AIで何ができる？本気の新規事業ブレスト回", status: "⚪ 仮案" },
+      { num: 8, date: "2027-02-12", day: "金", theme: "シーシャ、葉巻、コーヒー…大人の「煙と香り」のリラックス沼", status: "⚪ 仮案" },
+      { num: 9, date: "2027-02-19", day: "金", theme: "MD・mixi・前略プロフから生成AIへ。僕らの青春とデジタル史", status: "⚪ 仮案" },
+      { num: 10, date: "2027-02-26", day: "金", theme: "もし2人で「理想の温浴施設」をゼロからプロデュースするなら？", status: "⚪ 仮案" }
+    ];
+
+    let episodes = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_EPISODES;
+    let currentFilter = "all";
+
+    function esc(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(episodes));
+    }
+
+    function nextFridayDate(lastDateStr) {
+      const d = new Date(lastDateStr + "T00:00:00");
+      if (isNaN(d.getTime())) return "2027-03-05";
+      d.setDate(d.getDate() + 7);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function render() {
+      document.getElementById("cntAll").textContent = episodes.length;
+      const list = episodes.filter(ep => {
+        if (currentFilter === "published") return ep.status.includes("公開済");
+        if (currentFilter === "upcoming") return !ep.status.includes("公開済");
+        return true;
+      });
+
+      document.getElementById("scheduleList").innerHTML = list.map(ep => {
+        const idx = episodes.findIndex(x => x.num === ep.num);
+        return `
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 sm:p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-[var(--secondary)] text-xs font-extrabold tabular-nums">#${ep.num}</span>
+              <span class="text-xs font-mono tabular-nums font-semibold text-[var(--muted-foreground)]">${esc(ep.date)} (${esc(ep.day)})</span>
+            </div>
+            <div>
+              <label for="st-${idx}" class="sr-only">ステータス</label>
+              <select id="st-${idx}" data-idx="${idx}" class="status-sel min-h-[44px] px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-bold">
+                ${STATUS_OPTIONS.map(s => `<option value="${s}" ${ep.status === s ? "selected" : ""}>${s}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="th-${idx}" class="block text-[11px] font-bold text-[var(--muted-foreground)] mb-1">第1部メインテーマ</label>
+            <input id="th-${idx}" data-idx="${idx}" type="text" value="${esc(ep.theme)}" class="theme-input w-full min-h-[44px] px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]" />
+          </div>
+        </article>`;
+      }).join("");
+
+      document.querySelectorAll(".status-sel").forEach(sel => {
+        sel.addEventListener("change", e => {
+          episodes[Number(e.target.dataset.idx)].status = e.target.value;
+          save();
+        });
+      });
+
+      document.querySelectorAll(".theme-input").forEach(inp => {
+        inp.addEventListener("change", e => {
+          episodes[Number(e.target.dataset.idx)].theme = e.target.value.trim();
+          save();
+        });
+      });
+    }
+
+    document.querySelectorAll(".sched-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".sched-filter-btn").forEach(b => {
+          const active = b.dataset.filter === currentFilter;
+          b.className = `sched-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap ${
+            active ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--secondary)] text-[var(--secondary-foreground)]"
+          }`;
+        });
+        render();
+      });
+    });
+
+    document.getElementById("addFridayBtn").addEventListener("click", () => {
+      const last = episodes[episodes.length - 1];
+      const nextNum = last ? last.num + 1 : 0;
+      const nextDate = last ? nextFridayDate(last.date) : "2027-01-08";
+      episodes.push({ num: nextNum, date: nextDate, day: "金", theme: "（第1部テーマ未定）", status: "⚪ 仮案" });
+      save();
+      render();
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      episodes = JSON.parse(JSON.stringify(DEFAULT_EPISODES));
+      save();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

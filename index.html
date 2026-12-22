@@ -40,19 +40,17 @@
       </p>
     </header>
 
-    <!-- Broadcast Schedule List -->
-    <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3" aria-label="各話の放送予定リスト">
-      <div class="flex items-center justify-between gap-2">
-        <div>
-          <h2 class="text-sm font-bold leading-snug">📅 各話の放送予定リスト</h2>
-          <p class="text-[11px] text-[var(--muted-foreground)]">年内（12月）は水曜 ／ 年明け（1月〜）は金曜固定</p>
-        </div>
-        <a href="./ops-hub.html" class="min-h-[44px] inline-flex items-center text-xs font-semibold text-[var(--primary)] hover:underline shrink-0">進捗を更新 →</a>
-      </div>
-      <div id="portalScheduleList" class="divide-y divide-[var(--border)]"></div>
-    </section>
-
     <section class="space-y-3" aria-label="ツール一覧">
+      <a href="./schedule.html" class="block min-h-[44px] rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 hover:border-[var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 transition active:scale-[0.99]">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base font-bold leading-snug">📅 各話 放送予定＆第1部テーマリスト</h2>
+          <span class="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)]">毎週金曜</span>
+        </div>
+        <p class="text-sm text-[var(--muted-foreground)] mt-2 leading-relaxed">
+          #0〜#10以降の配信予定日（年明け毎週金曜）と第1部メインテーマ一覧。テーマ編集＆次回金曜の追加に対応。
+        </p>
+      </a>
+
       <a href="./ops-hub.html" class="block min-h-[44px] rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 hover:border-[var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 transition active:scale-[0.99]">
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-base font-bold leading-snug">🛠️ 番組運営スタジオ（タイマー・台本・配信・SNS）</h2>
@@ -99,33 +97,5 @@
       <a href="https://docs.google.com/spreadsheets/d/1jlfjDbs9lmAIFqjW6tjQoQBOZhwEXRqpOElujvtEGj4/edit" class="underline hover:text-[var(--foreground)] min-h-[44px] inline-flex items-center">📊 共通レビュー管理シート</a>
     </footer>
   </main>
-
-  <script>
-    (function () {
-      const DEFAULT_SCHEDULE = [
-        { id: "ep000", title: "#0 パイロット版（Xスペース）", date: "2026-12-14 (済)", stage: "🟢 公開済" },
-        { id: "ep001", title: "#1 第1回本収録（v13・86世代＆カネタのラー油）", date: "2026-12-23 (水)", stage: "試聴待ち" },
-        { id: "ep002", title: "#2 第2回本収録（v8・こどおじ＆本命チョコ）", date: "2026-12-30 (水)", stage: "試聴待ち" },
-        { id: "ep003", title: "#3 年明け初回（金曜固定スタート）", date: "2027-01-08 (金)", stage: "企画中" },
-        { id: "ep004", title: "#4 本収録（予定）", date: "2027-01-15 (金)", stage: "企画中" },
-        { id: "ep005", title: "#5 本収録（予定）", date: "2027-01-22 (金)", stage: "企画中" }
-      ];
-      let list = DEFAULT_SCHEDULE;
-      try {
-        const saved = JSON.parse(localStorage.getItem("inusemi_ops_pipeline_v1") || "null");
-        if (Array.isArray(saved) && saved.length) list = saved;
-      } catch (_) {}
-      const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      document.getElementById("portalScheduleList").innerHTML = list.map(ep => `
-        <div class="py-2 flex items-center justify-between gap-2 text-xs">
-          <div class="min-w-0">
-            <span class="font-mono tabular-nums text-[var(--muted-foreground)] mr-1.5">${esc(ep.date)}</span>
-            <span class="font-semibold">${esc(ep.title)}</span>
-          </div>
-          <span class="shrink-0 px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] font-bold whitespace-nowrap">${esc(ep.stage)}</span>
-        </div>
-      `).join("");
-    })();
-  </script>
 </body>
 </html>
