@@ -1,0 +1,194 @@
+{
+  "account_name": "犬蝉",
+  "synced_at_jst": "2026-12-24 02:46 JST",
+  "channels": [
+    {
+      "service": "instagram",
+      "name": "inusemi86",
+      "displayName": "inusemi86"
+    },
+    {
+      "service": "threads",
+      "name": "inusemi86",
+      "displayName": "inusemi86"
+    },
+    {
+      "service": "twitter",
+      "name": "inusemi86",
+      "displayName": "inusemi86"
+    }
+  ],
+  "totals": {
+    "posts": 6,
+    "views": 40,
+    "reach": 17,
+    "reactions": 2,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "reposts": 1,
+    "quotes": 0,
+    "follows": 0
+  },
+  "by_service": {
+    "twitter": {
+      "posts": 1,
+      "views": 0,
+      "reach": 0,
+      "reactions": 1,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "reposts": 1,
+      "follows": 0
+    },
+    "threads": {
+      "posts": 2,
+      "views": 10,
+      "reach": 0,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "reposts": 0,
+      "follows": 0
+    },
+    "instagram": {
+      "posts": 3,
+      "views": 30,
+      "reach": 17,
+      "reactions": 1,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "reposts": 0,
+      "follows": 0
+    }
+  },
+  "posts": [
+    {
+      "id": "6b2bd26605e4ac117505e2ee",
+      "service": "threads",
+      "channel_name": "inusemi86",
+      "sent_at": "2026-12-23T13:59:37.712Z",
+      "sent_at_jst": "2026-12-23 22:59",
+      "external_link": "https://www.threads.com/@inusemi86/post/DhSydlKNWp0",
+      "title": "喫茶店で4時間話す1986年生まれの2人（やのしん zakkurisauna × ミツエ sanshi03）がついにマイ",
+      "text_preview": "喫茶店で4時間話す1986年生まれの2人（やのしん zakkurisauna × ミツエ sanshi03）がついにマイクの前で本収録しました🎙️\n\nPodcast『うちの犬が蝉を食った』（略称：犬蝉）Episode #1 公開！\n\n・ダサいおじさん予防論\n・静岡・浜松「カネタ」のごま油・ラー油\n・番組ロックテーマ曲『",
+      "metrics_updated_at_jst": "2026-12-23 23:24",
+      "metrics": {
+        "reactions": 0.0,
+        "comments": 0.0,
+        "engagementRate": 0.0,
+        "views": 1.0,
+        "quotes": 0.0,
+        "reposts": 0.0,
+        "shares": 0.0
+      }
+    },
+    {
+      "id": "6b2bd2653719547220fd9678",
+      "service": "instagram",
+      "channel_name": "inusemi86",
+      "sent_at": "2026-12-23T13:58:53.497Z",
+      "sent_at_jst": "2026-12-23 22:58",
+      "external_link": "https://www.instagram.com/reel/DhSydgsOoJm/",
+      "title": "喫茶店で4時間話す1986年生まれの2人が、ついにマイクの前に座りました🎙️🔥",
+      "text_preview": "喫茶店で4時間話す1986年生まれの2人が、ついにマイクの前に座りました🎙️🔥\n\nPodcast『うちの犬が蝉を食った』（略称：犬蝉）\n記念すべきEpisode #1 配信スタート！\n\nハイライト動画の3本立て👇\n① 俺たちの「ダサいおじさん予防論」\n② 浜松「カネタ」のごま油・ラー油がヤバい話\n③ 自分の番組タイトル",
+      "metrics_updated_at_jst": "2026-12-23 23:25",
+      "metrics": {
+        "reactions": 0.0,
+        "comments": 0.0,
+        "engagementRate": 0.0,
+        "views": 2.0,
+        "shares": 0.0,
+        "saves": 0.0,
+        "totalTimeWatched": 0.0,
+        "averageTimeWatched": 0.0,
+        "reach": 0.0
+      }
+    },
+    {
+      "id": "6b2bd2663719547220fd967b",
+      "service": "twitter",
+      "channel_name": "inusemi86",
+      "sent_at": "2026-12-23T13:58:02.052Z",
+      "sent_at_jst": "2026-12-23 22:58",
+      "external_link": "https://x.com/2132636376734838784/status/2135736690941554932",
+      "title": "🎙️第1回配信スタート！",
+      "text_preview": "🎙️第1回配信スタート！\n\n『うちの犬が蝉を食った』#1\n喫茶店で4時間話す1986年生まれの2人（やのしん×ミツエ）がついに本格始動！\n\n・ダサいおじさん予防論\n・浜松「カネタ」絶品ラー油\n・AI作曲テーマ曲初公開\n\nまずはハイライト動画でどうぞ👇 #犬蝉\nhttps://open.spotify.com/episo",
+      "metrics_updated_at_jst": "2026-12-23 23:22",
+      "metrics": {
+        "reactions": 1.0,
+        "comments": 0.0,
+        "engagementRate": 33.33,
+        "reposts": 1.0,
+        "impressions": 12.0,
+        "clicks": 1.0
+      }
+    },
+    {
+      "id": "6b2a95fbf71dd5002c29fa70",
+      "service": "threads",
+      "channel_name": "inusemi86",
+      "sent_at": "2026-12-22T07:40:10.000Z",
+      "sent_at_jst": "2026-12-22 16:40",
+      "external_link": "https://www.threads.com/@inusemi86/post/DhPibRQoEsr",
+      "title": "「痛くなりたくない」1986年生まれの2人が見つけた答えは『おじの引き算』でした🎙️🐕",
+      "text_preview": "「痛くなりたくない」1986年生まれの2人が見つけた答えは『おじの引き算』でした🎙️🐕\n\nPodcast『うちの犬が蝉を食った』（略称：犬蝉）\nEpisode #0【公開作戦会議】ハイライト3選！\n\n①「おじの引き算」で綺麗なおじさんに？（0:00〜）\n② 番組名『犬蝉』誕生の瞬間！（0:22〜）\n③ 1本300円!?",
+      "metrics_updated_at_jst": "2026-12-23 23:24",
+      "metrics": {
+        "reactions": 0.0,
+        "comments": 0.0,
+        "engagementRate": 0.0,
+        "views": 9.0,
+        "quotes": 0.0,
+        "reposts": 0.0,
+        "shares": 0.0
+      }
+    },
+    {
+      "id": "6b2a9668fb26f0a4ced5b8a2",
+      "service": "instagram",
+      "channel_name": "inusemi86",
+      "sent_at": "2026-12-22T07:40:04.000Z",
+      "sent_at_jst": "2026-12-22 16:40",
+      "external_link": "https://www.instagram.com/reel/DhPiXEFTSja/",
+      "title": "「痛くなりたくない」1986年生まれの2人が見つけた答えは『おじの引き算』でした🎙️🐕",
+      "text_preview": "「痛くなりたくない」1986年生まれの2人が見つけた答えは『おじの引き算』でした🎙️🐕\n\nPodcast『うちの犬が蝉を食った』（略称：犬蝉）\nEpisode #0【公開作戦会議】ハイライト3選！\n\n①「おじの引き算」で綺麗なおじさんに？（0:00〜）\n② 番組名『犬蝉』誕生の瞬間！（0:22〜）\n③ 1本300円!?",
+      "metrics_updated_at_jst": "2026-12-23 23:25",
+      "metrics": {
+        "reactions": 0.0,
+        "comments": 0.0,
+        "engagementRate": 0.0,
+        "views": 7.0,
+        "shares": 0.0,
+        "saves": 0.0,
+        "totalTimeWatched": 0.72,
+        "averageTimeWatched": 5.43,
+        "reach": 7.0
+      }
+    },
+    {
+      "id": "6b2a9668fb26f0a4ced5b8a3",
+      "service": "instagram",
+      "channel_name": "inusemi86",
+      "sent_at": "2026-12-16T10:21:01.000Z",
+      "sent_at_jst": "2026-12-16 19:21",
+      "external_link": "https://www.instagram.com/p/DhAYEDwj-6x/",
+      "title": "🎙️ 新Podcast『うちの犬が蝉を食った』（通称：#犬蝉）始動！",
+      "text_preview": "🎙️ 新Podcast『うちの犬が蝉を食った』（通称：#犬蝉）始動！\n\n「ヤバいおじさん／ダサいおじさん」にならないために、1986年生まれの同級生コンビ（ミツエ × やのしん）が「いい年の取り方」を探求する大人の教養雑談ラジオです。\n\nサウナ、AI・最新テック、お取り寄せグルメ、格闘技、音楽まで、喫茶店でダベるような",
+      "metrics_updated_at_jst": "2026-12-23 23:25",
+      "metrics": {
+        "reactions": 1.0,
+        "comments": 0.0,
+        "engagementRate": 20.0,
+        "views": 21.0,
+        "shares": 0.0,
+        "saves": 0.0,
+        "follows": 0.0,
+        "reach": 10.0
+      }
+    }
+  ]
+}

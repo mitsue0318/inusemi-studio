@@ -93,6 +93,7 @@
     <!-- Navigation Tabs -->
     <nav class="flex gap-1 sm:gap-4 border-b border-[var(--border)] overflow-x-auto whitespace-nowrap text-xs sm:text-sm" role="tablist">
       <button class="tab-btn px-2 sm:px-3 py-2.5 transition" role="tab" data-tab="overview" aria-selected="true">概要・推移</button>
+      <button class="tab-btn px-2 sm:px-3 py-2.5 transition" role="tab" data-tab="sns" aria-selected="false">SNS反応 (Buffer) <span id="badge-sns" class="ml-1 text-xs opacity-75"></span></button>
       <button class="tab-btn px-2 sm:px-3 py-2.5 transition" role="tab" data-tab="improvements" aria-selected="false">改善点＆監査 <span id="badge-imp" class="ml-1 text-xs opacity-75"></span></button>
       <button class="tab-btn px-2 sm:px-3 py-2.5 transition" role="tab" data-tab="comments" aria-selected="false">コメント管理 <span id="badge-cmt" class="ml-1 text-xs opacity-75"></span></button>
       <button class="tab-btn px-2 sm:px-3 py-2.5 transition" role="tab" data-tab="import" aria-selected="false">CSV取込・設定</button>
@@ -253,6 +254,34 @@
 
       <!-- Improvement Cards -->
       <div id="imp-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB: SNS Reaction (Buffer inusemi86) -->
+    <section id="tab-sns" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-semibold">📣 犬蝉公式（@inusemi86）SNS反応・インサイト（Buffer連携）</h2>
+          <p id="buffer-meta" class="text-xs text-[var(--muted-foreground)] mt-0.5">データ読み込み中...</p>
+        </div>
+        <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">data/buffer_metrics.json</span>
+      </div>
+
+      <!-- KPI Row -->
+      <div id="buffer-kpi-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+
+      <!-- Platform Summary -->
+      <div id="buffer-service-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+      <!-- Platform Filter -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button type="button" data-sns-filter="all" class="sns-filter-btn pill-active px-3 py-1.5 rounded-full">すべて</button>
+        <button type="button" data-sns-filter="instagram" class="sns-filter-btn pill-idle px-3 py-1.5 rounded-full">Instagram</button>
+        <button type="button" data-sns-filter="threads" class="sns-filter-btn pill-idle px-3 py-1.5 rounded-full">Threads</button>
+        <button type="button" data-sns-filter="twitter" class="sns-filter-btn pill-idle px-3 py-1.5 rounded-full">X (Twitter)</button>
+      </div>
+
+      <!-- Post List -->
+      <div id="buffer-post-list" class="space-y-2.5"></div>
     </section>
 
     <!-- TAB 3: Comments Inbox -->
@@ -835,6 +864,112 @@
       document.getElementById("import-status").textContent = "初期データへ戻しました。";
     });
 
+    // --- Buffer SNS Metrics (data/buffer_metrics.json) ---
+    let bufferData = null;
+    let snsFilter = "all";
+
+    const SVC_LABEL = {
+      instagram: "📸 Instagram",
+      threads: "🧵 Threads",
+      twitter: "𝕏 X (Twitter)"
+    };
+
+    function escapeHtmlSafe(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    async function loadBufferMetrics() {
+      try {
+        const res = await fetch("./data/buffer_metrics.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        bufferData = await res.json();
+        renderBuffer();
+      } catch (err) {
+        document.getElementById("buffer-meta").textContent = "⚠️ Bufferデータの読み込みに失敗しました: " + err.message;
+      }
+    }
+
+    function renderBuffer() {
+      if (!bufferData) return;
+      const t = bufferData.totals || {};
+      document.getElementById("badge-sns").textContent = `${t.posts ?? 0}件`;
+      document.getElementById("buffer-meta").textContent =
+        `公式アカウント: ${bufferData.account_name || "犬蝉"} ｜ 最終同期: ${bufferData.synced_at_jst || "-"}`;
+
+      const kpis = [
+        { label: "配信投稿数", value: t.posts ?? 0 },
+        { label: "総 Views", value: t.views ?? 0 },
+        { label: "総リーチ", value: t.reach ?? 0 },
+        { label: "いいね / 反応", value: t.reactions ?? 0 },
+        { label: "コメント / 返信", value: t.comments ?? 0 },
+        { label: "シェア・保存", value: (t.shares ?? 0) + (t.saves ?? 0) }
+      ];
+      document.getElementById("buffer-kpi-grid").innerHTML = kpis.map(k => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
+          <div class="text-[11px] text-[var(--muted-foreground)]">${k.label}</div>
+          <div class="text-xl font-bold tabular-nums">${k.value}</div>
+        </div>
+      `).join("");
+
+      const bySvc = bufferData.by_service || {};
+      document.getElementById("buffer-service-grid").innerHTML = ["instagram", "threads", "twitter"].map(svc => {
+        const b = bySvc[svc] || { posts: 0, views: 0, reach: 0, reactions: 0, comments: 0, shares: 0, saves: 0 };
+        return `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold">${SVC_LABEL[svc] || svc}</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] tabular-nums">${b.posts}投稿</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs tabular-nums">
+            <div><span class="text-[var(--muted-foreground)] block">Views</span><strong>${b.views}</strong></div>
+            <div><span class="text-[var(--muted-foreground)] block">反応</span><strong>${b.reactions}</strong></div>
+            <div><span class="text-[var(--muted-foreground)] block">コメント</span><strong>${b.comments}</strong></div>
+          </div>
+        </div>`;
+      }).join("");
+
+      const posts = (bufferData.posts || []).filter(p => snsFilter === "all" || p.service === snsFilter);
+      const listEl = document.getElementById("buffer-post-list");
+      if (!posts.length) {
+        listEl.innerHTML = `<p class="text-xs text-[var(--muted-foreground)]">該当する投稿はありません。</p>`;
+        return;
+      }
+      listEl.innerHTML = posts.map(p => {
+        const m = p.metrics || {};
+        const badges = [
+          m.views !== undefined ? `Views <strong>${m.views}</strong>` : null,
+          m.reach !== undefined ? `リーチ <strong>${m.reach}</strong>` : null,
+          m.reactions !== undefined ? `いいね <strong>${m.reactions}</strong>` : null,
+          m.comments !== undefined ? `コメント <strong>${m.comments}</strong>` : null,
+          m.shares ? `シェア <strong>${m.shares}</strong>` : null,
+          m.saves ? `保存 <strong>${m.saves}</strong>` : null,
+          m.averageTimeWatched ? `平均視聴 <strong>${m.averageTimeWatched}s</strong>` : null
+        ].filter(Boolean);
+        return `<article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)]">${SVC_LABEL[p.service] || escapeHtmlSafe(p.service)}</span>
+              <span class="text-[var(--muted-foreground)] tabular-nums">${escapeHtmlSafe(p.sent_at_jst)} JST</span>
+            </div>
+            ${p.external_link ? `<a href="${escapeHtmlSafe(p.external_link)}" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline font-medium">投稿を開く ↗</a>` : ""}
+          </div>
+          <p class="text-xs sm:text-sm font-medium leading-snug">${escapeHtmlSafe(p.title)}</p>
+          <div class="flex flex-wrap gap-2 text-xs tabular-nums pt-1 border-t border-[var(--border)]">
+            ${badges.map(b => `<span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">${b}</span>`).join("")}
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    document.querySelectorAll(".sns-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        snsFilter = btn.dataset.snsFilter;
+        document.querySelectorAll(".sns-filter-btn").forEach(b => {
+          b.className = "sns-filter-btn px-3 py-1.5 rounded-full " + (b.dataset.snsFilter === snsFilter ? "pill-active" : "pill-idle");
+        });
+        renderBuffer();
+      });
+    });
+
     // Live theme redraw
     window.addEventListener("themechange", () => renderChart());
 
@@ -842,6 +977,7 @@
     renderOverview();
     renderImprovements();
     renderComments();
+    loadBufferMetrics();
   </script>
 </body>
 </html>
