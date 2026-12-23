@@ -430,7 +430,7 @@
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.setAttribute("aria-selected", btn.dataset.tab === tabName ? "true" : "false");
       });
-      ["overview", "improvements", "comments", "import"].forEach(id => {
+      ["overview", "sns", "improvements", "comments", "import"].forEach(id => {
         document.getElementById("tab-" + id).classList.toggle("hidden", id !== tabName);
       });
       if (tabName === "overview") renderChart();
