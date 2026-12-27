@@ -86,22 +86,22 @@
     syncHeader();
     if (window.ResizeObserver) new ResizeObserver(syncHeader).observe(headerEl);
 
-    const STORAGE_KEY = "inusemi_schedule_part1_v2";
+    const STORAGE_KEY = "inusemi_schedule_part1_v3";
     const STATUS_OPTIONS = ["🟢 公開済", "✅ 編集済", "🟡 試聴待ち", "🔵 編集中", "🎙️ 収録済", "⚪ 仮案"];
 
-    // 第1部メインテーマ（問いかけ＋今/昔/未来の構成）
+    // 第1部メインテーマ（問いかけ＋今/昔/未来＋参考理論メモ）
     const DEFAULT_EPISODES = [
-      { num: 0, date: "2026-12-14", day: "月・済", theme: "番組名が『犬蝉』に決まるまで（公開作戦会議パイロット版）", now: "番組立ち上げ", past: "喫茶店トーク", future: "ヤバいおじさん回避ラジオへ", status: "🟢 公開済" },
-      { num: 1, date: "2026-12-23", day: "水", theme: "2人の出会い・ダサいおじさん予防論（喫茶店で4時間話す2人）", now: "アラフォーの本音", past: "2人の出会い", future: "いい年の取り方", status: "🟢 公開済" },
-      { num: 2, date: "2026-12-30", day: "水", theme: "アラフォーで小学校の同窓会・本命チョコ7個・大病からの「終活」【年末回】", now: "同窓会企画・終活", past: "小学校・チョコ伝説", future: "親孝行・今後の生き方", status: "🟡 試聴待ち" },
-      { num: 3, date: "2027-01-08", day: "金", theme: "最近、ちゃんと音楽聴いてる？", now: "サブスク", past: "CDやMD", future: "音楽ってどうなる？", status: "⚪ 仮案" },
-      { num: 4, date: "2027-01-15", day: "金", theme: "正直、最近のサウナって行きにくくない？", now: "予約制・高級化・黙浴", past: "地元の銭湯・罰ゲームの水風呂", future: "ブーム後どう付き合う？", status: "⚪ 仮案" },
-      { num: 5, date: "2027-01-22", day: "金", theme: "もうAIなしで、仕事とか考えごとできる？", now: "まずAIに聞くのが普通", past: "辞書・雑誌・自力の失敗", future: "自分の頭で残したいライン", status: "⚪ 仮案" },
-      { num: 6, date: "2027-01-29", day: "金", theme: "最近、新しく友達ってできた？", now: "SNS繋がり・会う人は少数", past: "家電・mixiで地元全員", future: "40〜50代で残したい関係", status: "⚪ 仮案" },
-      { num: 7, date: "2027-02-05", day: "金", theme: "最近、若い子の流行りってわかる？", now: "乗ると痛い？知らないとダサい？", past: "昔見た遠い40代像", future: "50代でも面白がり続けるには", status: "⚪ 仮案" },
-      { num: 8, date: "2027-02-12", day: "金", theme: "親のこと、最近ちゃんと見てる？", now: "ふと老いを感じる瞬間", past: "いつまでも元気な親", future: "あと何回会えるかで何を選ぶ？", status: "⚪ 仮案" },
-      { num: 9, date: "2027-02-19", day: "金", theme: "温泉旅館×福祉×AIで何ができる？", now: "現場の人手不足とPR", past: "アナログ集客", future: "本気で仕掛けるとしたら？", status: "⚪ 仮案" },
-      { num: 10, date: "2027-02-26", day: "金", theme: "シーシャ・葉巻・コーヒー…大人の息抜きって今どうしてる？", now: "大人のリラックス沼", past: "昔の息抜き・タバコ文化", future: "心地よい休み方の理想", status: "⚪ 仮案" }
+      { num: 0, date: "2026-12-14", day: "月・済", theme: "番組名が『犬蝉』に決まるまで（公開作戦会議パイロット版）", now: "番組立ち上げ", past: "喫茶店トーク", future: "ヤバいおじさん回避ラジオへ", theory: "", status: "🟢 公開済" },
+      { num: 1, date: "2026-12-23", day: "水", theme: "2人の出会い・ダサいおじさん予防論（喫茶店で4時間話す2人）", now: "アラフォーの本音", past: "2人の出会い", future: "いい年の取り方", theory: "", status: "🟢 公開済" },
+      { num: 2, date: "2026-12-30", day: "水", theme: "アラフォーで小学校の同窓会・本命チョコ7個・大病からの「終活」【年末回】", now: "同窓会企画・終活", past: "小学校・チョコ伝説", future: "親孝行・今後の生き方", theory: "", status: "🟡 試聴待ち" },
+      { num: 3, date: "2027-01-08", day: "金", theme: "1年経つのが早すぎる問題", now: "気づいたら年末・毎日が速い", past: "小学生の夏休みは無限だった", future: "40代から長い1年を取り戻す", theory: "ジャネーの法則／現代研究では年齢より「忙しさ・追われ感」と「新奇性の少なさ」で1年が縮む", status: "⚪ 仮案" },
+      { num: 4, date: "2027-01-15", day: "金", theme: "クソリプおじさんはなぜ生まれる？", now: "SNSで面識ない人にも説教", past: "飲み屋や職場の小さな村", future: "俺らが絶対やらない線引き", theory: "オンライン脱抑制効果（匿名×非対面でブレーキが外れる）／ダニング＝クルーガー効果", status: "⚪ 仮案" },
+      { num: 5, date: "2027-01-22", day: "金", theme: "オヤジギャグはなぜ言ってしまうのか？", now: "脳より先に口から出ちゃう", past: "昭和の父・上司も連発してた", future: "どうせ言うなら愛される方へ", theory: "前頭葉の抑制機能（ブレーキが緩む説）／場を和ませたい心理", status: "⚪ 仮案" },
+      { num: 6, date: "2027-01-29", day: "金", theme: "セクハラ発言おじさんはなぜ減らない？", now: "コンプラ厳格で一発アウト", past: "昭和・平成の「ノリ」で黙認", future: "「昔はOK」をどう手放す？", theory: "アンコンシャス・バイアス／現状維持バイアス（「昔はOK」が更新されない）", status: "⚪ 仮案" },
+      { num: 7, date: "2027-02-05", day: "金", theme: "ぶつかりおじさんって何が起きてるの？", now: "駅や人混みで時々遭遇する", past: "昔もいた？見えてなかった？", future: "40代で溜めない余裕の作り方", theory: "置き換え（防衛機制）／フラストレーション・攻撃仮説", status: "⚪ 仮案" },
+      { num: 8, date: "2027-02-12", day: "金", theme: "店員にタメ口おじさん、いつから増える？", now: "接客への態度で一発でバレる", past: "「お客様は神様」時代の名残", future: "感じいい40代の最低マナー", theory: "権力と共感の低下／心理的距離（「払う側＝上」の思い込み）", status: "⚪ 仮案" },
+      { num: 9, date: "2027-02-19", day: "金", theme: "最近、新しい服や音楽選ぶの面倒じゃない？", now: "いつもの店・いつもの曲で完結", past: "流行りを必死に追ってた頃", future: "40代からのラクな更新術", theory: "レミニッセンス・バンプ／選択疲れ（認知的節約で省エネ）", status: "⚪ 仮案" },
+      { num: 10, date: "2027-02-26", day: "金", theme: "昔話が長くなるおじさんを止める方法", now: "気づくと「俺の若い頃は…」", past: "聞く側としてウンザリしてた", future: "気持ちよく聞かれる話し方", theory: "懐古バイアス（過去の美化）／レミニッセンス・バンプ", status: "⚪ 仮案" }
     ];
 
     let episodes = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_EPISODES;
@@ -169,6 +169,10 @@
               <input id="fut-${idx}" data-idx="${idx}" data-field="future" type="text" value="${esc(ep.future || "")}" placeholder="例: 音楽ってどうなる？" class="axis-input w-full min-h-[40px] px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]" />
             </div>
           </div>
+          <div>
+            <label for="thy-${idx}" class="block text-[11px] font-bold text-[var(--muted-foreground)] mb-1">参考理論・法則メモ</label>
+            <input id="thy-${idx}" data-idx="${idx}" data-field="theory" type="text" value="${esc(ep.theory || "")}" placeholder="例: ジャネーの法則 など" class="axis-input w-full min-h-[40px] px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]" />
+          </div>
         </article>`;
       }).join("");
 
@@ -214,7 +218,7 @@
       const last = episodes[episodes.length - 1];
       const nextNum = last ? last.num + 1 : 0;
       const nextDate = last ? nextFridayDate(last.date) : "2027-01-08";
-      episodes.push({ num: nextNum, date: nextDate, day: "金", theme: "（問いかけテーマ未定）", now: "", past: "", future: "", status: "⚪ 仮案" });
+      episodes.push({ num: nextNum, date: nextDate, day: "金", theme: "（問いかけテーマ未定）", now: "", past: "", future: "", theory: "", status: "⚪ 仮案" });
       save();
       render();
       window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
