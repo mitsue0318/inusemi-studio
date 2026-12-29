@@ -86,16 +86,16 @@
     syncHeader();
     if (window.ResizeObserver) new ResizeObserver(syncHeader).observe(headerEl);
 
-    const STORAGE_KEY = "inusemi_schedule_part1_v3";
+    const STORAGE_KEY = "inusemi_schedule_part1_v4";
     const STATUS_OPTIONS = ["🟢 公開済", "📅 予約済", "✅ 編集済", "🟡 試聴待ち", "🔵 編集中", "🎙️ 収録済", "⚪ 仮案"];
 
-    // 第1部メインテーマ（問いかけ＋今/昔/未来＋参考理論メモ）
+    // 第1部メインテーマ（問いかけ＋今/昔/未来＋参考理論メモ＋AI音楽）
     const DEFAULT_EPISODES = [
-      { num: 0, date: "2026-12-14", day: "月・済", theme: "番組名が『犬蝉』に決まるまで（公開作戦会議パイロット版）", now: "番組立ち上げ", past: "喫茶店トーク", future: "ヤバいおじさん回避ラジオへ", theory: "", status: "🟢 公開済" },
-      { num: 1, date: "2026-12-23", day: "水", theme: "2人の出会い・ダサいおじさん予防論（喫茶店で4時間話す2人）", now: "アラフォーの本音", past: "2人の出会い", future: "いい年の取り方", theory: "", status: "🟢 公開済" },
-      { num: 2, date: "2026-12-30", day: "水", theme: "小学校の同窓会ってやる？親孝行してる？（44:03 / 17:30公開予約済）", now: "同窓会企画・終活", past: "小学校・チョコ伝説", future: "親孝行・今後の生き方", theory: "", status: "📅 予約済" },
-      { num: 3, date: "2027-01-08", day: "金", theme: "1年経つのが早すぎる問題", now: "気づいたら年末・毎日が速い", past: "小学生の夏休みは無限だった", future: "40代から長い1年を取り戻す", theory: "ジャネーの法則／現代研究では年齢より「忙しさ・追われ感」と「新奇性の少なさ」で1年が縮む", status: "⚪ 仮案" },
-      { num: 4, date: "2027-01-15", day: "金", theme: "クソリプおじさんはなぜ生まれる？", now: "SNSで面識ない人にも説教", past: "飲み屋や職場の小さな村", future: "俺らが絶対やらない線引き", theory: "オンライン脱抑制効果（匿名×非対面でブレーキが外れる）／ダニング＝クルーガー効果", status: "⚪ 仮案" },
+      { num: 0, date: "2026-12-14", day: "月・済", theme: "番組名が『犬蝉』に決まるまで（公開作戦会議パイロット版）", now: "番組立ち上げ", past: "喫茶店トーク", future: "ヤバいおじさん回避ラジオへ", theory: "", music: "", status: "🟢 公開済" },
+      { num: 1, date: "2026-12-23", day: "水", theme: "2人の出会い・ダサいおじさん予防論（喫茶店で4時間話す2人）", now: "アラフォーの本音", past: "2人の出会い", future: "いい年の取り方", theory: "", music: "", status: "🟢 公開済" },
+      { num: 2, date: "2026-12-30", day: "水", theme: "小学校の同窓会ってやる？親孝行してる？（44:03 / 17:30公開予約済）", now: "同窓会企画・終活", past: "小学校・チョコ伝説", future: "親孝行・今後の生き方", theory: "", music: "", status: "📅 予約済" },
+      { num: 3, date: "2027-01-08", day: "金", theme: "1年経つのが早すぎる問題", now: "気づいたら年末・毎日が速い", past: "小学生の夏休みは無限だった", future: "40代から長い1年を取り戻す", theory: "ジャネーの法則／現代研究では年齢より「忙しさ・追われ感」と「新奇性の少なさ」で1年が縮む", music: "正月", status: "⚪ 仮案" },
+      { num: 4, date: "2027-01-15", day: "金", theme: "クソリプおじさんはなぜ生まれる？", now: "SNSで面識ない人にも説教", past: "飲み屋や職場の小さな村", future: "俺らが絶対やらない線引き", theory: "オンライン脱抑制効果（匿名×非対面でブレーキが外れる）／ダニング＝クルーガー効果", music: "アシタリスク", status: "⚪ 仮案" },
       { num: 5, date: "2027-01-22", day: "金", theme: "オヤジギャグはなぜ言ってしまうのか？", now: "脳より先に口から出ちゃう", past: "昭和の父・上司も連発してた", future: "どうせ言うなら愛される方へ", theory: "前頭葉の抑制機能（ブレーキが緩む説）／場を和ませたい心理", status: "⚪ 仮案" },
       { num: 6, date: "2027-01-29", day: "金", theme: "セクハラ発言おじさんはなぜ減らない？", now: "コンプラ厳格で一発アウト", past: "昭和・平成の「ノリ」で黙認", future: "「昔はOK」をどう手放す？", theory: "アンコンシャス・バイアス／現状維持バイアス（「昔はOK」が更新されない）", status: "⚪ 仮案" },
       { num: 7, date: "2027-02-05", day: "金", theme: "ぶつかりおじさんって何が起きてるの？", now: "駅や人混みで時々遭遇する", past: "昔もいた？見えてなかった？", future: "40代で溜めない余裕の作り方", theory: "置き換え（防衛機制）／フラストレーション・攻撃仮説", status: "⚪ 仮案" },
@@ -171,6 +171,10 @@
           <div>
             <label for="thy-${idx}" class="block text-[11px] font-bold text-[var(--muted-foreground)] mb-1">参考理論・法則メモ</label>
             <input id="thy-${idx}" data-idx="${idx}" data-field="theory" type="text" value="${esc(ep.theory || "")}" placeholder="例: ジャネーの法則 など" class="axis-input w-full min-h-[40px] px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]" />
+          </div>
+          <div>
+            <label for="mus-${idx}" class="block text-[11px] font-bold text-[var(--muted-foreground)] mb-1">🎵 AI音楽タイトル</label>
+            <input id="mus-${idx}" data-idx="${idx}" data-field="music" type="text" value="${esc(ep.music || "")}" placeholder="例: 正月 / アシタリスク" class="axis-input w-full min-h-[40px] px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]" />
           </div>
         </article>`;
       }).join("");
