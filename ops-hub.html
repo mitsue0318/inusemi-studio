@@ -830,7 +830,8 @@ Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストし�
           title: "正月",
           file: "track_03_ozouni_acoustic.mp3",
           meta: "32.4秒 / アコースティック調 / Suno製（artist: yano4ro）",
-          lyrics: "おぞうに食べたい僕と\nだてまきしか作らない君と\n目が銭んになってるこぞお\n同じメロディの中で\nそれぞれのステップォ踏む"
+          lyrics: "おぞうに食べたい僕と\nだてまきしか作らない君と\n目が銭んになってるこぞお\n同じメロディの中で\nそれぞれのステップォ踏む",
+          review: "32秒のコンパクトな尺とアコースティックの脱力感が、第1部の『1年が速すぎる』トークの後にちょうどいい余韻を作る。「目が銭んになってるこぞお」みたいな生活感とシュールさの混ざり方が犬蝉っぽくてグッド。曲明けに「正月、結局何してた？」と軽く振れば自然に締められる。"
         },
         theories: [
           { name: "ジャネーの法則", desc: "フランスの哲学者ポール・ジャネが提唱。「生涯のある時期における時間の心理的長さは、年齢の逆数に比例する」（5歳の1年は人生の1/5、40歳の1年は1/40）。" },
@@ -858,7 +859,8 @@ Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストし�
           title: "アシタリスク",
           file: "track_02_anaru_dounaru.mp3",
           meta: "音源メタデータ確認待ち（Googleドライブ API制限解除後に追記予定）",
-          lyrics: ""
+          lyrics: "",
+          review: "音源の詳細チェックは待機中だが、第1部が「クソリプおじさん」という少し強めのテーマなので、最後は音楽でトーンを切り替えて笑いに落とすのがベスト。チェックでき次第、曲調・歌詞とあわせて具体的なレビューを更新予定。"
         },
         theories: [
           { name: "オンライン脱抑制効果（ジョン・スラー）", desc: "①匿名性 ②相手の顔が見えない ③非同期（即座に返事が来ない）などの要因で、対面なら絶対言わない攻撃的・説教臭い発言のブレーキが外れる。" },
@@ -1032,13 +1034,19 @@ Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストし�
 
       const current = RESEARCH_ITEMS.find(i => i.ep === activeResearchEp) || RESEARCH_ITEMS[0];
       const musicHtml = current.music ? `
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="text-xs font-bold">🎵 AI音楽：「${escapeHtml(current.music.title)}」</h4>
             <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(current.music.file)}</span>
           </div>
           <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(current.music.meta)}</p>
           ${current.music.lyrics ? `<blockquote class="text-xs leading-relaxed border-l-2 border-[var(--primary)] pl-3 whitespace-pre-line text-[var(--foreground)]">${escapeHtml(current.music.lyrics)}</blockquote>` : ""}
+          ${current.music.review ? `
+            <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-2.5">
+              <div class="text-[11px] font-bold text-[var(--primary)]">💬 レビュー（トニー）</div>
+              <p class="text-xs text-[var(--foreground)] mt-1 leading-relaxed">${escapeHtml(current.music.review)}</p>
+            </div>
+          ` : ""}
         </div>
       ` : "";
 
@@ -1069,8 +1077,6 @@ Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストし�
             </div>
           </div>
 
-          ${musicHtml}
-
           <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2.5">
             <h4 class="text-xs font-bold">🧠 理論・根拠</h4>
             <div class="space-y-2">
@@ -1096,6 +1102,8 @@ Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストし�
               ${current.searchHints.map(h => `<li>${escapeHtml(h)}</li>`).join("")}
             </ul>
           </div>
+
+          ${musicHtml}
         </div>
       `;
 
