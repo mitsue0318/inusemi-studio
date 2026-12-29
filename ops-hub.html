@@ -98,6 +98,7 @@
         <button type="button" role="tab" data-tab="live" aria-selected="false" class="ops-tab-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">⏱️ 収録台本</button>
         <button type="button" role="tab" data-tab="schedule" aria-selected="true" class="ops-tab-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)]">🗓️ 配信＆進捗</button>
         <button type="button" role="tab" data-tab="topics" aria-selected="false" class="ops-tab-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">💡 ネタ帳＆台本</button>
+        <button type="button" role="tab" data-tab="research" aria-selected="false" class="ops-tab-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">📚 資料</button>
         <button type="button" role="tab" data-tab="sns" aria-selected="false" class="ops-tab-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">📣 ShowNotes＆SNS</button>
         <button type="button" role="tab" data-tab="preflight" aria-selected="false" class="ops-tab-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">🎙️ 収録前チェック</button>
       </nav>
@@ -299,6 +300,20 @@
         <a href="./assets/podtrak_p2_level_guide.jpg" target="_blank" rel="noopener" class="block overflow-hidden rounded-xl border border-[var(--border)]">
           <img src="./assets/podtrak_p2_level_guide.jpg" alt="PodTrak P2 レベル設定ガイド（普段 -21〜-15 dBFS / 大笑い -9 dBFS まで）" class="w-full h-auto block" loading="lazy" />
         </a>
+      </div>
+    </section>
+
+    <!-- TAB: Research / Reference Materials -->
+    <section id="panel-research" class="hidden ops-panel space-y-4">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">📚 各話 資料（理論・根拠・最近の話題）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">台本とは別に、テーマに即した理論・心理学の根拠・最近の話題をまとめてチェックできます。編集内容は端末に自動保存されます。</p>
+          </div>
+        </div>
+        <div id="researchEpChips" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+        <div id="researchCard" class="space-y-3"></div>
       </div>
     </section>
   </main>
@@ -775,10 +790,132 @@ Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストし�
       updateTimerUI();
     });
 
+    // ===== Research / Reference Materials Tab =====
+    const RESEARCH_KEY = "inusemi_ops_research_v1";
+    const DEFAULT_RESEARCH = [
+      {
+        ep: "#3",
+        date: "2027-01-08",
+        theme: "1年経つのが早すぎる問題",
+        theory: "ジャネーの法則（主観的時間は年齢の逆数に比例する）／現代研究では年齢そのものより「忙しさ・追われ感」と「新奇性の少なさ（記憶に残る新しい出来事の減少）」で1年が短く感じやすいとされる。",
+        topics: "・年末恒例の「もう今年も終わり？」SNS投稿\n・40代から長い1年を取り戻す小さな工夫（初めての場所・ルート・店を試す）"
+      },
+      {
+        ep: "#4",
+        date: "2027-01-15",
+        theme: "クソリプおじさんはなぜ生まれる？",
+        theory: "オンライン脱抑制効果（匿名性・非対面によって心理的ブレーキが外れる現象）／ダニング＝クルーガー効果（知識が浅いほど自分の見解に自信を持ちやすい）。",
+        topics: "・XやThreadsで面識ない人への説教・マウントリプ\n・俺らが絶対にやらない線引きルール"
+      },
+      {
+        ep: "#5",
+        date: "2027-01-22",
+        theme: "オヤジギャグはなぜ言ってしまうのか？",
+        theory: "前頭葉の抑制機能（思いついた連想にブレーキをかける働きが緩む説）／場を和ませたい・気まずさを避けたい親和欲求。",
+        topics: "・昭和の上司・父親の定番ダジャレ\n・どうせ言うなら愛される「セルフツッコミ付き」オヤジギャグ"
+      },
+      {
+        ep: "#6",
+        date: "2027-01-29",
+        theme: "セクハラ発言おじさんはなぜ減らない？",
+        theory: "アンコンシャス・バイアス（無意識の思い込み）／現状維持バイアス（「昔はこれがOKだった」という基準がアップデートされない）。",
+        topics: "・職場のコンプライアンス厳格化と世代間ギャップ\n・「悪気がなかった」が通らない時代にどうアップデートするか"
+      },
+      {
+        ep: "#7",
+        date: "2027-02-05",
+        theme: "ぶつかりおじさんって何が起きてるの？",
+        theory: "置き換え（防衛機制：本来向けたい相手への怒りや不満を安全な他者へ転嫁する）／フラストレーション・攻撃仮説。",
+        topics: "・駅や人混みでのトラブル動画・ニュース\n・40代で余裕を失わないストレス発散・距離の取り方"
+      },
+      {
+        ep: "#8",
+        date: "2027-02-12",
+        theme: "店員にタメ口おじさん、いつから増える？",
+        theory: "権力と共感の低下（立場が上だと感じると相手の視点に立つ力が落ちやすい）／心理的距離（「お金を払う側＝上」という誤った序列意識）。",
+        topics: "・「お客様は神様」の誤解とカスタマーハラスメント対策\n・デートや仕事でも一発でバレる接客への態度"
+      },
+      {
+        ep: "#9",
+        date: "2027-02-19",
+        theme: "最近、新しい服や音楽選ぶの面倒じゃない？",
+        theory: "レミニッセンス・バンプ（10〜20代に触れた音楽や文化が最も記憶に強く残りやすい現象）／選択疲れ（認知的節約で省エネモードに入る）。",
+        topics: "・サブスクのおすすめループ問題と「いつもの店・いつもの服」化\n・40代からのラクな更新術"
+      },
+      {
+        ep: "#10",
+        date: "2027-02-26",
+        theme: "昔話が長くなるおじさんを止める方法",
+        theory: "懐古バイアス（過去の出来事を実際より美化して記憶する）／レミニッセンス・バンプ（若い頃の記憶が鮮明なため繰り返し語りたくなる）。",
+        topics: "・「俺の若い頃は…」の無限ループ対策\n・気持ちよく聞かれる昔話の短さ・オチのつけ方"
+      }
+    ];
+
+    let researchData = JSON.parse(localStorage.getItem(RESEARCH_KEY) || "null") || DEFAULT_RESEARCH;
+    let activeResearchEp = researchData[0].ep;
+
+    function saveResearch() {
+      localStorage.setItem(RESEARCH_KEY, JSON.stringify(researchData));
+    }
+
+    function renderResearch() {
+      const chipsEl = document.getElementById("researchEpChips");
+      const cardEl = document.getElementById("researchCard");
+      if (!chipsEl || !cardEl) return;
+
+      chipsEl.innerHTML = researchData.map(item => `
+        <button type="button" data-rep="${escapeHtml(item.ep)}" class="rep-chip min-h-[40px] px-3 rounded-lg text-xs font-bold whitespace-nowrap transition ${
+          item.ep === activeResearchEp
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "bg-[var(--secondary)] text-[var(--secondary-foreground)]"
+        }">${escapeHtml(item.ep)}</button>
+      `).join("");
+
+      const current = researchData.find(i => i.ep === activeResearchEp) || researchData[0];
+      cardEl.innerHTML = `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="inline-block text-xs font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] mr-1.5">${escapeHtml(current.ep)}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">${escapeHtml(current.date)} 公開予定</span>
+              <h3 class="text-sm sm:text-base font-bold mt-1">${escapeHtml(current.theme)}</h3>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="res-theory" class="block text-xs font-bold text-[var(--foreground)]">🧠 理論・根拠</label>
+            <textarea id="res-theory" rows="3" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]">${escapeHtml(current.theory)}</textarea>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="res-topics" class="block text-xs font-bold text-[var(--foreground)]">📰 最近の話題・ネタメモ</label>
+            <textarea id="res-topics" rows="3" placeholder="ニュースやSNSで見た話題、引用リンクなど" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]">${escapeHtml(current.topics)}</textarea>
+          </div>
+        </div>
+      `;
+
+      chipsEl.querySelectorAll(".rep-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeResearchEp = btn.dataset.rep;
+          renderResearch();
+        });
+      });
+
+      document.getElementById("res-theory").addEventListener("input", e => {
+        current.theory = e.target.value;
+        saveResearch();
+      });
+      document.getElementById("res-topics").addEventListener("input", e => {
+        current.topics = e.target.value;
+        saveResearch();
+      });
+    }
+
     // Init
     renderPipeline();
     renderReleaseQa();
     renderTopics();
+    renderResearch();
     updateSnsOutputs();
     renderPreflight();
     updateTimerUI();
