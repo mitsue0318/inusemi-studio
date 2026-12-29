@@ -308,8 +308,8 @@
       <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <h2 class="text-base sm:text-lg font-bold">📚 各話 資料（理論・根拠・最近の話題）</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">台本とは別に、テーマに即した理論・心理学の根拠・最近の話題をまとめてチェックできます。編集内容は端末に自動保存されます。</p>
+            <h2 class="text-base sm:text-lg font-bold">📚 各話 資料（テーマ軸・AI音楽・理論・話題）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">台本とは別に、トークテーマの「今・昔・未来」、AI音楽（曲調・歌詞）、理論や根拠、最近の話題を読みやすく整理してあります。</p>
           </div>
         </div>
         <div id="researchEpChips" class="flex gap-1.5 overflow-x-auto pb-1"></div>
@@ -791,79 +791,211 @@ Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストし�
     });
 
     // ===== Research / Reference Materials Tab =====
-    const RESEARCH_KEY = "inusemi_ops_research_v4";
-    const DEFAULT_RESEARCH = [
+    const RESEARCH_ITEMS = [
       {
         ep: "#3",
         date: "2027-01-08",
         theme: "1年経つのが早すぎる問題",
-        theory: "【ジャネーの法則】フランスの哲学者ポール・ジャネが提唱。「生涯のある時期における時間の心理的長さは、年齢の逆数に比例する」（5歳の1年は人生の1/5、40歳の1年は1/40）。\n【現代心理学・脳科学の補足】年齢そのものよりも「新奇性の低下（ルーティン化で脳に新しい記憶のフックが残らない）」と「忙しさ・追われ感（タイムプレッシャー）」が1年を縮める最大要因とされる。\n【ホリデー・パラドックス】旅行中など新しい体験が多い時は「その瞬間はあっという間だが、後で振り返ると長く感じる」現象。",
-        topics: "・🎵 AI音楽：「正月」（`track_03_ozouni_acoustic.mp3` / 32.4秒 / アコースティック調 / Suno製 / 元タイトル「マイ録音 38」・artist: yano4ro）\n  歌詞：[Verse 1]\n  おぞうに食べたい僕と\n  だてまきしか作らない君と\n  目が銭んになってるこぞお\n  同じメロディの中で\n  それぞれのステップォ踏む\n・年末恒例「もう今年も終わり？」「昨日正月だった気がする」SNS大喜利\n・コロナ明け〜2026年にかけての体感時間の加速感\n・40代から「長い1年」を取り戻す具体策（月1回だけ初めての駅・初めての店・初めての趣味を挟む）\n\n【🔍 収録前に検索して追記する観点】\n・「2026年 今年の漢字 / 流行語 / 1年振り返り」で時事ネタを1〜2個拾う\n・時間感覚に関する最新記事や話題の書籍"
+        now: "気づいたら年末・毎日が速い",
+        past: "小学生の夏休みは無限だった",
+        future: "40代から長い1年を取り戻す",
+        music: {
+          title: "正月",
+          file: "track_03_ozouni_acoustic.mp3",
+          meta: "32.4秒 / アコースティック調 / Suno製（artist: yano4ro）",
+          lyrics: "おぞうに食べたい僕と\nだてまきしか作らない君と\n目が銭んになってるこぞお\n同じメロディの中で\nそれぞれのステップォ踏む"
+        },
+        theories: [
+          { name: "ジャネーの法則", desc: "フランスの哲学者ポール・ジャネが提唱。「生涯のある時期における時間の心理的長さは、年齢の逆数に比例する」（5歳の1年は人生の1/5、40歳の1年は1/40）。" },
+          { name: "新奇性の低下・タイムプレッシャー", desc: "現代心理学では年齢そのものより「ルーティン化で脳に新しい記憶のフックが残らない」ことと「忙しさ・追われ感」が1年を縮める最大要因とされる。" },
+          { name: "ホリデー・パラドックス", desc: "旅行など新しい体験が多い時は「その瞬間はあっという間だが、後で振り返ると長く感じる」現象。" }
+        ],
+        topics: [
+          "年末恒例「もう今年も終わり？」「昨日正月だった気がする」SNS大喜利",
+          "コロナ明け〜2026年にかけての体感時間の加速感",
+          "40代から「長い1年」を取り戻す具体策（月1回だけ初めての駅・初めての店・初めての趣味を挟む）"
+        ],
+        searchHints: [
+          "「2026年 今年の漢字 / 流行語 / 1年振り返り」で時事ネタを1〜2個拾う",
+          "時間感覚に関する最新記事や話題の書籍"
+        ]
       },
       {
         ep: "#4",
         date: "2027-01-15",
         theme: "クソリプおじさんはなぜ生まれる？",
-        theory: "【オンライン脱抑制効果（ジョン・スラー）】①匿名性 ②相手の顔が見えない ③非同期（即座に返事が来ない）などの要因で、対面なら絶対言わない攻撃的・説教臭い発言のブレーキが外れる。\n【ダニング＝クルーガー効果】特定の分野の知識・経験が浅い人ほど、自分の見解を過大評価して自信満々に語りたがる認知バイアス。\n【承認欲求と「正義の快感」】誰かを論破・訂正して「俺の方が分かっている」と感じる報酬系（ドーパミン）が働きやすい。",
-        topics: "・🎵 AI音楽：「アシタリスク」\n・X / Threads / Yahoo!コメントで見かける「誰も聞いてない自分語り・謎の説教リプ」\n・昔は飲み屋や職場の「小さな村」の中で処理されていたガス抜きが、SNSで不特定多数へ可視化されただけ説\n・俺らが絶対にやらない線引きルール（「正論でも頼まれてないアドバイスはしない」等）\n\n【🔍 収録前に検索して追記する観点】\n・直近でバズった「クソリプ / おじさん構文 / SNSマナー」の話題\n・SNS利用者の年齢層データやコミュニティ規範の変化"
+        now: "SNSで面識ない人にも説教",
+        past: "飲み屋や職場の小さな村",
+        future: "俺らが絶対やらない線引き",
+        music: {
+          title: "アシタリスク",
+          file: "track_02_anaru_dounaru.mp3",
+          meta: "音源メタデータ確認待ち（Googleドライブ API制限解除後に追記予定）",
+          lyrics: ""
+        },
+        theories: [
+          { name: "オンライン脱抑制効果（ジョン・スラー）", desc: "①匿名性 ②相手の顔が見えない ③非同期（即座に返事が来ない）などの要因で、対面なら絶対言わない攻撃的・説教臭い発言のブレーキが外れる。" },
+          { name: "ダニング＝クルーガー効果", desc: "特定の分野の知識・経験が浅い人ほど、自分の見解を過大評価して自信満々に語りたがる認知バイアス。" },
+          { name: "承認欲求と「正義の快感」", desc: "誰かを論破・訂正して「俺の方が分かっている」と感じる報酬系（ドーパミン）が働きやすい。" }
+        ],
+        topics: [
+          "X / Threads / Yahoo!コメントで見かける「誰も聞いてない自分語り・謎の説教リプ」",
+          "昔は飲み屋や職場の「小さな村」の中で処理されていたガス抜きが、SNSで不特定多数へ可視化されただけ説",
+          "俺らが絶対にやらない線引きルール（「正論でも頼まれてないアドバイスはしない」等）"
+        ],
+        searchHints: [
+          "直近でバズった「クソリプ / おじさん構文 / SNSマナー」の話題",
+          "SNS利用者の年齢層データやコミュニティ規範の変化"
+        ]
       },
       {
         ep: "#5",
         date: "2027-01-22",
         theme: "オヤジギャグはなぜ言ってしまうのか？",
-        theory: "【前頭葉の抑制機能の低下】思いついた言葉の連想やダジャレに対して「今これを言うと寒いかも」とブレーキをかける働き（抑制機能）が、加齢や疲労・リラックス状態で緩むとされる。\n【心理的安全・親和欲求】場を和ませたい、気まずい沈黙を埋めたい、相手と距離を縮めたいという善意のモチベーションから出ることが多い。\n【自己効力感・脳トレ説】言語的な連想ゲームとして瞬時に韻や同音異義語を探す作業自体は、実は高度なワーキングメモリ処理という側面もある。",
-        topics: "・昭和の父・上司が連発していた定番ダジャレ（「布団が吹っ飛んだ」「アルミ缶の上にあるみかん」系）\n・気づいたら自分の口から無意識に出る瞬間への恐怖\n・どうせ言うなら愛される「セルフツッコミ付き・一発引き」オヤジギャグの作法\n\n【🔍 収録前に検索して追記する観点】\n・「ダジャレ 心理 / 脳科学 / 若者にウケる・ウケない」関連の最新記事\n・SNSで話題になった令和の「逆にアリなダジャレ」"
+        now: "脳より先に口から出ちゃう",
+        past: "昭和の父・上司も連発してた",
+        future: "どうせ言うなら愛される方へ",
+        music: null,
+        theories: [
+          { name: "前頭葉の抑制機能の低下", desc: "思いついた言葉の連想やダジャレに対して「今これを言うと寒いかも」とブレーキをかける働きが、加齢や疲労・リラックス状態で緩むとされる。" },
+          { name: "心理的安全・親和欲求", desc: "場を和ませたい、気まずい沈黙を埋めたい、相手と距離を縮めたいという善意のモチベーションから出ることが多い。" },
+          { name: "自己効力感・脳トレ説", desc: "瞬時に韻や同音異義語を探す作業自体は、実は高度なワーキングメモリ処理という側面もある。" }
+        ],
+        topics: [
+          "昭和の父・上司が連発していた定番ダジャレ（「布団が吹っ飛んだ」「アルミ缶の上にあるみかん」系）",
+          "気づいたら自分の口から無意識に出る瞬間への恐怖",
+          "どうせ言うなら愛される「セルフツッコミ付き・一発引き」オヤジギャグの作法"
+        ],
+        searchHints: [
+          "「ダジャレ 心理 / 脳科学 / 若者にウケる・ウケない」関連の最新記事",
+          "SNSで話題になった令和の「逆にアリなダジャレ」"
+        ]
       },
       {
         ep: "#6",
         date: "2027-01-29",
         theme: "セクハラ発言おじさんはなぜ減らない？",
-        theory: "【アンコンシャス・バイアス（無意識の思い込み）】「褒め言葉のつもり」「昔はこれで喜ばれた」など、本人の中に悪意がないまま相手の尊厳を傷つけてしまう認識のズレ。\n【現状維持バイアス＆認知的不協和】長年「これで通じてきた」成功体験を否定するのは心理的コストが高いため、ルールが変わった事実から無意識に目を背けやすい。\n【権力勾配の盲点】言う側は「フラットな冗談」のつもりでも、言われる側（部下・後輩・年下）には断れない・笑って流すしかない構造が生まれる。",
-        topics: "・職場のコンプライアンス厳格化と「悪気がなかった」が通用しない時代背景\n・昭和・平成の「ノリ」やテレビ番組の表現がそのまま残っているリスク\n・「俺の時代はOKだった」をどう手放して、気持ちよくアップデートするか\n\n【🔍 収録前に検索して追記する観点】\n・直近のコンプライアンス / ハラスメント対策ニュース（企業の事例や調査データ）\n・「令和の職場コミュニケーション」で話題のトピック"
+        now: "コンプラ厳格で一発アウト",
+        past: "昭和・平成の「ノリ」で黙認",
+        future: "「昔はOK」をどう手放す？",
+        music: null,
+        theories: [
+          { name: "アンコンシャス・バイアス", desc: "「褒め言葉のつもり」「昔はこれで喜ばれた」など、本人に悪意がないまま相手の尊厳を傷つけてしまう認識のズレ。" },
+          { name: "現状維持バイアス＆認知的不協和", desc: "長年「これで通じてきた」成功体験を否定するのは心理的コストが高いため、ルールが変わった事実から無意識に目を背けやすい。" },
+          { name: "権力勾配の盲点", desc: "言う側は「フラットな冗談」のつもりでも、言われる側（部下・後輩・年下）には断れない・笑って流すしかない構造が生まれる。" }
+        ],
+        topics: [
+          "職場のコンプライアンス厳格化と「悪気がなかった」が通用しない時代背景",
+          "昭和・平成の「ノリ」やテレビ番組の表現がそのまま残っているリスク",
+          "「俺の時代はOKだった」をどう手放して、気持ちよくアップデートするか"
+        ],
+        searchHints: [
+          "直近のコンプライアンス / ハラスメント対策ニュース（企業の事例や調査データ）",
+          "「令和の職場コミュニケーション」で話題のトピック"
+        ]
       },
       {
         ep: "#7",
         date: "2027-02-05",
         theme: "ぶつかりおじさんって何が起きてるの？",
-        theory: "【置き換え（防衛機制）】職場や家庭などで抱えた怒り・不満を本来の対象に向けられないとき、反撃してこなさそうな安全な他者（混雑時の歩行者など）へ無意識に転嫁してしまう心理。\n【フラストレーション・攻撃仮説】欲求不満が蓄積すると攻撃行動の衝動が高まりやすいという古典的仮説（環境ストレス：満員電車・騒音・睡眠不足が引き金になりやすい）。\n【匿名性・群衆心理】駅や繁華街の「その場限りで誰にも特定されない」空間では責任感が薄れやすい。",
-        topics: "・SNSやニュースで度々トレンド入りする「ぶつかり男 / 駅トラブル」\n・昔もいたのにスマホ撮影とSNS拡散で可視化されたのか、ストレスが増えたのか？\n・40代で余裕を失わないための「溜めない習慣」と、遭遇したときの安全な距離の取り方\n\n【🔍 収録前に検索して追記する観点】\n・直近の駅トラブル / 公共マナー関連ニュースや統計\n・アンガーマネジメント・ストレス発散法の話題"
+        now: "駅や人混みで時々遭遇する",
+        past: "昔もいた？見えてなかった？",
+        future: "40代で溜めない余裕の作り方",
+        music: null,
+        theories: [
+          { name: "置き換え（防衛機制）", desc: "職場や家庭で抱えた怒り・不満を本来の対象に向けられないとき、反撃してこなさそうな安全な他者へ無意識に転嫁してしまう心理。" },
+          { name: "フラストレーション・攻撃仮説", desc: "欲求不満が蓄積すると攻撃行動の衝動が高まりやすい（満員電車・騒音・睡眠不足が引き金になりやすい）。" },
+          { name: "匿名性・群衆心理", desc: "駅や繁華街の「その場限りで誰にも特定されない」空間では責任感が薄れやすい。" }
+        ],
+        topics: [
+          "SNSやニュースで度々トレンド入りする「ぶつかり男 / 駅トラブル」",
+          "昔もいたのにスマホ撮影とSNS拡散で可視化されたのか、ストレスが増えたのか？",
+          "40代で余裕を失わないための「溜めない習慣」と、遭遇したときの安全な距離の取り方"
+        ],
+        searchHints: [
+          "直近の駅トラブル / 公共マナー関連ニュースや統計",
+          "アンガーマネジメント・ストレス発散法の話題"
+        ]
       },
       {
         ep: "#8",
         date: "2027-02-12",
         theme: "店員にタメ口おじさん、いつから増える？",
-        theory: "【権力と共感の低下（ダチャー・ケルトナー等）】人は「自分の方が立場が上」と感じると、相手の感情や立場を推測する脳の働き（共感・視点取得）が弱まりやすい。\n【心理的距離と役割の固定】「お金を払う側＝上」「サービスする側＝下」という誤った序列意識から、敬語を使う必要がないと思い込んでしまう。\n【自己呈示のミス】本人は「気さく・常連っぽい・カッコいい」と思っている場合もあるが、同席者や周囲からは一発でマイナス評価（器が小さく見える）になりやすい。",
-        topics: "・「お客様は神様」という言葉の独り歩きと、近年のカスタマーハラスメント（カスハラ）問題\n・デート・会食・仕事で「一番人柄がバレる瞬間」＝店員さんへの態度\n・感じのいい40代が自然にやっている最低限のマナー\n\n【🔍 収録前に検索して追記する観点】\n・カスハラ対策の条例・法整備や企業方針の最新ニュース\n・「店員にタメ口」に関するSNSアンケートや議論"
+        now: "接客への態度で一発でバレる",
+        past: "「お客様は神様」時代の名残",
+        future: "感じいい40代の最低マナー",
+        music: null,
+        theories: [
+          { name: "権力と共感の低下", desc: "人は「自分の方が立場が上」と感じると、相手の感情や立場を推測する脳の働き（共感・視点取得）が弱まりやすい。" },
+          { name: "心理的距離と役割の固定", desc: "「お金を払う側＝上」「サービスする側＝下」という誤った序列意識から、敬語を使う必要がないと思い込んでしまう。" },
+          { name: "自己呈示のミス", desc: "本人は「気さく・常連っぽい」と思っている場合もあるが、同席者や周囲からは一発でマイナス評価になりやすい。" }
+        ],
+        topics: [
+          "「お客様は神様」という言葉の独り歩きと、近年のカスタマーハラスメント（カスハラ）問題",
+          "デート・会食・仕事で「一番人柄がバレる瞬間」＝店員さんへの態度",
+          "感じのいい40代が自然にやっている最低限のマナー"
+        ],
+        searchHints: [
+          "カスハラ対策の条例・法整備や企業方針の最新ニュース",
+          "「店員にタメ口」に関するSNSアンケートや議論"
+        ]
       },
       {
         ep: "#9",
         date: "2027-02-19",
         theme: "最近、新しい服や音楽選ぶの面倒じゃない？",
-        theory: "【レミニッセンス・バンプ】人生で10代後半〜20代前半に経験したこと（音楽・服・映画など）が最も記憶に強く残り、その後も基準や好みになりやすい現象。\n【選択疲れ（ディシジョン・ファティーグ）＆認知的節約】大人になるほど仕事や生活の判断が増え、脳がエネルギーを節約しようとして「いつもの服・いつもの店・いつものプレイリスト」を選ぶ省エネモードに入る。\n【単純接触効果】聞き慣れた曲・見慣れたデザインほど安心感や好意を抱きやすい。",
-        topics: "・Spotify等のレコメンドが「結局いつも聴く曲」の無限ループになる問題\n・服屋に行くのが億劫になり、ユニクロ・同じブランドの色違いで完結する現象\n・40代から無理なくできる「年1〜2回のラクなアップデート術」\n\n【🔍 収録前に検索して追記する観点】\n・「30代・40代 音楽聴かなくなる / 服の悩み」に関する調査や記事\n・直近で流行っている定番アイテムやサブスクのトレンド"
+        now: "いつもの店・いつもの曲で完結",
+        past: "流行りを必死に追ってた頃",
+        future: "40代からのラクな更新術",
+        music: null,
+        theories: [
+          { name: "レミニッセンス・バンプ", desc: "10代後半〜20代前半に経験したこと（音楽・服・映画など）が最も記憶に強く残り、その後も基準や好みになりやすい現象。" },
+          { name: "選択疲れ＆認知的節約", desc: "大人になるほど判断が増え、脳がエネルギーを節約しようとして「いつもの服・いつもの店・いつもの曲」を選ぶ省エネモードに入る。" },
+          { name: "単純接触効果", desc: "聞き慣れた曲・見慣れたデザインほど安心感や好意を抱きやすい。" }
+        ],
+        topics: [
+          "Spotify等のレコメンドが「結局いつも聴く曲」の無限ループになる問題",
+          "服屋に行くのが億劫になり、いつものブランドの色違いで完結する現象",
+          "40代から無理なくできる「年1〜2回のラクなアップデート術」"
+        ],
+        searchHints: [
+          "「30代・40代 音楽聴かなくなる / 服の悩み」に関する調査や記事",
+          "直近で流行っている定番アイテムやサブスクのトレンド"
+        ]
       },
       {
         ep: "#10",
         date: "2027-02-26",
         theme: "昔話が長くなるおじさんを止める方法",
-        theory: "【懐古バイアス（ノスタルジー効果）】過去の出来事を実際より美化・ポジティブに記憶する傾向。当時の苦労も「いい思い出・武勇伝」に変換されやすい。\n【レミニッセンス・バンプ】若い頃の記憶は鮮明で感情と強く結びついているため、何度でも再生して語りたくなる。\n【会話のターンテイキング】聞く側が興味を失うサイン（相槌の単調化・視線の逸れ）に気づかず話し続けると「俺の若い頃は…」の無限ループになる。",
-        topics: "・部下や後輩として聞く側だった頃にウンザリした昔話パターン\n・気づくと自分も「俺が20代の頃は…」と言い出しそうになる恐怖\n・気持ちよく聞かれる昔話のルール（1分以内・自虐かオチをつける・最後に今の相手に振る）\n\n【🔍 収録前に検索して追記する観点】\n・「おじさんの昔話 / コミュニケーション」で話題のコラムやSNS投稿\n・聞き上手・話し上手に関する心理学トピック"
+        now: "気づくと「俺の若い頃は…」",
+        past: "聞く側としてウンザリしてた",
+        future: "気持ちよく聞かれる話し方",
+        music: null,
+        theories: [
+          { name: "懐古バイアス（ノスタルジー効果）", desc: "過去の出来事を実際より美化・ポジティブに記憶する傾向。当時の苦労も「いい思い出・武勇伝」に変換されやすい。" },
+          { name: "レミニッセンス・バンプ", desc: "若い頃の記憶は鮮明で感情と強く結びついているため、何度でも再生して語りたくなる。" },
+          { name: "会話のターンテイキング", desc: "聞く側が興味を失うサイン（相槌の単調化など）に気づかず話し続けると無限ループになる。" }
+        ],
+        topics: [
+          "部下や後輩として聞く側だった頃にウンザリした昔話パターン",
+          "気づくと自分も「俺が20代の頃は…」と言い出しそうになる恐怖",
+          "気持ちよく聞かれる昔話のルール（1分以内・自虐かオチをつける・最後に今の相手に振る）"
+        ],
+        searchHints: [
+          "「おじさんの昔話 / コミュニケーション」で話題のコラムやSNS投稿",
+          "聞き上手・話し上手に関する心理学トピック"
+        ]
       }
     ];
 
-    let researchData = JSON.parse(localStorage.getItem(RESEARCH_KEY) || "null") || DEFAULT_RESEARCH;
-    let activeResearchEp = researchData[0].ep;
-
-    function saveResearch() {
-      localStorage.setItem(RESEARCH_KEY, JSON.stringify(researchData));
-    }
+    let activeResearchEp = RESEARCH_ITEMS[0].ep;
 
     function renderResearch() {
       const chipsEl = document.getElementById("researchEpChips");
       const cardEl = document.getElementById("researchCard");
       if (!chipsEl || !cardEl) return;
 
-      chipsEl.innerHTML = researchData.map(item => `
+      chipsEl.innerHTML = RESEARCH_ITEMS.map(item => `
         <button type="button" data-rep="${escapeHtml(item.ep)}" class="rep-chip min-h-[40px] px-3 rounded-lg text-xs font-bold whitespace-nowrap transition ${
           item.ep === activeResearchEp
             ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
@@ -871,25 +1003,71 @@ Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストし�
         }">${escapeHtml(item.ep)}</button>
       `).join("");
 
-      const current = researchData.find(i => i.ep === activeResearchEp) || researchData[0];
-      cardEl.innerHTML = `
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+      const current = RESEARCH_ITEMS.find(i => i.ep === activeResearchEp) || RESEARCH_ITEMS[0];
+      const musicHtml = current.music ? `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs font-bold">🎵 AI音楽：「${escapeHtml(current.music.title)}」</h4>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(current.music.file)}</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(current.music.meta)}</p>
+          ${current.music.lyrics ? `<blockquote class="text-xs leading-relaxed border-l-2 border-[var(--primary)] pl-3 whitespace-pre-line text-[var(--foreground)]">${escapeHtml(current.music.lyrics)}</blockquote>` : ""}
+        </div>
+      ` : "";
+
+      cardEl.innerHTML = `
+        <div class="space-y-3">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
             <div>
-              <span class="inline-block text-xs font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] mr-1.5">${escapeHtml(current.ep)}</span>
-              <span class="text-xs text-[var(--muted-foreground)]">${escapeHtml(current.date)} 公開予定</span>
-              <h3 class="text-sm sm:text-base font-bold mt-1">${escapeHtml(current.theme)}</h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">${escapeHtml(current.ep)}</span>
+                <span class="text-xs text-[var(--muted-foreground)] font-mono">${escapeHtml(current.date)} 公開予定</span>
+              </div>
+              <h3 class="text-base font-bold mt-1.5 leading-snug">${escapeHtml(current.theme)}</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2.5">
+                <div class="text-[11px] font-bold text-[var(--primary)]">今</div>
+                <div class="text-xs font-semibold mt-0.5 leading-snug">${escapeHtml(current.now)}</div>
+              </div>
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2.5">
+                <div class="text-[11px] font-bold text-[var(--muted-foreground)]">昔</div>
+                <div class="text-xs font-semibold mt-0.5 leading-snug">${escapeHtml(current.past)}</div>
+              </div>
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2.5">
+                <div class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">未来</div>
+                <div class="text-xs font-semibold mt-0.5 leading-snug">${escapeHtml(current.future)}</div>
+              </div>
             </div>
           </div>
 
-          <div class="space-y-1.5">
-            <label for="res-theory" class="block text-xs font-bold text-[var(--foreground)]">🧠 理論・根拠</label>
-            <textarea id="res-theory" rows="6" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]">${escapeHtml(current.theory)}</textarea>
+          ${musicHtml}
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2.5">
+            <h4 class="text-xs font-bold">🧠 理論・根拠</h4>
+            <div class="space-y-2">
+              ${current.theories.map(t => `
+                <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-2.5">
+                  <div class="text-xs font-bold text-[var(--foreground)]">${escapeHtml(t.name)}</div>
+                  <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">${escapeHtml(t.desc)}</p>
+                </div>
+              `).join("")}
+            </div>
           </div>
 
-          <div class="space-y-1.5">
-            <label for="res-topics" class="block text-xs font-bold text-[var(--foreground)]">📰 最近の話題・ネタメモ</label>
-            <textarea id="res-topics" rows="6" placeholder="ニュースやSNSで見た話題、引用リンクなど" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]">${escapeHtml(current.topics)}</textarea>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-2">
+            <h4 class="text-xs font-bold">📰 最近の話題・トーク切り口</h4>
+            <ul class="space-y-1.5 text-xs text-[var(--foreground)] list-disc list-inside leading-relaxed">
+              ${current.topics.map(t => `<li>${escapeHtml(t)}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-dashed border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+            <h4 class="text-xs font-bold text-[var(--muted-foreground)]">🔍 収録前に検索して追記する観点</h4>
+            <ul class="space-y-1 text-xs text-[var(--muted-foreground)] list-disc list-inside leading-relaxed">
+              ${current.searchHints.map(h => `<li>${escapeHtml(h)}</li>`).join("")}
+            </ul>
           </div>
         </div>
       `;
@@ -899,15 +1077,6 @@ Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストし�
           activeResearchEp = btn.dataset.rep;
           renderResearch();
         });
-      });
-
-      document.getElementById("res-theory").addEventListener("input", e => {
-        current.theory = e.target.value;
-        saveResearch();
-      });
-      document.getElementById("res-topics").addEventListener("input", e => {
-        current.topics = e.target.value;
-        saveResearch();
       });
     }
 
