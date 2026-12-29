@@ -1,6 +1,6 @@
 {
   "account_name": "犬蝉",
-  "synced_at_jst": "2026-12-24 02:46 JST",
+  "synced_at_jst": "2026-12-29 11:10 JST",
   "channels": [
     {
       "service": "instagram",
@@ -19,32 +19,32 @@
     }
   ],
   "totals": {
-    "posts": 6,
-    "views": 40,
-    "reach": 17,
-    "reactions": 2,
+    "posts": 15,
+    "views": 162,
+    "reach": 101,
+    "reactions": 16,
     "comments": 0,
     "shares": 0,
     "saves": 0,
-    "reposts": 1,
+    "reposts": 8,
     "quotes": 0,
     "follows": 0
   },
   "by_service": {
     "twitter": {
-      "posts": 1,
+      "posts": 4,
       "views": 0,
       "reach": 0,
-      "reactions": 1,
+      "reactions": 13,
       "comments": 0,
       "shares": 0,
       "saves": 0,
-      "reposts": 1,
+      "reposts": 8,
       "follows": 0
     },
     "threads": {
-      "posts": 2,
-      "views": 10,
+      "posts": 5,
+      "views": 38,
       "reach": 0,
       "reactions": 0,
       "comments": 0,
@@ -54,10 +54,10 @@
       "follows": 0
     },
     "instagram": {
-      "posts": 3,
-      "views": 30,
-      "reach": 17,
-      "reactions": 1,
+      "posts": 6,
+      "views": 124,
+      "reach": 101,
+      "reactions": 3,
       "comments": 0,
       "shares": 0,
       "saves": 0,
@@ -67,6 +67,189 @@
   },
   "posts": [
     {
+      "id": "6b2dff553b7750b7ea6b80bb",
+      "service": "instagram",
+      "channel_name": "inusemi86",
+      "sent_at": "2026-12-28T10:07:51.058Z",
+      "sent_at_jst": "2026-12-28 19:07",
+      "external_link": "https://www.instagram.com/reel/DhfPxOICc6t/",
+      "title": "番組タイトルがヤバすぎる実話…🐕⚡",
+      "text_preview": "番組タイトルがヤバすぎる実話…🐕⚡\n\n『うちの犬が蝉を食った』\nそして曲名『俺たちは犬が蝉を食うのを止められない』！\n衝撃の実話とは？\n\n続きは本編（#1 初めてのポッドキャスト、コーナー何する？）で🎧\nプロフィールのSpotifyリンクからどうぞ！\n\n.\n.\n#犬蝉 #うちの犬が蝉を食った #柴犬 #AI作曲 #Su",
+      "metrics_updated_at_jst": "2026-12-28 23:26",
+      "metrics": {
+        "reactions": 0.0,
+        "comments": 0.0,
+        "engagementRate": 0.0,
+        "views": 9.0,
+        "shares": 0.0,
+        "saves": 0.0,
+        "totalTimeWatched": 0.15,
+        "averageTimeWatched": 1.46,
+        "reach": 6.0
+      }
+    },
+    {
+      "id": "6b2dff556a8dfd2bf7a406a0",
+      "service": "threads",
+      "channel_name": "inusemi86",
+      "sent_at": "2026-12-28T10:03:47.079Z",
+      "sent_at_jst": "2026-12-28 19:03",
+      "external_link": "https://www.threads.com/@inusemi86/post/DhfPj3fBFyM",
+      "title": "『うちの犬が蝉を食った』って、マジの実話なんです🐕⚡",
+      "text_preview": "『うちの犬が蝉を食った』って、マジの実話なんです🐕⚡\n\n「犬が蝉を食った」衝撃の実話とは？\n\n🎧本編（#1 初めてのポッドキャスト、コーナー何する？）\nhttps://open.spotify.com/episode/1ycme9wMQUHrnBx1S3oPhs\n\n犬蝉 #86世代 #アラフォー #柴犬 #湘南 #藤沢",
+      "metrics_updated_at_jst": "2026-12-28 19:03",
+      "metrics": {
+        "reactions": 0.0,
+        "comments": 0.0,
+        "engagementRate": 0.0,
+        "views": 0.0,
+        "quotes": 0.0,
+        "reposts": 0.0,
+        "shares": 0.0
+      }
+    },
+    {
+      "id": "6b2dff55b153ef714d0858cd",
+      "service": "twitter",
+      "channel_name": "inusemi86",
+      "sent_at": "2026-12-28T10:02:37.541Z",
+      "sent_at_jst": "2026-12-28 19:02",
+      "external_link": "https://x.com/2132636376734838784/status/2137489387399053790",
+      "title": "番組タイトル『うちの犬が蝉を食った』はマジの実話です🐕⚡",
+      "text_preview": "番組タイトル『うちの犬が蝉を食った』はマジの実話です🐕⚡\n\n衝撃の誕生秘話＆AIロック曲の初公開はこちら👇 #犬蝉 #86世代 #アラフォー #サウナ\nhttps://open.spotify.com/episode/1ycme9wMQUHrnBx1S3oPhs",
+      "metrics_updated_at_jst": "2026-12-28 19:02",
+      "metrics": {
+        "reactions": 0.0,
+        "comments": 0.0,
+        "engagementRate": 0.0,
+        "reposts": 0.0,
+        "impressions": 0.0,
+        "clicks": 0.0
+      }
+    },
+    {
+      "id": "6b2dff549150bd720a1d4125",
+      "service": "instagram",
+      "channel_name": "inusemi86",
+      "sent_at": "2026-12-27T10:03:59.786Z",
+      "sent_at_jst": "2026-12-27 19:03",
+      "external_link": "https://www.instagram.com/reel/DhcqyNIsE8w/",
+      "title": "浜松「カネタ」のラー油が別格らしい🌶️",
+      "text_preview": "浜松「カネタ」のラー油が別格らしい🌶️\n\nやのしん激推しのお取り寄せグルメ！ラー油、こだわったことありますか？\n推しのラー油や調味料があったらコメントで教えてください👇\n\n続きは本編（#1 初めてのポッドキャスト、コーナー何する？）で🎧\nプロフィールのSpotifyリンクから！\n\n.\n.\n#犬蝉 #うちの犬が蝉を食った",
+      "metrics_updated_at_jst": "2026-12-28 23:26",
+      "metrics": {
+        "reactions": 1.0,
+        "comments": 0.0,
+        "engagementRate": 18.18,
+        "views": 12.0,
+        "shares": 0.0,
+        "saves": 0.0,
+        "totalTimeWatched": 0.35,
+        "averageTimeWatched": 1.88,
+        "reach": 11.0
+      }
+    },
+    {
+      "id": "6b2dff542b0a871074af91b9",
+      "service": "threads",
+      "channel_name": "inusemi86",
+      "sent_at": "2026-12-27T10:02:58.468Z",
+      "sent_at_jst": "2026-12-27 19:02",
+      "external_link": "https://www.threads.com/@inusemi86/post/Dhcqq2uvmaQ",
+      "title": "浜松「カネタ」のラー油が別格らしい🌶️",
+      "text_preview": "浜松「カネタ」のラー油が別格らしい🌶️\n\nラー油、こだわったことありますか？\n\n🎧本編（#1 初めてのポッドキャスト、コーナー何する？）\nhttps://open.spotify.com/episode/1ycme9wMQUHrnBx1S3oPhs\n\n犬蝉 #カネタ #浜松グルメ #86世代 #アラフォー #お取り寄せ",
+      "metrics_updated_at_jst": "2026-12-28 18:29",
+      "metrics": {
+        "reactions": 0.0,
+        "comments": 0.0,
+        "engagementRate": 0.0,
+        "views": 11.0,
+        "quotes": 0.0,
+        "reposts": 0.0,
+        "shares": 0.0
+      }
+    },
+    {
+      "id": "6b2dff542b0a871074af91ba",
+      "service": "twitter",
+      "channel_name": "inusemi86",
+      "sent_at": "2026-12-27T10:02:00.931Z",
+      "sent_at_jst": "2026-12-27 19:02",
+      "external_link": "https://x.com/2132636376734838784/status/2137126846458114300",
+      "title": "浜松「カネタ」のラー油が別格らしい🌶️",
+      "text_preview": "浜松「カネタ」のラー油が別格らしい🌶️\n\nラー油、こだわったことある？\n本編 #1 で熱弁してます👇 #犬蝉 #86世代 #アラフォー #カネタ #湘南\nhttps://open.spotify.com/episode/1ycme9wMQUHrnBx1S3oPhs",
+      "metrics_updated_at_jst": "2026-12-28 18:23",
+      "metrics": {
+        "reactions": 3.0,
+        "comments": 0.0,
+        "engagementRate": 2.98,
+        "reposts": 2.0,
+        "impressions": 168.0,
+        "clicks": 0.0
+      }
+    },
+    {
+      "id": "6b2dff531190b2fe847511fd",
+      "service": "instagram",
+      "channel_name": "inusemi86",
+      "sent_at": "2026-12-26T10:04:56.352Z",
+      "sent_at_jst": "2026-12-26 19:04",
+      "external_link": "https://www.instagram.com/reel/DhaF9uAKAL1/",
+      "title": "「ダサいおじさん」になりたくない1986年生まれの2人、ラジオ始めました🎙️",
+      "text_preview": "「ダサいおじさん」になりたくない1986年生まれの2人、ラジオ始めました🎙️\n\nあなたの「おじさん予防」、ありますか？コメントで教えてください！\n\n続きは本編（#1 初めてのポッドキャスト、コーナー何する？）で🎧\nプロフィールのSpotifyリンクからぜひ！\n\n.\n.\n#犬蝉 #うちの犬が蝉を食った #86世代 #アラ",
+      "metrics_updated_at_jst": "2026-12-28 23:26",
+      "metrics": {
+        "reactions": 1.0,
+        "comments": 0.0,
+        "engagementRate": 3.85,
+        "views": 57.0,
+        "shares": 0.0,
+        "saves": 0.0,
+        "totalTimeWatched": 1.99,
+        "averageTimeWatched": 2.35,
+        "reach": 52.0
+      }
+    },
+    {
+      "id": "6b2dff5320526577bb35d7cc",
+      "service": "threads",
+      "channel_name": "inusemi86",
+      "sent_at": "2026-12-26T10:03:21.196Z",
+      "sent_at_jst": "2026-12-26 19:03",
+      "external_link": "https://www.threads.com/@inusemi86/post/DhaF7UWPhE-",
+      "title": "「ダサいおじさん」になりたくない1986年生まれの2人、お互いを確認し合うラジオを始めました🎙️",
+      "text_preview": "「ダサいおじさん」になりたくない1986年生まれの2人、お互いを確認し合うラジオを始めました🎙️\n\nあなたの「おじさん予防」、ありますか？\n\n🎧本編（#1 初めてのポッドキャスト、コーナー何する？）\nhttps://open.spotify.com/episode/1ycme9wMQUHrnBx1S3oPhs\n\n犬蝉 ",
+      "metrics_updated_at_jst": "2026-12-28 18:29",
+      "metrics": {
+        "reactions": 0.0,
+        "comments": 0.0,
+        "engagementRate": 0.0,
+        "views": 6.0,
+        "quotes": 0.0,
+        "reposts": 0.0,
+        "shares": 0.0
+      }
+    },
+    {
+      "id": "6b2dff542b0a871074af91b8",
+      "service": "twitter",
+      "channel_name": "inusemi86",
+      "sent_at": "2026-12-26T10:01:23.664Z",
+      "sent_at_jst": "2026-12-26 19:01",
+      "external_link": "https://x.com/2132636376734838784/status/2136764302245671352",
+      "title": "「ダサいおじさん」になりたくない1986年生まれの2人🎙️",
+      "text_preview": "「ダサいおじさん」になりたくない1986年生まれの2人🎙️\n\nあなたの「おじさん予防」、ありますか？\n続きは本編で👇 #犬蝉 #86世代 #アラフォー #サウナ #湘南 #藤沢\nhttps://open.spotify.com/episode/1ycme9wMQUHrnBx1S3oPhs",
+      "metrics_updated_at_jst": "2026-12-28 18:23",
+      "metrics": {
+        "reactions": 2.0,
+        "comments": 0.0,
+        "engagementRate": 3.38,
+        "reposts": 2.0,
+        "impressions": 148.0,
+        "clicks": 0.0
+      }
+    },
+    {
       "id": "6b2bd26605e4ac117505e2ee",
       "service": "threads",
       "channel_name": "inusemi86",
@@ -75,12 +258,12 @@
       "external_link": "https://www.threads.com/@inusemi86/post/DhSydlKNWp0",
       "title": "喫茶店で4時間話す1986年生まれの2人（やのしん zakkurisauna × ミツエ sanshi03）がついにマイ",
       "text_preview": "喫茶店で4時間話す1986年生まれの2人（やのしん zakkurisauna × ミツエ sanshi03）がついにマイクの前で本収録しました🎙️\n\nPodcast『うちの犬が蝉を食った』（略称：犬蝉）Episode #1 公開！\n\n・ダサいおじさん予防論\n・静岡・浜松「カネタ」のごま油・ラー油\n・番組ロックテーマ曲『",
-      "metrics_updated_at_jst": "2026-12-23 23:24",
+      "metrics_updated_at_jst": "2026-12-28 18:29",
       "metrics": {
         "reactions": 0.0,
         "comments": 0.0,
         "engagementRate": 0.0,
-        "views": 1.0,
+        "views": 12.0,
         "quotes": 0.0,
         "reposts": 0.0,
         "shares": 0.0
@@ -95,17 +278,17 @@
       "external_link": "https://www.instagram.com/reel/DhSydgsOoJm/",
       "title": "喫茶店で4時間話す1986年生まれの2人が、ついにマイクの前に座りました🎙️🔥",
       "text_preview": "喫茶店で4時間話す1986年生まれの2人が、ついにマイクの前に座りました🎙️🔥\n\nPodcast『うちの犬が蝉を食った』（略称：犬蝉）\n記念すべきEpisode #1 配信スタート！\n\nハイライト動画の3本立て👇\n① 俺たちの「ダサいおじさん予防論」\n② 浜松「カネタ」のごま油・ラー油がヤバい話\n③ 自分の番組タイトル",
-      "metrics_updated_at_jst": "2026-12-23 23:25",
+      "metrics_updated_at_jst": "2026-12-28 23:26",
       "metrics": {
         "reactions": 0.0,
         "comments": 0.0,
         "engagementRate": 0.0,
-        "views": 2.0,
+        "views": 18.0,
         "shares": 0.0,
         "saves": 0.0,
-        "totalTimeWatched": 0.0,
-        "averageTimeWatched": 0.0,
-        "reach": 0.0
+        "totalTimeWatched": 0.45,
+        "averageTimeWatched": 1.78,
+        "reach": 15.0
       }
     },
     {
@@ -117,14 +300,14 @@
       "external_link": "https://x.com/2132636376734838784/status/2135736690941554932",
       "title": "🎙️第1回配信スタート！",
       "text_preview": "🎙️第1回配信スタート！\n\n『うちの犬が蝉を食った』#1\n喫茶店で4時間話す1986年生まれの2人（やのしん×ミツエ）がついに本格始動！\n\n・ダサいおじさん予防論\n・浜松「カネタ」絶品ラー油\n・AI作曲テーマ曲初公開\n\nまずはハイライト動画でどうぞ👇 #犬蝉\nhttps://open.spotify.com/episo",
-      "metrics_updated_at_jst": "2026-12-23 23:22",
+      "metrics_updated_at_jst": "2026-12-28 18:23",
       "metrics": {
-        "reactions": 1.0,
+        "reactions": 8.0,
         "comments": 0.0,
-        "engagementRate": 33.33,
-        "reposts": 1.0,
-        "impressions": 12.0,
-        "clicks": 1.0
+        "engagementRate": 3.57,
+        "reposts": 4.0,
+        "impressions": 757.0,
+        "clicks": 6.0
       }
     },
     {
@@ -136,7 +319,7 @@
       "external_link": "https://www.threads.com/@inusemi86/post/DhPibRQoEsr",
       "title": "「痛くなりたくない」1986年生まれの2人が見つけた答えは『おじの引き算』でした🎙️🐕",
       "text_preview": "「痛くなりたくない」1986年生まれの2人が見つけた答えは『おじの引き算』でした🎙️🐕\n\nPodcast『うちの犬が蝉を食った』（略称：犬蝉）\nEpisode #0【公開作戦会議】ハイライト3選！\n\n①「おじの引き算」で綺麗なおじさんに？（0:00〜）\n② 番組名『犬蝉』誕生の瞬間！（0:22〜）\n③ 1本300円!?",
-      "metrics_updated_at_jst": "2026-12-23 23:24",
+      "metrics_updated_at_jst": "2026-12-28 18:29",
       "metrics": {
         "reactions": 0.0,
         "comments": 0.0,
@@ -156,7 +339,7 @@
       "external_link": "https://www.instagram.com/reel/DhPiXEFTSja/",
       "title": "「痛くなりたくない」1986年生まれの2人が見つけた答えは『おじの引き算』でした🎙️🐕",
       "text_preview": "「痛くなりたくない」1986年生まれの2人が見つけた答えは『おじの引き算』でした🎙️🐕\n\nPodcast『うちの犬が蝉を食った』（略称：犬蝉）\nEpisode #0【公開作戦会議】ハイライト3選！\n\n①「おじの引き算」で綺麗なおじさんに？（0:00〜）\n② 番組名『犬蝉』誕生の瞬間！（0:22〜）\n③ 1本300円!?",
-      "metrics_updated_at_jst": "2026-12-23 23:25",
+      "metrics_updated_at_jst": "2026-12-28 23:26",
       "metrics": {
         "reactions": 0.0,
         "comments": 0.0,
@@ -178,7 +361,7 @@
       "external_link": "https://www.instagram.com/p/DhAYEDwj-6x/",
       "title": "🎙️ 新Podcast『うちの犬が蝉を食った』（通称：#犬蝉）始動！",
       "text_preview": "🎙️ 新Podcast『うちの犬が蝉を食った』（通称：#犬蝉）始動！\n\n「ヤバいおじさん／ダサいおじさん」にならないために、1986年生まれの同級生コンビ（ミツエ × やのしん）が「いい年の取り方」を探求する大人の教養雑談ラジオです。\n\nサウナ、AI・最新テック、お取り寄せグルメ、格闘技、音楽まで、喫茶店でダベるような",
-      "metrics_updated_at_jst": "2026-12-23 23:25",
+      "metrics_updated_at_jst": "2026-12-28 23:26",
       "metrics": {
         "reactions": 1.0,
         "comments": 0.0,
