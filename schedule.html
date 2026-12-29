@@ -63,8 +63,8 @@
 
       <!-- Filter Pills -->
       <div class="flex items-center gap-1.5 overflow-x-auto">
-        <button type="button" data-filter="all" class="sched-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)]">すべて (<span id="cntAll">0</span>)</button>
-        <button type="button" data-filter="upcoming" class="sched-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">未公開のみ</button>
+        <button type="button" data-filter="pre" class="sched-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)]">収録前</button>
+        <button type="button" data-filter="scheduled" class="sched-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">予約済</button>
         <button type="button" data-filter="published" class="sched-filter-btn min-h-[44px] px-3 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--secondary)] text-[var(--secondary-foreground)]">公開済</button>
       </div>
     </div>
@@ -105,7 +105,7 @@
     ];
 
     let episodes = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_EPISODES;
-    let currentFilter = "all";
+    let currentFilter = "pre";
 
     function esc(str) {
       return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -126,11 +126,10 @@
     }
 
     function render() {
-      document.getElementById("cntAll").textContent = episodes.length;
       const list = episodes.filter(ep => {
         if (currentFilter === "published") return ep.status.includes("公開済");
-        if (currentFilter === "edited") return ep.status.includes("編集済");
-        if (currentFilter === "upcoming") return !ep.status.includes("公開済");
+        if (currentFilter === "scheduled") return ep.status.includes("予約済");
+        if (currentFilter === "pre") return !ep.status.includes("公開済") && !ep.status.includes("予約済");
         return true;
       });
 
