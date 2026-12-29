@@ -649,6 +649,26 @@ Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストし�
       return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
+    function getCornerBounds() {
+      const scale = targetMinutes / 55;
+      return {
+        tOp: Math.round(180 * scale),
+        tP1: Math.round(1680 * scale),
+        tP2: Math.round(2460 * scale),
+        tP3: Math.round(3120 * scale),
+        tEnd: targetMinutes * 60
+      };
+    }
+
+    function getCurrentCornerStatus(sec) {
+      const { tOp, tP1, tP2, tP3, tEnd } = getCornerBounds();
+      if (sec < tOp) return { label: "OP", rem: tOp - sec };
+      if (sec < tP1) return { label: "第1コーナー", rem: tP1 - sec };
+      if (sec < tP2) return { label: "第2コーナー", rem: tP2 - sec };
+      if (sec < tP3) return { label: "第3コーナー", rem: tP3 - sec };
+      return { label: "ED", rem: Math.max(0, tEnd - sec) };
+    }
+
     function updateTimerUI() {
       const disp = document.getElementById("timerDisplay");
       const status = document.getElementById("timerStatus");
@@ -662,12 +682,19 @@ Spotifyのコメント欄、またはXで「#犬蝉」をつけてポストし�
       } else if (rem < 0) {
         disp.style.color = "var(--error)";
         status.textContent = `🔴 目標 ${targetMinutes}分を超過（+${fmtClock(-rem)}）エンディングへ！`;
-      } else if (rem <= 300) {
-        disp.style.color = "var(--warning)";
-        status.textContent = `🟡 残り ${Math.ceil(rem / 60)}分以内 — 締めの準備`;
       } else {
-        disp.style.color = timerRunning ? "var(--primary)" : "var(--foreground)";
-        status.textContent = timerRunning ? "🟢 収録進行中（1時間以内目安）" : "⏸ 一時停止中";
+        const corner = getCurrentCornerStatus(elapsedSec);
+        const cornerText = `${corner.label} あと ${fmtClock(corner.rem)}`;
+        if (rem <= 300) {
+          disp.style.color = "var(--warning)";
+          status.textContent = `🟡 ${cornerText}（締め準備）`;
+        } else if (corner.rem <= 120) {
+          disp.style.color = "var(--warning)";
+          status.textContent = `🟡 ${cornerText} — まもなく次のコーナー`;
+        } else {
+          disp.style.color = timerRunning ? "var(--primary)" : "var(--foreground)";
+          status.textContent = timerRunning ? `🟢 ${cornerText}` : `⏸ 一時停止中｜${cornerText}`;
+        }
       }
       renderLiveScript();
     }
